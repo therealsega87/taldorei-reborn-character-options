@@ -1,0 +1,264 @@
+{
+  "name": "Nitidezza di Catha",
+  "type": "feat",
+  "img": "icons/creatures/birds/raptor-owl-flying-moon.webp",
+  "system": {
+    "activities": {
+      "rxTsbxHfHZOXfsPA": {
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "value": 1,
+          "override": false,
+          "condition": "Tu o un alleato entro 9 m che puoi vedere fate un TS su Saggezza"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "La luce pallida di Catha rischiara la mente."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "units": "ft",
+          "value": "30",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "1",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "false",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "nitidezza-di-catha",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Nitidezza di Catha",
+        "_id": "rxTsbxHfHZOXfsPA",
+        "img": null,
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ],
+      "max": "@attributes.prof"
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Dominio della Luna, 3° livello</em></p><p>Impari a far luce sui momenti più bui della mente, proteggendo chi ti sta a cuore. Quando una creatura entro 9 metri (30 piedi) da te che puoi vedere effettua un tiro salvezza su Saggezza, puoi usare la tua reazione per concederle vantaggio al tiro.</p><p>Puoi usare questo privilegio un numero di volte pari al tuo bonus di competenza e recuperi tutti gli usi spesi quando completi un riposo lungo.</p><hr><p><strong>Automazione.</strong> Quando tu o un alleato (stessa disposizione del token) entro 9 m che puoi vedere state per fare un TS su Saggezza, al tuo giocatore compare la domanda. Se accetti il tiro ha vantaggio e si consumano un uso e la reazione. Non compare se non hai usi, se hai già usato la reazione o se sei incapacitato.</p>",
+      "chat": ""
+    },
+    "identifier": "clarity-of-catha",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 3
+    },
+    "properties": [],
+    "requirements": "Cleric",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Nitidezza - Vantaggio ai TS su Saggezza",
+          "event": "save",
+          "pass": "nearbySituational",
+          "macros": [
+            {
+              "macro": "// Nitidezza di Catha (Clarity of Catha) — ADVANTAGE ON WISDOM SAVES\n// Event: save | Pass: nearbySituational   (30 ft range handled by CAT)\n// When the cleric or an ally within 9 m makes a Wisdom save, asks the cleric's player\n// whether to use the reaction. If yes: advantage on the roll and the activity consumes a use and the reaction.\nif (typeof saveId === 'undefined' || saveId !== 'wis') return;\nif (options?.advantage) return;\nconst clarity = document;\nconst cleric = clarity.actor;\nconst rollerToken = token;                                                    // whoever rolls the save\n// CAT filters the distance with the cleric's token but does not pass it to the macro: derive it from the actor\nconst clericToken = cleric?.getActiveTokens(false, true).find(t => t.parent === rollerToken?.parent);\nif (!cleric || !clericToken || !rollerToken) return;\nconst self = rollerToken.id === clericToken.id;\nif (!self && rollerToken.disposition !== clericToken.disposition) return;     // self and allies only\nif (!(clarity.system.uses?.value > 0)) return;\nif (MidiQOL.checkIncapacitated?.(cleric, false, false)) return;\nif (cleric.inCombat && MidiQOL.hasUsedReaction(cleric)) return;\nif (!self && !MidiQOL.canSee(clericToken.object, rollerToken.object)) return;\nconst activity = clarity.system.activities.find(a => a.identifier === 'nitidezza-di-catha');\nif (!activity) return;\nconst who = self ? 'Stai' : `<strong>${rollerToken.name}</strong> sta`;\nconst yes = await dialogUtils.confirm(clarity.name,\n    `<p>${who} per fare un tiro salvezza su Saggezza.</p><p>Usi la reazione per concedere vantaggio? (usi rimasti: ${clarity.system.uses.value})</p>`,\n    {userId: queryUtils.firstOwner(cleric, true)});\nif (!yes) return;\noptions.advantage = true;\nworkflowUtils.syntheticActivityRoll(activity, [rollerToken]).catch(err => console.error(`${clarity.name}:`, err));\n",
+              "priority": 50,
+              "distance": 30
+            }
+          ]
+        },
+        {
+          "name": "Nitidezza - Animazione",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// --- Animations (JB2A via Sequencer): only if Sequencer and JB2A are active and CAT animations are not disabled ---\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (!animationUtils.sequencerCheck() || !animationUtils.jb2aCheck()) return;\nconst silver = {saturate: -0.6, brightness: 1.2};   // Catha, silver\nconst ruidus = {hue: 150, saturate: 0.4};            // Ruidus, crimson\nif (workflow.activity?.id !== 'rxTsbxHfHZOXfsPA') return;\nconst me = workflow.token?.document ?? actorUtils.getFirstToken(workflow.actor);\nconst targets = workflow.targets.size ? [...workflow.targets] : (me ? [me] : []);\ntdrSfx('psfx.1st-level-spells.detect-magic.v1.001');\nfor (const t of targets) new Sequence().effect().file('jb2a.markers.light.complete.blue').atLocation(t).scaleToObject(1.5).filter('ColorMatrix', silver).play();\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "kviDo3bY4b07oIKP",
+  "folder": "x9a7RqkI8MKFzotw",
+  "sort": 0,
+  "_key": "!items!kviDo3bY4b07oIKP"
+}

@@ -1,0 +1,306 @@
+{
+  "name": "Manifestare Iscrizioni",
+  "type": "feat",
+  "img": "icons/magic/symbols/rune-sigil-red-orange.webp",
+  "system": {
+    "activities": {
+      "manifestAttiva01": {
+        "type": "utility",
+        "name": "Manifestare Iscrizioni",
+        "_id": "manifestAttiva01",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "essence-runes",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Glifi e sigilli nascosti affiorano e brillano."
+        },
+        "duration": {
+          "units": "minute",
+          "value": "1",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "manifestEff00001",
+            "level": {},
+            "uuid": null
+          }
+        ],
+        "range": {
+          "units": "self",
+          "value": "",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "count": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 0,
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "manifestare-iscrizioni",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Discendente delle Rune, 6° livello</em></p><p>Puoi rivelare glifi e incantamenti nascosti attorno a te. Come azione, spendi una runa caricata per rivelare trappole arcane, marchi, rune, protezioni, sensori o glifi nascosti o invisibili entro 18 metri (60 piedi) da te. Brillano di luce fioca in un raggio di 1,5 metri per 1 minuto.</p><p>Hai vantaggio alle prove di Intelligenza (Arcano) per capire la natura di qualsiasi magia rivelata in questo modo, per la durata. Se i glifi rivelati hanno un significato in una lingua che non sai leggere, li capisci finché brillano come se conoscessi quella lingua.</p><hr><p><strong>Automazione.</strong> Spende una runa caricata, mostra il cerchio di 18 m e ti mette <em>Manifestare Iscrizioni</em> per 1 minuto: vantaggio ad Arcano (nativo dnd5e).</p><p><strong>Al tavolo.</strong> Cosa viene rivelato, la luce sulle iscrizioni e il vantaggio solo per la magia rivelata.</p>",
+      "chat": ""
+    },
+    "identifier": "manifest-inscriptions",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "level": 6,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Stregone (Discendente delle Rune)",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "manifestEff00001",
+      "name": "Manifestare Iscrizioni",
+      "img": "icons/magic/symbols/rune-sigil-red-orange.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "origin": null,
+      "system": {
+        "changes": [
+          {
+            "key": "system.skills.arc.roll.mode",
+            "type": "add",
+            "value": "1",
+            "phase": "initial",
+            "priority": null,
+            "_id": "dEt2V1LPJLGpbr0o",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Vantaggio alle prove di Intelligenza (Arcano) per capire la natura della magia rivelata; capisci le iscrizioni rivelate.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "start": null,
+      "showIcon": 1,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "showIcon": false
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_key": "!items.effects!ivBkBPbvH7E8SeWj.manifestEff00001"
+    }
+  ],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Manifestare - Animazione",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// Manifestare Iscrizioni (Manifest Inscriptions) — ANIMATION (18 m circle around the sorcerer)\n// Event: roll | Pass: itemRollFinished\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Discendente delle Rune | animazione non riprodotta', error); }\n};\nif (workflow.activity?.identifier !== 'manifestare-iscrizioni') return;\nconst me = workflow.token?.document ?? actorUtils.getFirstToken(actor);\nif (me) tdrFx(seq => seq.effect().file('jb2a.detect_magic.circle.blue').attachTo(me).size(24 + me.width, {gridUnits: true}).belowTokens().fadeOut(800), 'psfx.1st-level-spells.detect-magic.v1.001');\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "ivBkBPbvH7E8SeWj",
+  "folder": "9enfq5lUQJDpiVPt",
+  "sort": 0,
+  "_key": "!items!ivBkBPbvH7E8SeWj"
+}

@@ -1,0 +1,323 @@
+{
+  "name": "Colpo dell'Uragano",
+  "type": "feat",
+  "img": "icons/magic/air/wind-tornado-cyclone-white.webp",
+  "system": {
+    "activities": {
+      "ewD46yoclbjk10CR": {
+        "type": "save",
+        "name": "Balzo",
+        "_id": "ewD46yoclbjk10CR",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "override": false,
+          "condition": "Quando spingi una creatura di almeno 1,5 metri"
+        },
+        "behaviors": [],
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "expiry": null,
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "9hE3h3D7BFALLk2i",
+            "uuid": null,
+            "level": {},
+            "onSave": false
+          }
+        ],
+        "flags": {
+          "dnd5e": {
+            "riders": {
+              "activity": false
+            }
+          },
+          "cat": {
+            "hidden": true
+          }
+        },
+        "range": {
+          "units": "any",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "stationary": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "1",
+            "special": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "damage": {
+          "onSave": "none",
+          "critical": {
+            "allow": false
+          },
+          "parts": []
+        },
+        "save": {
+          "ability": [
+            "str"
+          ],
+          "dc": {
+            "calculation": "str",
+            "formula": ""
+          },
+          "visible": true,
+          "bonus": ""
+        },
+        "useConditionText": "false",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "balzo",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "targetMustBeSeen": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true,
+        "friendlySave": "default"
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Cammino del Juggernaut, 10° livello</em></p><p>A partire dal 10° livello, i tuoi colpi possono scagliare i nemici in aria, dritti contro gli attacchi dei tuoi alleati. Quando spingi una creatura di almeno 1,5 metri (5 piedi), puoi usare la tua reazione per balzare in uno spazio libero accanto a essa. Se lo fai, la creatura deve superare un tiro salvezza su Forza con CD pari a 8 + il tuo bonus di competenza + il tuo modificatore di Forza, altrimenti cade prona. Questo balzo non costa movimento e non provoca attacchi di opportunità.</p><p>Inoltre, ogni volta che spingi una creatura in uno spazio entro 1,5 metri (5 piedi) da un tuo alleato, quell'alleato può usare la sua reazione per effettuare un attacco con arma da mischia contro quella creatura.</p><p><strong>Movimento forzato.</strong> L'alleato può attaccare solo se la creatura termina il movimento forzato entro 1,5 metri da lui. Attraversare spazi adiacenti ad altri alleati non concede loro attacchi di opportunità.</p><hr><p><strong>Automazione.</strong> Dopo una spinta di Colpi Tonanti di almeno 1,5 m, se hai la reazione disponibile ti viene chiesto se balzare. Scegli uno spazio libero accanto al bersaglio: il token si sposta e <em>Balzo</em> consuma la reazione e richiede il tiro salvezza (se lo fallisce, il bersaglio è prono). Poi a ogni alleato entro 1,5 m dalla posizione finale del bersaglio, con la reazione disponibile, viene chiesto con quale arma da mischia attaccare; l'attacco consuma la sua reazione.</p>",
+      "chat": ""
+    },
+    "identifier": "hurricane-strike",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 10
+    },
+    "properties": [],
+    "requirements": "Barbarian",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Prono (Colpo dell'Uragano)",
+      "img": "systems/dnd5e/icons/svg/statuses/prone.svg",
+      "system": {
+        "magical": false,
+        "origin": {
+          "item": null,
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "message": null
+        },
+        "changes": [],
+        "conditions": "{}",
+        "rider": {
+          "statuses": []
+        }
+      },
+      "type": "base",
+      "_id": "9hE3h3D7BFALLk2i",
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [
+        "prone"
+      ],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "disableCondition": "",
+          "stackable": "noneName",
+          "expiryMode": "default",
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "disableIncapacitated": false,
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!PHb5HmPPc5NIpzz0.9hE3h3D7BFALLk2i"
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Hurricane Strike",
+          "event": "called",
+          "pass": "actorThunderousPush",
+          "macros": [
+            {
+              "macro": "// Hurricane Strike — Path of the Juggernaut (lvl 10)\n// Event: called | Pass: actorThunderousPush\n// \"data\" = {targetToken, sourceToken, distance, workflow} sent by Thunderous Blows.\n\nconst {targetToken, sourceToken: me} = data ?? {};\nif (!targetToken?.actor || !me) return;\n\nconst scene = targetToken.parent;\nconst grid = scene.grid;\nconst size = grid.size;\nconst level = scene.levels?.get(me.level);\nconst targetName = dialogUtils.getTokenName(targetToken);\nconst disabledStatuses = ['incapacitated', 'unconscious', 'dead'];\n\n// --- Animations and sounds (JB2A + PSFX via Sequencer) ---\n// They run only if Sequencer and JB2A are active and CAT animations are not disabled.\n// The sound is looked up in the Sequencer database (free \"psfx\" or Patreon version): skipped if missing.\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();\nconst sfxSpaces = fxOn ? [...new Set(['psfx', 'psfx-patreon',\n    ...game.modules.filter(m => m.active && /psfx/i.test(m.id)).map(m => m.id),\n    ...Object.keys(Sequencer.Database.entries ?? {}).filter(k => /psfx/i.test(k))])] : [];\nconst sfx = path => sfxSpaces.map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\nconst addSound = (seq, path, volume, delay = 0) => { const file = sfx(path); if (file) seq.sound().file(file).volume(volume).delay(delay); return seq; };\nconst grey = {saturate: -1, brightness: 0.9};\n\n// Leap: dust and gust at take-off; crack, dust ring and impact on landing\nconst leapAnimation = fxOn ? {macros: {\n    preAnimation: (tok, {destination: dest}) => {\n        const to = tok.getCenterPoint({x: dest.x, y: dest.y});\n        const seq = new Sequence().effect().file('jb2a.smoke.puff.side.grey').atLocation(tok).rotateTowards(to).scaleToObject(1.4);\n        addSound(seq, 'psfx.cantrips.gust.v1', 0.6);\n        seq.play();\n    },\n    postAnimation: tok => {\n        const seq = new Sequence()\n            .effect().file('jb2a.impact.ground_crack.orange.01').atLocation(tok).scaleToObject(2).belowTokens().filter('ColorMatrix', grey)\n            .effect().file('jb2a.smoke.puff.ring.01.white').atLocation(tok).scaleToObject(2).delay(50);\n        addSound(seq, 'psfx.creature.movement.flight.landing.impact.small', 0.8);\n        addSound(seq, 'psfx.impacts.bludgeoning.v1', 0.5, 20);\n        seq.play();\n    }\n}} : undefined;\n\n// Space occupied by another visible token, ignoring the Juggernaut itself\nfunction isOccupied(token, {x, y}) {\n    const rect = new PIXI.Rectangle(x, y, token.width * size, token.height * size).pad(-1);\n    return scene.tokens.some(other => other !== token && !other.hidden\n        && rect.intersects(new PIXI.Rectangle(other.x, other.y, other.width * size, other.height * size)));\n}\n\n// Unoccupied spaces adjacent to the target, reachable without crossing walls\nfunction adjacentFreePoints() {\n    const points = [];\n    const myCenter = me.getCenterPoint();\n    const minX = targetToken.x - me.width * size;\n    const maxX = targetToken.x + targetToken.width * size;\n    const minY = targetToken.y - me.height * size;\n    const maxY = targetToken.y + targetToken.height * size;\n    for (let x = minX; x <= maxX; x += size) {\n        for (let y = minY; y <= maxY; y += size) {\n            const pos = {x, y};\n            if (isOccupied(me, pos)) continue;\n            const center = me.getCenterPoint(pos);\n            if (CONFIG.Canvas.polygonBackends.move.testCollision(myCenter, center, {type: 'move', mode: 'any', level})) continue;\n            points.push(center);\n        }\n    }\n    return points;\n}\n\n// --- 1. Leap: the token moves, then the \"Leap\" reaction activity (reaction + save against Prone) ---\nif (!actorUtils.hasUsedReaction(actor) && !disabledStatuses.some(s => actor.statuses.has(s))) {\n    const points = adjacentFreePoints();\n    if (points.length) {\n        const leap = await dialogUtils.confirm(\n            document.name,\n            `Usare la reazione per balzare accanto a ${targetName}? (TS Forza o cade prono)`,\n            {userId: queryUtils.firstOwner(actor, true)}\n        );\n        if (leap) {\n            const myCenter = me.getCenterPoint();\n            const range = Math.max(...points.map(p => grid.measurePath([myCenter, p]).distance)) + grid.distance;\n            const destination = await tokenUtils.aimDestination(me, {range, allowedPoints: points, requireSight: false});\n            if (destination && !destination.cancelled) {\n                await tokenUtils.displaceToken(me, {sourceToken: me, destination, range, animation: leapAnimation});\n                // The \"Balzo\" (Leap) reaction activity consumes the reaction (Midi) and requires the save against Prone\n                const leapActivity = document.system.activities.find(a => a.identifier === 'balzo')\n                    ?? document.system.activities.find(a => a.type === 'save');\n                if (leapActivity) await workflowUtils.completeActivityUse(leapActivity, [targetToken]);\n                else genericUtils.notify(`${document.name}: activity \"Balzo\" non trovata.`, {type: 'warn', localize: false});\n            }\n        }\n    }\n}\n\n// --- 2. Allies within 5 ft of the target: reaction for a melee weapon attack ---\nconst allies = scene.tokens.filter(t => t.actor && !t.hidden\n    && t !== me && t !== targetToken\n    && t.disposition === me.disposition\n    && !disabledStatuses.some(s => t.actor.statuses.has(s))\n    && !actorUtils.hasUsedReaction(t.actor)\n    && tokenUtils.getDistance(t, targetToken) <= 5);\n\nfor (const ally of allies) {\n    const weapons = ally.actor.items.filter(i => i.type === 'weapon'\n        && (i.system.equipped || ally.actor.type === 'npc')\n        && i.system.activities?.some(a => a.type === 'attack' && a.actionType === 'mwak'));\n    if (!weapons.length) continue;\n\n    const buttons = [...weapons.map(w => [w.name, w.id]), ['Non attaccare', 'none']];\n    const choice = await dialogUtils.buttonDialog(\n        document.name,\n        `${actor.name} ha spinto ${targetName} vicino a te: usare la reazione per attaccarlo?`,\n        buttons,\n        {userId: queryUtils.firstOwner(ally.actor, true)}\n    );\n    if (!choice || choice === 'none') continue;\n\n    const weapon = ally.actor.items.get(choice);\n    const attack = weapon?.system.activities.find(a => a.type === 'attack' && a.actionType === 'mwak');\n    if (!attack) continue;\n\n    // I mark the ally's reaction myself (in combat only, like Midi does); notReaction keeps Midi from\n    // counts the off-turn attack as an opportunity attack (double mark or \"reaction already used\" prompt)\n    if (ally.actor.inCombat) await actorUtils.setReactionUsed(ally.actor);\n    await workflowUtils.completeActivityUse(attack, [targetToken], {consumeUsage: false, options: {workflowOptions: {notReaction: true}}});\n}",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "PHb5HmPPc5NIpzz0",
+  "folder": "fvaX0IWNozwqEOTP",
+  "sort": 0,
+  "_key": "!items!PHb5HmPPc5NIpzz0"
+}

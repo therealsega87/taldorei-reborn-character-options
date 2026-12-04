@@ -1,0 +1,323 @@
+{
+  "name": "Discendente delle Rune",
+  "type": "subclass",
+  "img": "modules/taldorei-reborn-character-options/assets/subclasses/stregone-rune.webp",
+  "system": {
+    "advancement": {
+      "TGDfFc4PdZMSzoFM": {
+        "_id": "TGDfFc4PdZMSzoFM",
+        "type": "ItemGrant",
+        "level": 3,
+        "title": "Privilegi della sottoclasse (3°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.sLSHdFiNBVhPYxFa",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.orWkReGfiXWfRnw6",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.CK2tdoKlP1pFao6j",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        }
+      },
+      "ABx09s1NL9J9LiXW": {
+        "_id": "ABx09s1NL9J9LiXW",
+        "type": "ItemGrant",
+        "level": 6,
+        "title": "Privilegi della sottoclasse (6°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.TvVKqbl7ggnlyKQm",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.ivBkBPbvH7E8SeWj",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        }
+      },
+      "qXzfoV9som5h1fm8": {
+        "_id": "qXzfoV9som5h1fm8",
+        "type": "ItemGrant",
+        "level": 14,
+        "title": "Privilegi della sottoclasse (14°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.HZOQbDZ6CfLoHOHw",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        }
+      },
+      "mBMmgYRRY7Dgqj5U": {
+        "_id": "mBMmgYRRY7Dgqj5U",
+        "type": "ItemGrant",
+        "level": 18,
+        "title": "Privilegi della sottoclasse (18°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.8yZ54HG3BY6eUN6o",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        }
+      },
+      "wh0FvWvoiImOKdtX": {
+        "_id": "wh0FvWvoiImOKdtX",
+        "type": "ItemGrant",
+        "level": 3,
+        "title": "Incantesimi runici (3°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplLongstride",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbEvilAndGoodPr",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplProtection",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplLesserRest",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": {
+            "ability": [],
+            "method": "spell",
+            "prepared": 2,
+            "uses": {
+              "max": "",
+              "per": "",
+              "requireSlot": false
+            }
+          },
+          "sorting": "m"
+        }
+      },
+      "IooFHeWaargynaOM": {
+        "_id": "IooFHeWaargynaOM",
+        "type": "ItemGrant",
+        "level": 5,
+        "title": "Incantesimi runici (5°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplMagicCircl",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplGlyphofWar",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": {
+            "ability": [],
+            "method": "spell",
+            "prepared": 2,
+            "uses": {
+              "max": "",
+              "per": "",
+              "requireSlot": false
+            }
+          },
+          "sorting": "m"
+        }
+      },
+      "1WIPwcuZTuzXzxIT": {
+        "_id": "1WIPwcuZTuzXzxIT",
+        "type": "ItemGrant",
+        "level": 7,
+        "title": "Incantesimi runici (7°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplDeathWard0",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplFreedomofM",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": {
+            "ability": [],
+            "method": "spell",
+            "prepared": 2,
+            "uses": {
+              "max": "",
+              "per": "",
+              "requireSlot": false
+            }
+          },
+          "sorting": "m"
+        }
+      },
+      "ktnkWaUp3Hj9faLl": {
+        "_id": "ktnkWaUp3Hj9faLl",
+        "type": "ItemGrant",
+        "level": 9,
+        "title": "Incantesimi runici (9°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplGreaterRes",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplTelekinesi",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": {
+            "ability": [],
+            "method": "spell",
+            "prepared": 2,
+            "uses": {
+              "max": "",
+              "per": "",
+              "requireSlot": false
+            }
+          },
+          "sorting": "m"
+        }
+      },
+      "glifoEgidaScale1": {
+        "_id": "glifoEgidaScale1",
+        "type": "ScaleValue",
+        "title": "Dado del Glifo dell'Egida",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "identifier": "glifo-egida",
+          "type": "dice",
+          "distance": {
+            "units": ""
+          },
+          "scale": {
+            "3": {
+              "number": null,
+              "faces": 6,
+              "modifiers": []
+            },
+            "14": {
+              "number": null,
+              "faces": 8,
+              "modifiers": []
+            }
+          }
+        }
+      }
+    },
+    "description": {
+      "value": "<p>Il misterioso intreccio e flusso della magia è temuto da molti in tutta Exandria. Ma mentre alcuni incantatori devono studiarne l'essenza nella speranza di imparare a domarla, gli stregoni possiedono il talento innato di plasmare e manovrare i filamenti erranti di potere che danno forma al mondo. Per alcuni stregoni il corpo diventa un condotto di questo potere, raccolto e conservato sotto forma di rune naturali: sono chiamati Discendenti delle Rune.</p><p>I talenti di un Discendente delle Rune sono rari, e gli stregoni con questa origine sono ricercati per essere studiati da maghi ed eruditi, spinti dalla diffusa convinzione che i segreti delle loro rune aiutino a comprendere i misteri della magia. Altri cercano a volte di ridurli in schiavitù, usando i loro corpi come batterie di incantesimi torturate per fini diabolici. I Discendenti delle Rune furono sottomessi per tutta l'<em>Età dell'Arcanum</em>, e molti dei loro contemporanei cercano oggi modi per nascondere la propria essenza: un'impresa non facile, data la natura rivelatrice dei loro doni.</p><h3>Privilegi della sottoclasse</h3><ul><li><strong>3° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.sLSHdFiNBVhPYxFa]{Rune dell'Essenza}, @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.orWkReGfiXWfRnw6]{Magia Runica}, @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.CK2tdoKlP1pFao6j]{Glifo dell'Egida}</li><li><strong>6° livello:</strong> Glifo dell'Egida (trasmissione), @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.TvVKqbl7ggnlyKQm]{Potenziamento Tramite Glifi}, @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.ivBkBPbvH7E8SeWj]{Manifestare Iscrizioni}</li><li><strong>14° livello:</strong> Glifo dell'Egida (d8), @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.HZOQbDZ6CfLoHOHw]{Torrente Runico}</li><li><strong>18° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.8yZ54HG3BY6eUN6o]{Campione Arcano}</li></ul><h3>Incantesimi runici</h3><table><tr><th>Livello da stregone</th><th>Incantesimi (sempre preparati)</th></tr><tr><td>3°</td><td>@UUID[Compendium.dnd5e.spells24.Item.phbsplLongstride]{Longstrider}, Protection from Evil and Good, Protection from Poison, Lesser Restoration</td></tr><tr><td>5°</td><td>Glyph of Warding, Magic Circle</td></tr><tr><td>7°</td><td>@UUID[Compendium.dnd5e.spells24.Item.phbsplDeathWard0]{Death Ward}, @UUID[Compendium.dnd5e.spells24.Item.phbsplFreedomofM]{Freedom of Movement}</td></tr><tr><td>9°</td><td>Greater Restoration, Telekinesis</td></tr></table><p><em>Adattamento 2024:</em> la sottoclasse si sceglie al 3° livello; i privilegi e gli incantesimi del 1° livello arrivano al 3°.</p>",
+      "chat": ""
+    },
+    "identifier": "runechild",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "classIdentifier": "sorcerer",
+    "spellcasting": {
+      "progression": "none",
+      "preparation": {
+        "formula": ""
+      },
+      "ability": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "D9a3BVXBD5vRGfRg",
+  "folder": "XKwcNYvLZyfzNt7S",
+  "sort": 0,
+  "_key": "!items!D9a3BVXBD5vRGfRg"
+}

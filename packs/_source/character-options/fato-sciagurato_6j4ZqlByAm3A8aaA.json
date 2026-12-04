@@ -1,0 +1,423 @@
+{
+  "name": "Fato Sciagurato",
+  "type": "feat",
+  "img": "icons/magic/symbols/mask-metal-silver-white.webp",
+  "system": {
+    "activities": {
+      "fsDestinoInfaus1": {
+        "type": "utility",
+        "_id": "fsDestinoInfaus1",
+        "name": "Destino Infausto",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "Tu o un alleato che vedi imponete un TS a una creatura"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            },
+            {
+              "type": "itemUses",
+              "target": "bardic-inspiration",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Il fato si fa sciagurato: il tiro salvezza diventa un tiro salvezza su Carisma."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "midiProperties": {
+          "identifier": "destino-infausto",
+          "automationOnly": false,
+          "confirmTargets": "default"
+        }
+      },
+      "fsRimpianto00001": {
+        "type": "damage",
+        "_id": "fsRimpianto00001",
+        "name": "Rimpianto",
+        "img": "systems/dnd5e/icons/svg/damage/psychic.svg",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "Il bersaglio fallisce il TS su Carisma di Fato Sciagurato"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Il rimpianto lacera la mente del bersaglio."
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "fsRimpiantoEff01",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "uuid": null
+          }
+        ],
+        "flags": {},
+        "range": {
+          "units": "any",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "damage": {
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "custom": {
+                "enabled": true,
+                "formula": "@scale.bard.inspiration"
+              },
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "psychic"
+              ],
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              },
+              "modifiers": []
+            }
+          ]
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "midiProperties": {
+          "identifier": "rimpianto",
+          "automationOnly": false,
+          "confirmTargets": "default"
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Collegio della Tragedia, 3° livello</em></p><p>Dal 3° livello sfrutti il pericolo in cui versa un nemico per instillargli un profondo senso di dolore e rovina. Quando tu o un alleato che puoi vedere costringete una creatura a effettuare un tiro salvezza, puoi spendere un utilizzo della tua Bardic Inspiration per trasformare quel tiro salvezza in un tiro salvezza su Carisma.</p><p>Se il bersaglio fallisce il tiro salvezza, tira un dado di Bardic Inspiration: il bersaglio subisce danni psichici pari al risultato ed è tormentato dal rimpianto per 1 minuto. Se in questo periodo il bersaglio scende a 0 punti ferita e può parlare, è magicamente costretto a pronunciare cupe e poetiche ultime parole prima di soccombere alle ferite.</p><p>Una volta usato questo privilegio, non puoi usarlo di nuovo finché non completi un riposo breve o lungo.</p><hr><p><strong>Automazione.</strong> Quando tu o un alleato che vedi imponete un tiro salvezza a <em>un solo</em> bersaglio, al giocatore del bardo viene chiesto se usare il privilegio (la domanda va risolta subito: il tiro dell'alleato attende). Se accetta, <em>Destino Infausto</em> consuma l'utilizzo e la Bardic Inspiration e il tiro salvezza diventa su Carisma (stessa CD). Se il bersaglio fallisce, <em>Rimpianto</em> infligge i danni psichici e applica l'effetto. Non intercetta i tiri salvezza ripetuti a fine turno né quelli imposti da regioni.</p>",
+      "chat": ""
+    },
+    "identifier": "sorrowful-fate",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 3
+    },
+    "properties": [],
+    "requirements": "Collegio della Tragedia 3",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "fsRimpiantoEff01",
+      "name": "Rimpianto",
+      "img": "systems/dnd5e/icons/svg/damage/psychic.svg",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "conditions": "{}",
+        "magical": true,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "transfer": false,
+      "statuses": [],
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Tormentato dal rimpianto. Se scende a 0 punti ferita e può parlare, pronuncia cupe e poetiche ultime parole.</p>",
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "sort": 0,
+      "origin": null,
+      "flags": {
+        "cat": {
+          "embeddedMacros": [
+            {
+              "name": "Rimpianto - Ultime parole",
+              "event": "roll",
+              "pass": "targetDamageComplete",
+              "macros": [
+                {
+                  "macro": "// Rimpianto (Regret) — poetic last words\n// Macro on the \"Rimpianto\" (Regret) EFFECT (travels with the effect on the struck creature)\n// Event: roll | Pass: targetDamageComplete\n// \"document\" = this effect; \"targetToken\"/\"ditem\" = the creature taking damage and its damage data.\n\nif (typeof ditem === 'undefined' || typeof targetToken === 'undefined') return;\nconst victim = document.parent;\nif (!victim || targetToken?.actor !== victim) return;           // the damage concerns another creature\nif (!(ditem.oldHP > 0) || ditem.newHP > 0) return;              // didn't just drop to 0 HP\n\nconst tokenDoc = targetToken.document ?? targetToken;\nawait ChatMessage.create({\n    speaker: ChatMessage.getSpeaker({actor: victim, token: tokenDoc}),\n    content: `<p><em>Tormentato dal rimpianto, ${dialogUtils.getTokenName(tokenDoc)} pronuncia cupe e poetiche ultime parole prima di soccombere…</em></p>`\n});\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Rimpianto - Animazione attiva",
+              "event": "effect",
+              "pass": "created",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\n// --- Animations (JB2A via Sequencer): only if Sequencer and JB2A are active and CAT animations are not disabled ---\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (!animationUtils.sequencerCheck() || !animationUtils.jb2aCheck()) return;\nconst fxEffect = typeof effect !== 'undefined' ? effect : document;\nif (!(fxEffect.parent instanceof Actor)) return;   // effect still on the item (template), not on a creature: no animation\nconst fxToken = (typeof token !== 'undefined' && token) || actorUtils.getFirstToken(fxEffect.parent);\nif (!fxToken) return;\nconst name = `tragedia-${fxEffect.id}`;\nif (Sequencer.EffectManager.getEffects({name}).length) return;\ntdrSfx('psfx.impacts.magicaleffects.psychic');\nnew Sequence().effect().file('jb2a.markers.drop.red.01').attachTo(fxToken).scaleToObject(0.9).opacity(0.75).filter('ColorMatrix', {hue: 220}).persist().name(name).play();\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Rimpianto - Animazione fine",
+              "event": "effect",
+              "pass": "deleted",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\nif (!animationUtils.sequencerCheck()) return;\nconst fxEffect = typeof effect !== 'undefined' ? effect : document;\nif (!(fxEffect.parent instanceof Actor)) return;   // effect still on the item (template), not on a creature: no animation\nconst fxToken = (typeof token !== 'undefined' && token) || actorUtils.getFirstToken(fxEffect.parent);\nconst name = `tragedia-${fxEffect.id}`;\nif (Sequencer.EffectManager.getEffects({name}).length) await Sequencer.EffectManager.endEffects({name});\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Rimpianto - Animazione ultime parole",
+              "event": "roll",
+              "pass": "targetDamageComplete",
+              "macros": [
+                {
+                  "macro": "// --- Animations (JB2A via Sequencer): only if Sequencer and JB2A are active and CAT animations are not disabled ---\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (!animationUtils.sequencerCheck() || !animationUtils.jb2aCheck()) return;\nif (typeof ditem === 'undefined' || typeof targetToken === 'undefined') return;\nconst victim = document.parent;\nif (!victim || targetToken?.actor !== victim) return;\nif (!(ditem.oldHP > 0) || ditem.newHP > 0) return;\ntdrSfx('psfx.cantrips.toll-the-dead.ominous-bell.001');\nnew Sequence().effect().file('jb2a.toll_the_dead.green.bell').atLocation(targetToken.document ?? targetToken).scaleToObject(1.8).filter('ColorMatrix', {saturate: -1, brightness: 1.1}).play();\n",
+                  "priority": 50
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!6j4ZqlByAm3A8aaA.fsRimpiantoEff01"
+    }
+  ],
+  "flags": {
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Fato - Cambio TS",
+          "event": "roll",
+          "pass": "nearbyPreambleComplete",
+          "macros": [
+            {
+              "macro": "// Fato Sciagurato (Wretched Fate) — College of Tragedy (lvl 3) — TRIGGER 1: save change\n// Event: roll | Pass: nearbyPreambleComplete\n// CAT filters: Dispositions Ally, Skip If Target Is Incapacitated/Unconscious/Dead (no distance limit).\n// \"document\" = this item (the bard's); \"workflow\" = the ally's (or bard's) activity that forces the save.\n// The macro starts the \"Destino Infausto\" activity (native consumption) and changes the save to Charisma.\n\nif (typeof workflow === 'undefined' || !workflow?.activity) return;\nconst abilities = workflow.activity.save?.ability;\nif (!abilities?.size) return;                                   // no save forced\nif (workflow.targets.size !== 1) return;                        // single target only\nif (abilities.size === 1 && abilities.has('cha')) return;       // already Charisma\nif (workflowUtils.getWorkflowProperty(workflow, 'sorrowfulFate')) return;\n\nconst bard = document.actor;\nif (!bard) return;\nif (!document.system.uses?.value) return;                       // already used (1/rest)\nconst inspiration = actorUtils.getItemByIdentifier(bard, 'bardic-inspiration');\nif (!inspiration?.system.uses?.value) return;                   // no Bardic Inspiration\n\nconst activity = document.system.activities.find(a => a.identifier === 'destino-infausto')\n    ?? document.system.activities.find(a => a.type === 'utility');\nif (!activity) return;\n\n// The bard must see whoever forces the save (not needed if it's the bard)\nconst casterToken = workflow.token?.document;\nconst bardToken = actorUtils.getTokens(bard).find(t => t.parent === casterToken?.parent);\nif (!bardToken) return;\n// Only you or an ally (same disposition as the bard). Explicit check: CAT's \"Ally\" filter\n// saved by the editor is the string \"ally\", and \"ally\".includes(\"all\") is true, so it lets everyone through.\nif (!casterToken || casterToken.disposition !== bardToken.disposition) return;\nif (casterToken && casterToken.actor !== bard && !tokenUtils.canSee(bardToken, casterToken)) return;\n\nconst target = workflow.targets.first();\nconst targetName = dialogUtils.getTokenName(target.document);\nconst casterName = casterToken ? dialogUtils.getTokenName(casterToken) : workflow.actor.name;\nconst abilityLabel = [...abilities].map(a => CONFIG.DND5E.abilities[a]?.label ?? a).join('/');\n\nconst accept = await dialogUtils.confirm(\n    document.name,\n    `${casterName} costringe ${targetName} a un TS su ${abilityLabel}. Usare ${document.name} per trasformarlo in un TS su Carisma? (1 uso di Bardic Inspiration)`,\n    {userId: queryUtils.firstOwner(bard, true)}\n);\nif (!accept) return;\n\nconst used = await workflowUtils.completeActivityUse(document.system.activities.get(activity.id));\nif (!used) return;                                              // cancelled or consumption failed\n\n// Change the save to Charisma (same DC)\nconst activityData = workflow.activity.toObject();\nactivityData.save.ability = ['cha'];\nworkflowUtils.setActivity(workflow, activityData);\nworkflowUtils.setWorkflowProperty(workflow, 'sorrowfulFate', {itemUuid: document.uuid, targetUuid: target.document.uuid});\n",
+              "priority": 50,
+              "dispositions": [
+                "ally"
+              ],
+              "disabled": [
+                "incapacitated",
+                "unconscious",
+                "dead"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fato - Danni",
+          "event": "roll",
+          "pass": "nearbyRollFinished",
+          "macros": [
+            {
+              "macro": "// Fato Sciagurato (Wretched Fate) — TRIGGER 2: damage and Regret on a failure\n// Event: roll | Pass: nearbyRollFinished\n// CAT filters: Dispositions Ally.\n// Starts the \"Rimpianto\" activity (psychic damage = Bardic Inspiration die + Regret effect).\n\nif (typeof workflow === 'undefined') return;\nconst data = workflowUtils.getWorkflowProperty(workflow, 'sorrowfulFate');\nif (!data || data.itemUuid !== document.uuid) return;\n\nconst failed = [...workflow.failedSaves].find(t => t.document.uuid === data.targetUuid);\nif (!failed) return;\n\nconst activity = document.system.activities.find(a => a.identifier === 'rimpianto')\n    ?? document.system.activities.find(a => a.type === 'damage');\nif (!activity) return;\n\nawait workflowUtils.syntheticActivityRoll(activity, [failed.document], {consumeUsage: false, consumeResources: false});\n",
+              "priority": 50,
+              "dispositions": [
+                "ally"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fato - Animazione cambio TS",
+          "event": "roll",
+          "pass": "nearbyPreambleComplete",
+          "macros": [
+            {
+              "macro": "// --- Animations (JB2A via Sequencer): only if Sequencer and JB2A are active and CAT animations are not disabled ---\nif (!animationUtils.sequencerCheck() || !animationUtils.jb2aCheck()) return;\n// After \"Fato - Cambio TS\" (lower priority): runs only if the feature was used on this roll\nif (typeof workflow === 'undefined') return;\nconst data = workflowUtils.getWorkflowProperty(workflow, 'sorrowfulFate');\nif (!data || data.itemUuid !== document.uuid || data.animated) return;\ndata.animated = true;\nconst target = fromUuidSync(data.targetUuid);\nif (!target) return;\nnew Sequence().effect().file('jb2a.markers.fear.dark_purple.01').atLocation(target).scaleToObject(1.4).duration(2500).fadeOut(600).play();\n",
+              "priority": 60
+            }
+          ]
+        },
+        {
+          "name": "Fato - Animazione danni",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// --- Animations (JB2A via Sequencer): only if Sequencer and JB2A are active and CAT animations are not disabled ---\nif (!animationUtils.sequencerCheck() || !animationUtils.jb2aCheck()) return;\nif (workflow.activity?.id !== 'fsRimpianto00001') return;\nfor (const t of workflow.targets) {\n    new Sequence().effect().file('jb2a.markers.horror.purple.01').atLocation(t).scaleToObject(1.5).duration(2500).fadeOut(600).play();\n}\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "6j4ZqlByAm3A8aaA",
+  "folder": "ijctHUSbDo5ours6",
+  "sort": 0,
+  "_key": "!items!6j4ZqlByAm3A8aaA"
+}

@@ -1,0 +1,451 @@
+{
+  "name": "Richiamo dei Semi d’Ombra",
+  "type": "feat",
+  "img": "icons/magic/nature/plant-sproutdirt-green.webp",
+  "system": {
+    "activities": {
+      "rsRichiamoSemi01": {
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "value": 1,
+          "override": false,
+          "condition": "Una creatura che non sia non morta né costrutto subisce danni nella tua area di Contaminare la Terra"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Semi d'ombra germogliano dalla terra corrotta."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "units": "any",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "count": "1",
+            "type": "creature",
+            "special": "La creatura danneggiata"
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "useConditionText": "false",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "richiamo-semi-ombra",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "friendlySummon": false,
+        "name": "Richiamo dei Semi d'Ombra",
+        "_id": "rsRichiamoSemi01",
+        "visibility": {
+          "identifier": "druid",
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "otherActivityId": null,
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      },
+      "rsProfiloVirg001": {
+        "type": "summon",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "units": "any",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "bonuses": {
+          "ac": "",
+          "hd": "",
+          "hp": "2 * @classes.druid.levels",
+          "attackDamage": "",
+          "saveDamage": "",
+          "healing": ""
+        },
+        "creatureSizes": [
+          "med"
+        ],
+        "creatureTypes": [
+          "plant"
+        ],
+        "match": {
+          "attacks": true,
+          "proficiency": true,
+          "saves": false,
+          "ability": "wis",
+          "disposition": false
+        },
+        "profiles": [
+          {
+            "count": "1",
+            "name": "Virgulto della Rovina",
+            "_id": "rsProfiloVirgul1",
+            "uuid": "Compendium.taldorei-reborn-character-options.actors.Actor.virgultoRovina01",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "types": []
+          }
+        ],
+        "summon": {
+          "prompt": false,
+          "mode": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": true,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "virgulto-profilo",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "friendlySummon": false,
+        "name": "Virgulto della Rovina (statistiche)",
+        "_id": "rsProfiloVirg001",
+        "visibility": {
+          "identifier": "druid",
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "img": null,
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "otherActivityId": null,
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "@prof",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Circolo della Rovina, 6° livello</em></p><p>Quando una creatura che non sia un non morto o un costrutto subisce danni all'interno dell'area del tuo privilegio Contaminare la Terra, puoi usare la tua reazione per evocare un virgulto della rovina in uno spazio libero entro 1,5 metri (5 piedi) da quella creatura. Come parte di questa reazione puoi ordinare al virgulto di effettuare un attacco contro una creatura entro 1,5 metri da lui. Il virgulto agisce poi nel tuo turno di iniziativa e obbedisce ai tuoi comandi verbali.</p><p>Il virgulto rimane finché non scende a 0 punti ferita, fino alla fine del tuo prossimo riposo lungo o finché non ne evochi un altro; a quel punto si sbriciola in poltiglia.</p><p>Puoi usare questo privilegio un numero di volte pari al tuo bonus di competenza e recuperi tutti gli usi spesi quando completi un riposo lungo.</p><hr><p><strong>Automazione.</strong> Quando una creatura (alleati compresi) a terra nella tua area di Contaminare la Terra perde punti ferita per un tiro gestito da Midi, al tuo giocatore compare la domanda, con un pulsante per ogni creatura danneggiata. Non compare se non hai usi, se hai già usato la reazione o se sei incapacitato. Se accetti, l'activity <em>Richiamo dei Semi d'Ombra</em> consuma l'uso e la reazione; un mirino mostra le caselle libere entro 1,5 m dalla creatura e, dopo il piazzamento, una finestra ti lascia scegliere chi attaccare con gli Artigli (o nessuno).</p><p>Statistiche native (activity nascosta <em>Virgulto della Rovina (statistiche)</em>): PF pari al doppio del livello da druido, competenza, attacco e CA calcolati con il tuo bonus, attacco con il tuo modificatore di attacco con incantesimo. Il virgulto entra in combattimento subito dopo di te. Un nuovo virgulto sostituisce il precedente; a 0 PF si sbriciola da solo; al riposo lungo sparisce.</p><p><strong>Al tavolo.</strong> I danni applicati a mano dalla chat non fanno comparire la domanda: usa l'activity dalla scheda prendendo come bersaglio la creatura danneggiata. L'actor <em>Virgulto della Rovina</em> deve esistere nel mondo con il suo ID (vedi istruzioni).</p>",
+      "chat": ""
+    },
+    "identifier": "call-of-the-shadowseeds",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 6
+    },
+    "properties": [],
+    "requirements": "Druid",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Semi d'Ombra - Evocazione",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// Richiamo dei Semi d'Ombra (Call of Shadowseeds) — SUMMON\n// Event: roll | Pass: itemRollFinished   (runs on the client using the activity, i.e. the druid's player)\n// Activity target = the damaged creature. The sapling appears within 1.5 m of it (CAT crosshair),\n// statistics come from the hidden summoning activity (native dnd5e bonuses), then it can attack immediately.\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (workflow.activity?.identifier !== 'richiamo-semi-ombra') return;\nconst warn = text => genericUtils.notify(`${document.name}: ${text}`, {type: 'warn', localize: false});\nconst creature = workflow.targets.first()?.document;\nif (!creature) return warn('prendi come bersaglio la creatura che ha subito danni nella tua area.');\n\n// Reaction: Midi marks it for reaction activities; if it didn't, I mark it\nif (actor.inCombat && !MidiQOL.hasUsedReaction(actor)) await actorUtils.setReactionUsed(actor);\n\nconst profileActivity = document.system.activities.find(a => a.identifier === 'virgulto-profilo');\nconst profile = profileActivity?.profiles?.[0];\nconst sourceActor = profile ? await fromUuid(profile.uuid) : null;\nif (!sourceActor) return warn('actor \"Virgulto della Rovina\" non trovato.');\n\n// Native statistics (HP, proficiency, spell attack, damage): same calculation as dnd5e summoning\nconst actorData = sourceActor.toObject();\nconst {actorUpdates} = await profileActivity.getChanges(new Actor.implementation(actorData), profile, {});\nconst {effects = [], items = [], ...rest} = actorUpdates;\nconst updates = {};\nfor (const [path, value] of Object.entries(rest)) foundry.utils.setProperty(updates, path, value);\nupdates.effects = [...actorData.effects, ...effects];\nupdates.items = actorData.items.map(itemData => {\n    const change = items.find(c => c._id === itemData._id);\n    if (!change) return itemData;\n    const {_id, ...itemChanges} = change;\n    return foundry.utils.mergeObject(itemData, foundry.utils.expandObject(itemChanges), {inplace: false});\n});\n\n// Previous saplings still existing (CAT may remember summons whose actor was already deleted)\nconst previous = summonUtils.getSummonsBySource(document).filter(old => old.actor?.id && game.actors.get(old.actor.id));\nconst summon = await summonUtils.createSummon(actor, sourceActor, {\n    sourceDocument: document,\n    initiative: 'follows',                 // acts on your initiative turn, right after you\n    identifier: 'virgulto-della-rovina',\n    size: updates.system?.traits?.size,\n    updates\n});\nif (!summon) return warn('creazione del virgulto non riuscita.');\n// Summoning a new one makes the previous one crumble\nfor (const old of previous) {\n    try { await summonUtils.deleteSummon(old); }\n    catch (error) { console.warn('Richiamo dei Semi d\\'Ombra | virgulto precedente non rimosso:', error); }\n}\n\n// Placement: unoccupied square within 1.5 m of the damaged creature\nconst proto = summon.actor.prototypeToken;\nconst destination = await tokenUtils.aimDestination(creature, {\n    range: 5,\n    requireSight: false,\n    crosshairsConfig: {icon: proto.texture.src, size: (proto.width * creature.parent.dimensions.distance) / 2}\n});\nif (!destination || destination.cancelled) {\n    await summonUtils.deleteSummon(summon);\n    return warn('piazzamento annullato: il virgulto non compare (uso e reazione restano spesi).');\n}\nconst sapling = await summonUtils.spawnSummon(summon, creature.parent, destination, {elevation: destination.elevation});\nif (!sapling) return;\n// The token just summoned may still be animating: Midi would measure distance from an intermediate position\nfor (let i = 0; i < 20 && !sapling.object; i++) await genericUtils.sleep(100);\nawait sapling.object?.movementAnimationPromise;\nawait genericUtils.sleep(300);\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();   // animations: Sequencer + JB2A, not disabled in CAT\ntdrSfx('psfx.creature.movement.burrow.breach');\nif (fxOn) new Sequence()\n    .effect().file('jb2a.plant_growth.03.round.2x2.complete.greenyellow').atLocation(sapling).scaleToObject(1.6).belowTokens()\n        .filter('ColorMatrix', {saturate: -0.5, brightness: 0.6})\n    .effect().file('jb2a.smoke.puff.centered.grey').atLocation(sapling).scaleToObject(1.3).delay(400)\n    .play();\n\n// Immediate attack (part of the same reaction): a creature within 1.5 m of the sapling, chosen by the player\nconst nearby = tokenUtils.findNearby(sapling, 5).filter(t => t.actor && t.id !== sapling.id);\nconst claws = summon.actor.items.find(i => i.type === 'weapon')?.system.activities.find(a => a.type === 'attack');\nif (!nearby.length || !claws) return;\nconst selection = await dialogUtils.selectTargetDialog(document.name,\n    'Il virgulto può attaccare subito una creatura entro 1,5 m. Chiudi la finestra per non attaccare.',\n    nearby, {skipDeadAndUnconscious: false});\nconst target = selection?.result;\nif (!target) return;\n// The attack is part of the druid's reaction: notReaction keeps Midi from spending the sapling's reaction\nawait workflowUtils.completeActivityUse(claws, [target.document ?? target], {options: {workflowOptions: {notReaction: true}}});\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Semi d'Ombra - Fine al riposo lungo",
+          "event": "rest",
+          "pass": "actorLong",
+          "macros": [
+            {
+              "macro": "// Richiamo dei Semi d'Ombra (Call of Shadowseeds) — END ON LONG REST\n// Event: rest | Pass: actorLong\n// The sapling remains until the end of your next long rest.\nfor (const summon of summonUtils.getSummonsBySource(document)) {\n    if (!summon.actor?.id || !game.actors.get(summon.actor.id)) continue;\n    try { await summonUtils.deleteSummon(summon); } catch (error) { console.warn('Richiamo dei Semi d\\'Ombra |', error); }\n}\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "57JDmeLfWXnwvGyp",
+  "folder": "XJSn9hWohhAeuF3S",
+  "sort": 0,
+  "_key": "!items!57JDmeLfWXnwvGyp"
+}

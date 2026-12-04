@@ -1,0 +1,70 @@
+{
+  "name": "Esplosione di Sangue",
+  "type": "feat",
+  "img": "icons/skills/melee/blood-slash-foam-red.webp",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Magia del Sangue, 3° livello</em></p><p>Impari a intrecciare la tua forza vitale negli incantesimi che lanci, aumentandone l'intensità a spese della tua vitalità. Ogni volta che tiri i danni di un incantesimo di 1° livello o superiore che hai lanciato, puoi scegliere di subire danni necrotici pari al livello dell'incantesimo per ritirare un numero di dadi di danno fino al tuo modificatore di Intelligenza (minimo uno). Questi danni non possono essere ridotti in alcun modo e devi usare i nuovi risultati.</p><hr><p><strong>Automazione.</strong> Quando tiri i danni di un incantesimo di 1° livello o superiore si apre la finestra dei dadi: scegli fino a mod. INT dadi (minimo 1) o annulla. Confermando subisci danni necrotici pari al livello dello slot usato, che ignorano resistenze e riduzioni (i PF temporanei li assorbono), e i dadi scelti vengono ritirati. Se il costo ti porterebbe a 0 PF la finestra ti avvisa.</p>",
+      "chat": ""
+    },
+    "identifier": "sanguine-burst",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "level": 3,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Mago (Magia del Sangue)",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Esplosione - Ritira i dadi",
+          "event": "roll",
+          "pass": "actorDamageRoll",
+          "macros": [
+            {
+              "macro": "// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Magia del Sangue | animazione non riprodotta', error); }\n};\nconst tokDoc = t => t?.document ?? t;\n// Esplosione di Sangue (Sanguine Burst) — REROLL DAMAGE DICE BY PAYING HP\n// Event: roll | Pass: actorDamageRoll   (document = «Esplosione di Sangue»; dice are rerolled in this phase)\n// Spell of 1st level or higher that deals damage: CAT dice dialog (like Empowered Spell), up to\n// INT mod. dice (min 1). If you confirm you pay necrotic damage equal to the slot level, that ignores resistances and\n// reductions (temporary HP absorb), then the chosen dice are rerolled and you keep the new results.\nconst a = document.actor;\nconst it = workflow.item;\nif (!a || workflow.actor !== a || it?.type !== 'spell') return;\nconst lvl = workflowUtils.getCastLevel(workflow) ?? it.system.level;\nif (!(lvl >= 1)) return;\nconst rolls = workflow.damageRolls ?? [];   // a single copy: this one is modified and written back to the workflow\nconst isDamage = r => !['healing', 'temphp'].includes(r.options?.type);\nif (!rolls.some(r => isDamage(r) && r.terms.some(t => !t.isDeterministic && t.faces))) return;\nconst max = Math.max(1, a.system.abilities.int.mod);\nconst hp = a.system.attributes.hp;\nconst warn = (hp.value ?? 0) + (hp.temp ?? 0) <= lvl ? `<p><strong>Attenzione:</strong> hai ${hp.value} PF, questo costo ti porta a 0.</p>` : '';\nconst sel = await dialogUtils.selectDie(rolls, document.name, `<p>Ritiri fino a <strong>${max}</strong> ${max === 1 ? 'dado' : 'dadi'} di danno di <strong>${it.name}</strong>? Costo: <strong>${lvl}</strong> danni necrotici che non possono essere ridotti. Devi usare i nuovi risultati.</p>${warn}`, {max, userId: queryUtils.firstOwner(a, true)});\nif (!sel) return;\nif (!sel.length) {   // Confirm without clicked dice = no reroll, no cost\n    genericUtils.notify(`${document.name}: nessun dado selezionato, nessun ritiro.`, {type: 'info', localize: false});\n    return;\n}\nawait a.applyDamage([{value: lvl, type: 'necrotic'}], {ignore: true});\nconst groups = new Map(), changed = new Set(), labels = [];\nfor (const key of sel) {\n    const [ri, ti, ki] = key.split('-').map(Number);\n    const term = rolls[ri]?.terms[ti], res = term?.results[ki];\n    if (!res) continue;\n    const g = groups.get(term.faces) ?? [];\n    g.push(res); groups.set(term.faces, g); changed.add(rolls[ri]);\n    labels.push(`d${term.faces} (${res.result})`);\n}\nconst fresh = [];\nfor (const [faces, g] of groups) {\n    const r = await new Roll(`${g.length}d${faces}`).evaluate();\n    fresh.push(r);\n    g.forEach((res, i) => res.result = r.terms[0].results[i].result);\n}\nfor (const r of changed) r._total = r._evaluateTotal();\nawait workflow.setDamageRolls(rolls);\nawait ChatMessage.create({speaker: ChatMessage.getSpeaker({actor: a}), flavor: `${document.name}: ${lvl} PF per ritirare ${labels.join(', ')}`, rolls: fresh});\nconst tok = tokDoc(workflow.token);\nif (tok) tdrFx(seq => seq.effect().file('jb2a.liquid.splash02.red').attachTo(tok).scaleToObject(1.5), 'psfx.cantrips.toll-the-dead.rasping-whispers.001');\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "xMXIJvfRhiB20ETy",
+  "folder": "LgqBzCadkfkBtrPq",
+  "sort": 0,
+  "_key": "!items!xMXIJvfRhiB20ETy"
+}

@@ -1,0 +1,145 @@
+{
+  "name": "Glifo del Dissanguamento",
+  "type": "feat",
+  "img": "icons/magic/symbols/rune-sigil-red-orange.webp",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll",
+          "formula": ""
+        },
+        {
+          "period": "lr",
+          "type": "recoverAll",
+          "formula": ""
+        }
+      ]
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Magia del Sangue, 10° livello</em></p><p>Quando danneggi una creatura con un incantesimo, puoi scegliere di maledirla per 1 minuto. Finché è maledetta in questo modo, ogni volta che la creatura viene colpita da un attacco subisce 1d6 danni necrotici extra. Alla fine di ognuno dei suoi turni, la creatura può effettuare un tiro salvezza su Costituzione contro la CD dei tuoi incantesimi: con un successo la maledizione finisce.</p><p>Questo privilegio non può essere usato contro creature non morte o costrutti. Una volta usato questo privilegio, non puoi farlo di nuovo finché non completi un riposo breve o lungo.</p><hr><p><strong>Automazione.</strong> Quando un tuo incantesimo ferisce delle creature, se hai l'uso ti chiede quale maledire (Annulla per nessuna; costrutti e non morti esclusi). La creatura riceve <em>Glifo del Dissanguamento</em> per 1 minuto: ogni attacco che la colpisce aggiunge 1d6 necrotico (con le sue resistenze) e a fine turno fa un TS su Costituzione contro la tua CD (fissata al momento della maledizione, Midi OverTime); se lo supera l'effetto sparisce.</p>",
+      "chat": ""
+    },
+    "identifier": "glyph-of-hemorrhaging",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "level": 10,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Mago (Magia del Sangue)",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "glifoSangueEff01",
+      "name": "Glifo del Dissanguamento",
+      "img": "icons/magic/symbols/rune-sigil-red-orange.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "origin": null,
+      "system": {
+        "changes": [],
+        "rider": {
+          "statuses": []
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Maledetto per 1 minuto: ogni attacco che ti colpisce infligge 1d6 danni necrotici extra. Alla fine di ogni tuo turno puoi fare un tiro salvezza su Costituzione contro la CD degli incantesimi del mago: con un successo la maledizione finisce.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "start": null,
+      "showIcon": 1,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "showIcon": false
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "embeddedMacros": [
+            {
+              "name": "Glifo - +1d6 necrotico quando viene colpito",
+              "event": "roll",
+              "pass": "targetDamageBonuses",
+              "macros": [
+                {
+                  "macro": "// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Magia del Sangue | animazione non riprodotta', error); }\n};\nconst tokDoc = t => t?.document ?? t;\n// Glifo del Dissanguamento (Glyph of Hemorrhaging) — +1D6 NECROTIC WHEN THE CURSED CREATURE IS HIT BY AN ATTACK\n// Event: roll | Pass: targetDamageBonuses   (document = the effect on the cursed creature; ditem = its damage)\nif (!ditem || !targetToken?.actor || document.parent !== targetToken.actor) return;\nif (!workflowUtils.isAttackType(workflow, 'attack')) return;\nconst me = tokDoc(targetToken);\nif (![...(workflow.hitTargets ?? [])].some(t => tokDoc(t) === me)) return;\nconst roll = await new Roll('1d6[necrotic]').evaluate();\nawait roll.toMessage({speaker: ChatMessage.getSpeaker({actor: targetToken.actor}), flavor: `${document.name}: il sangue sgorga`});\nworkflowUtils.modifyDamageAppliedFlat(ditem, roll.total, {type: 'necrotic', multiplier: 'auto'});\ntdrFx(seq => seq.effect().file('jb2a.markers.drop.red.02').attachTo(me).scaleToObject(1), 'psfx.impacts.magicaleffects.necrotic');\n",
+                  "priority": 50
+                }
+              ]
+            }
+          ]
+        },
+        "world": {
+          "glifoSangue": true
+        }
+      },
+      "_key": "!items.effects!BRyUe6zIwJklBLl3.glifoSangueEff01"
+    }
+  ],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Glifo - Maledizione dopo un incantesimo",
+          "event": "roll",
+          "pass": "actorRollFinished",
+          "macros": [
+            {
+              "macro": "// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Magia del Sangue | animazione non riprodotta', error); }\n};\nconst tokDoc = t => t?.document ?? t;\n// Glifo del Dissanguamento (Glyph of Hemorrhaging) — CURSE AFTER A DAMAGING SPELL\n// Event: roll | Pass: actorRollFinished   (document = «Glifo del Dissanguamento»; damage already applied)\n// One of your spells damaged creatures (not constructs, not undead, not you): with a use, choose which one to curse\n// (Cancel = none). The curse lasts 1 minute: +1d6 necrotic on attacks that hit it and a Constitution save\n// at the end of its turns against your DC (stored as a number) to shake it off.\nconst a = document.actor;\nif (!a || workflow.actor !== a || workflow.item?.type !== 'spell') return;\nconst item = a.items.get(document.id) ?? document;\nif (!(item.system.uses?.value > 0)) return;\nconst me = tokDoc(workflow.token);\nconst hurt = [...(workflow.targets ?? [])].map(tokDoc).filter(t => t?.actor && t !== me && t.actor !== a\n    && !['undead', 'construct'].includes(t.actor.system.details?.type?.value) && workflowUtils.getDamageDealt(workflow, t) > 0);\nif (!hurt.length) return;\nconst res = await dialogUtils.selectTargetDialog(item.name, `<p><strong>${workflow.item.name}</strong> ha ferito ${hurt.length === 1 ? 'una creatura' : 'più creature'}.</p><p>Vuoi maledirne una con il Glifo del Dissanguamento per 1 minuto? (Usi rimasti: ${item.system.uses.value})</p>`, hurt,\n    {type: 'one', userId: queryUtils.firstOwner(a, true), skipDeadAndUnconscious: true});\nconst target = tokDoc([res?.result ?? res].flat().find(t => t?.actor));\nif (!target) return;\nconst tpl = item.effects.get('glifoSangueEff01');\nif (!tpl) return;\nconst dc = a.system.attributes.spell?.dc ?? 10;\nconst data = tpl.toObject();\ndelete data._id;\ndata.origin = item.uuid;\ndata.transfer = false;\ndata.duration = {value: 60, units: 'seconds', expiry: null, expired: false};\ndata.system.changes = [{key: 'flags.midi-qol.OverTime', type: 'override', value: `turn=end,saveAbility=con,saveDC=${dc},saveRemoves=true,label=${item.name}`, phase: 'initial', priority: 20}];\ndata.flags = foundry.utils.mergeObject(data.flags ?? {}, {world: {glifoSangue: true, glifoCD: dc}});\nawait effectUtils.createEffects(target.actor, [data]);\nawait documentUtils.update(item, {'system.uses.spent': item.system.uses.spent + 1});\ntdrFx(seq => seq.effect().file('jb2a.condition.curse.01.001.red').attachTo(target).scaleToObject(1.5), 'psfx.cantrips.toll-the-dead.ominous-bell.001');\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "BRyUe6zIwJklBLl3",
+  "folder": "LgqBzCadkfkBtrPq",
+  "sort": 0,
+  "_key": "!items!BRyUe6zIwJklBLl3"
+}

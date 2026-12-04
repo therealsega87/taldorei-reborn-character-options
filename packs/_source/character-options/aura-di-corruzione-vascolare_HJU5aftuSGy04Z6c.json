@@ -1,0 +1,614 @@
+{
+  "name": "Aura di Corruzione Vascolare",
+  "type": "feat",
+  "img": "icons/skills/wounds/blood-cells-vessel-red-orange.webp",
+  "system": {
+    "activities": {
+      "vaAuraCorruzion1": {
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Le vene dei nemici vicini si gonfiano e cedono."
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "d2SaHDf64Yir88QL",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "uuid": null
+          }
+        ],
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "aura-di-corruzione-vascolare",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Aura di Corruzione Vascolare",
+        "_id": "vaAuraCorruzion1",
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      },
+      "vaEmorragiaVasc1": {
+        "type": "damage",
+        "_id": "vaEmorragiaVasc1",
+        "name": "Emorragia Vascolare",
+        "img": "icons/skills/wounds/blood-cells-vessel-red-orange.webp",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "Un nemico con sangue entra nell'aura per la prima volta nel turno o vi inizia il turno"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Le vene scoppiano e il sangue sgorga."
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "range": {
+          "units": "any",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "damage": {
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "number": 3,
+              "denomination": 6,
+              "bonus": "",
+              "types": [
+                "necrotic"
+              ],
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              },
+              "modifiers": []
+            }
+          ]
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "midiProperties": {
+          "identifier": "emorragia-vascolare",
+          "automationOnly": false,
+          "confirmTargets": "default"
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Dominio del Sangue, 17° livello</em></p><p>Puoi usare la tua azione per emanare un'aura letale di energia necrotica che fa scoppiare e sanguinare le vene dei nemici vicini. Per 1 minuto, qualsiasi creatura ostile dotata di sangue che si muove entro 9 metri (30 piedi) da te per la prima volta in un turno o vi inizia il proprio turno subisce 3d6 danni necrotici. Se una creatura ostile dotata di sangue recupera punti ferita mentre si trova nell'aura, ne recupera solo la metà.</p><p>Una volta usato questo privilegio, non puoi usarlo di nuovo finché non completi un riposo lungo.</p><hr><p><strong>Automazione.</strong> L'activity mette sul chierico l'effetto <em>Aura di Corruzione Vascolare</em> (luce viola, 1 minuto), che è un'aura di CAT di 9 m. Ogni nemico ostile con sangue che vi entra per la prima volta nel turno o vi inizia il turno subisce <em>Emorragia Vascolare</em> (3d6 necrotici, una sola volta per turno). Chi è già dentro quando attivi l'aura non subisce danni subito, ma all'inizio del suo turno. Finché è dentro ha <em>Corruzione Vascolare</em> (recupera solo metà dei PF). L'aura finisce dopo 1 minuto. Fuori dal combattimento l'aura non fa nulla (impostazione di CAT \"auraCombatOnly\", Meccaniche).</p><p><strong>Da sapere.</strong> \"Ostile\" segue la disposizione del token: le creature neutrali sono escluse. Le creature senza sangue sono costrutti, elementali, melme, vegetali e non morti.</p>",
+      "chat": ""
+    },
+    "identifier": "vascular-corruption-aura",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 17
+    },
+    "properties": [],
+    "requirements": "Cleric",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Aura di Corruzione Vascolare",
+      "img": "icons/skills/wounds/blood-cells-vessel-red-orange.webp",
+      "_id": "d2SaHDf64Yir88QL",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "ATL.light.bright",
+            "value": 5,
+            "priority": 20,
+            "type": "upgrade",
+            "phase": "initial",
+            "_id": "8A8nQQhTLytZVHa1",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "ATL.light.dim",
+            "value": 30,
+            "priority": 20,
+            "type": "upgrade",
+            "phase": "initial",
+            "_id": "1EibJHax3WohbFFl",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "ATL.light.color",
+            "value": "#3a1d69",
+            "priority": 20,
+            "type": "override",
+            "phase": "initial",
+            "_id": "FtupKRVcxTeG6zzl",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "ATL.light.animation.type",
+            "value": "energy",
+            "priority": 20,
+            "type": "override",
+            "phase": "initial",
+            "_id": "ZLD7jMWLhzcNJBjb",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "ATL.light.shadows",
+            "value": 0.2,
+            "priority": 20,
+            "type": "override",
+            "phase": "initial",
+            "_id": "5nIVyZKLIocdJWSB",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Un'aura di energia necrotica di 9 metri ti circonda per 1 minuto.</p>",
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "disableCondition": "",
+          "stackable": "noneName",
+          "showIcon": false,
+          "disableIncapacitated": false,
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "specialDuration": [],
+          "enableCondition": "",
+          "selfTarget": true,
+          "selfTargetAlways": false,
+          "dontApply": false
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "macros": {
+            "aura": [
+              {
+                "source": "cat",
+                "rules": "all",
+                "identifier": "aura"
+              }
+            ]
+          },
+          "genericConfig": {
+            "cat": {
+              "aura": {
+                "radius": "30",
+                "dispositions": [
+                  "enemy"
+                ],
+                "includeSelf": false,
+                "walls": false,
+                "effect": "vaCorruzioneEff1",
+                "enterActivity": "vaEmorragiaVasc1",
+                "turnStartActivity": "vaEmorragiaVasc1",
+                "oncePerTurn": true,
+                "enterOnCreate": false,
+                "filter": "embedded|Aura - Solo nemici con sangue"
+              }
+            }
+          },
+          "embeddedMacros": [
+            {
+              "name": "Aura - Solo nemici con sangue",
+              "event": "aura",
+              "pass": "filter",
+              "macros": [
+                {
+                  "macro": "// Aura di Corruzione Vascolare (Aura of Vascular Corruption) — WHO IS IN THE AURA\n// Event: aura | Pass: filter   (synchronous; true = the creature is in the aura)\n// Only creatures hostile to the cleric (not neutral ones) and with blood: only they suffer Vascular Hemorrhage\n// and receive Vascular Corruption. Without blood: constructs, elementals, oozes, plants, undead.\nconst BLOODLESS = ['construct', 'elemental', 'ooze', 'plant', 'undead'];\nconst type = target?.system.details?.type?.value ?? target?.system.details?.race?.system?.type?.value ?? 'humanoid';\nif (BLOODLESS.includes(type)) return false;\nconst casterDisp = sourceToken.disposition, disp = targetToken.disposition;\nreturn casterDisp === 0 ? disp !== 0 : disp === -casterDisp;\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Aura - Animazione attiva",
+              "event": "effect",
+              "pass": "created",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\n// --- Animations and sounds (JB2A + PSFX via Sequencer) ---\n// They run only if Sequencer and JB2A are active and CAT animations are not disabled.\n// The sound is looked up in the Sequencer database (free \"psfx\" or Patreon version): skipped if missing.\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();\nif (!fxOn) return;\nconst sfxSpaces = fxOn ? [...new Set(['psfx', 'psfx-patreon',\n    ...game.modules.filter(m => m.active && /psfx/i.test(m.id)).map(m => m.id),\n    ...Object.keys(Sequencer.Database.entries ?? {}).filter(k => /psfx/i.test(k))])] : [];\nconst sfx = path => sfxSpaces.map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\nconst addSound = (seq, path, volume, delay = 0) => { const file = sfx(path); if (file) seq.sound().file(file).volume(volume).delay(delay); return seq; };\nconst grey = {saturate: -1, brightness: 0.9};\nconst blood = {hue: 120, saturate: 0.4, brightness: 0.8};\nconst red = {hue: 80, saturate: 0.3};\nconst fxEffect = typeof effect !== 'undefined' ? effect : document;\nif (!(fxEffect.parent instanceof Actor)) return;   // effect still on the item (template), not on a creature: no animation\nconst fxToken = (typeof token !== 'undefined' && token) || actorUtils.getFirstToken(fxEffect.parent);\nif (!fxToken) return;\nconst name = `sangue-${fxEffect.id}`;\nif (Sequencer.EffectManager.getEffects({name}).length) return;\n// Size taken from the actual aura (radius of the CAT aura on this effect, measured from the token edge),\n// converted to the scene's unit; then the on-screen scale chosen (70%).\n// \"small\" version of the file: the \"large\" one is too heavy for Sequencer.\nconst grid = fxToken.parent.grid;\nconst radiusFt = Number(fxEffect.flags?.cat?.genericConfig?.cat?.aura?.radius) || 30;\nconst radiusUnits = distanceUtils.convertDistance(fxToken.parent, radiusFt);\n// Sequencer: with gridUnits the size is in SQUARES. The CAT aura is measured from the token edge:\n// radius in squares = aura radius / grid distance + half the token\nconst radiusSq = radiusUnits / grid.distance + fxToken.width / 2;\nconst seq = new Sequence().effect().file('jb2a.template_circle.aura.01.loop.small.bluepurple').attachTo(fxToken)\n    .size(2 * radiusSq, {gridUnits: true}).belowTokens().opacity(0.55).filter('ColorMatrix', {hue: 100, saturate: 0.3, brightness: 0.8})\n    .shape('circle', {radius: radiusSq, gridUnits: true, isMask: true})\n    .tieToDocuments(fxEffect).persist().name(name);\naddSound(seq, 'psfx.incantations.masculine.001.demonic.harm.001', 0.5);\nseq.play();\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Aura - Animazione fine",
+              "event": "effect",
+              "pass": "deleted",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\nif (!animationUtils.sequencerCheck()) return;\nconst fxEffect = typeof effect !== 'undefined' ? effect : document;\nif (!(fxEffect.parent instanceof Actor)) return;   // effect still on the item (template), not on a creature: no animation\nconst fxToken = (typeof token !== 'undefined' && token) || actorUtils.getFirstToken(fxEffect.parent);\nconst name = `sangue-${fxEffect.id}`;\nif (Sequencer.EffectManager.getEffects({name}).length) await Sequencer.EffectManager.endEffects({name});\n",
+                  "priority": 50
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "origin": null,
+      "_key": "!items.effects!HJU5aftuSGy04Z6c.d2SaHDf64Yir88QL"
+    },
+    {
+      "name": "Corruzione Vascolare",
+      "img": "icons/skills/wounds/blood-cells-disease-green.webp",
+      "_id": "vaCorruzioneEff1",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "healing",
+            "phase": "initial",
+            "_id": "vaHealingHalf001",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Nell'aura di corruzione vascolare: recupera solo metà dei punti ferita.</p>",
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "disableCondition": "",
+          "stackable": "noneName",
+          "showIcon": false,
+          "disableIncapacitated": false,
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "specialDuration": [],
+          "enableCondition": "",
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {}
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "origin": null,
+      "_key": "!items.effects!HJU5aftuSGy04Z6c.vaCorruzioneEff1"
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Aura - Animazione emorragia",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// --- Animations and sounds (JB2A + PSFX via Sequencer) ---\n// They run only if Sequencer and JB2A are active and CAT animations are not disabled.\n// The sound is looked up in the Sequencer database (free \"psfx\" or Patreon version): skipped if missing.\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();\nif (!fxOn) return;\nconst sfxSpaces = fxOn ? [...new Set(['psfx', 'psfx-patreon',\n    ...game.modules.filter(m => m.active && /psfx/i.test(m.id)).map(m => m.id),\n    ...Object.keys(Sequencer.Database.entries ?? {}).filter(k => /psfx/i.test(k))])] : [];\nconst sfx = path => sfxSpaces.map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\nconst addSound = (seq, path, volume, delay = 0) => { const file = sfx(path); if (file) seq.sound().file(file).volume(volume).delay(delay); return seq; };\nconst grey = {saturate: -1, brightness: 0.9};\nconst blood = {hue: 120, saturate: 0.4, brightness: 0.8};\nconst red = {hue: 80, saturate: 0.3};\nif (workflow.activity?.id !== 'vaEmorragiaVasc1') return;\nconst me = workflow.token?.document ?? actorUtils.getFirstToken(workflow.actor);\nfor (const t of workflow.targets) {\n    const seq = new Sequence()\n        .effect().file('jb2a.liquid.splash.blue').atLocation(t).scaleToObject(1.6).filter('ColorMatrix', blood)\n        .effect().file('jb2a.markers.drop.red.01').atLocation(t).scaleToObject(1.1).delay(200).duration(2000).fadeOut(500);\n    addSound(seq, 'psfx.weapon-swooshes.necrotic.v1.group01', 0.6);\n    addSound(seq, 'psfx.impacts.magicaleffects.necrotic', 0.6, 150);\n    seq.play();\n}\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "HJU5aftuSGy04Z6c",
+  "folder": "xUbnl0QlvQ95YicY",
+  "sort": 0,
+  "_key": "!items!HJU5aftuSGy04Z6c"
+}

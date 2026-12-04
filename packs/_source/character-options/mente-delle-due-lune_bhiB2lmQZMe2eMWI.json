@@ -1,0 +1,364 @@
+{
+  "name": "Mente delle Due Lune",
+  "type": "feat",
+  "img": "icons/magic/symbols/star-rising-purple.webp",
+  "system": {
+    "description": {
+      "value": "<p><em>Dominio della Luna, 6° livello — Incanalare Divinità</em></p><p>Puoi usare Incanalare Divinità per invocare la duplice magia delle lune di Exandria. Spendendo un uso di Incanalare Divinità puoi lanciare un secondo incantesimo a concentrazione mentre ti stai già concentrando su un primo, purché entrambi siano incantesimi del Dominio della Luna. Se devi effettuare un tiro salvezza su Costituzione per mantenere la concentrazione su entrambi gli incantesimi, lo effettui con svantaggio. Se lo fallisci, perdi la concentrazione su entrambi.</p><hr><p><strong>Automazione.</strong> Non si usa dalla scheda. Quando ti concentri su un incantesimo della Luna e ne lanci un secondo della Luna, compare la domanda se spendere Incanalare Divinità. Se accetti, a fine lancio mantieni entrambe le concentrazioni, l'uso viene consumato e sulla scheda compare l'effetto <em>Mente delle Due Lune</em> (svantaggio ai TS di concentrazione). L'effetto sparisce appena una delle due concentrazioni finisce. Un TS di concentrazione fallito le fa terminare entrambe. Se lanci un terzo incantesimo a concentrazione, perdi entrambe le precedenti.</p><p>Se uno dei due incantesimi non è della Luna il privilegio non interviene e scegli quale concentrazione tenere, come sempre. Eclissi Infausta conta come incantesimo della Luna.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "type": {
+      "value": "class",
+      "subtype": "channelDivinity"
+    },
+    "prerequisites": {
+      "level": 6,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Cleric",
+    "activities": {
+      "b9E6VlaXR3gSClhc": {
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "Lanci un secondo incantesimo della Luna a concentrazione mentre ti concentri su un primo"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "channel-divinity",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Catha e Ruidus si allineano: la mente regge due incantesimi insieme."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "special": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "mente-due-lune",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Mente delle Due Lune",
+        "_id": "b9E6VlaXR3gSClhc",
+        "img": null,
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "enchant": {},
+    "identifier": "mind-of-two-moons",
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [
+    {
+      "name": "Mente delle Due Lune",
+      "img": "icons/magic/symbols/star-rising-purple.webp",
+      "transfer": false,
+      "_id": "FVTG0SwDThLOy9td",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.attributes.concentration.limit",
+            "type": "add",
+            "value": "1",
+            "phase": "initial",
+            "priority": 20,
+            "_id": "mdlLimiteConc001",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.attributes.concentration.roll.mode",
+            "type": "add",
+            "value": "-1",
+            "phase": "initial",
+            "priority": 20,
+            "_id": "cCRQYdHZerRsC1vp",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Ti concentri su due incantesimi del Dominio della Luna. I tiri salvezza per mantenere la concentrazione hanno svantaggio; se ne fallisci uno, perdi entrambi gli incantesimi.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "enableCondition": "",
+          "disableCondition": "",
+          "stackable": "noneName",
+          "showIcon": false,
+          "disableIncapacitated": false,
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "origin": null,
+      "_key": "!items.effects!bhiB2lmQZMe2eMWI.FVTG0SwDThLOy9td"
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Mente - Attivazione",
+          "event": "roll",
+          "pass": "actorPreTargeting",
+          "macros": [
+            {
+              "macro": "// Mente delle Due Lune (Mind of Two Moons) — ACTIVATION\n// Event: roll | Pass: actorPreTargeting   (runs for every cleric activity, before dnd5e decides\n// which concentration to end; returning a \"truthy\" value would cancel the cast: here only \"return;\")\n// If the cleric is concentrating on ONE Moon spell and casts a second Moon spell, asks whether\n// to spend Channel Divinity. If yes, applies the item's effect (concentration limit 2, disadvantage\n// on concentration saves) pending: the end-of-cast macro confirms it.\n// If either one isn't a Moon spell it does nothing: dnd5e lets you choose which concentration to keep.\nconst FLAG = 'menteDueLune', END_FLAG = 'menteDueLuneFine';\nconst MOON = new Set(['faerie-fire', 'silent-image', 'invisibility', 'moonbeam', 'hypnotic-pattern', 'major-image',\n    'greater-invisibility', 'hallucinatory-terrain', 'dream', 'passwall', 'eclipse-of-ill-omen']);\nconst feat = document;\nconst isMoon = it => !!it && MOON.has(it.system.identifier);\nconst featureEffect = () => actor.effects.find(e => e.getFlag('world', FLAG));\n\n// Cleanup: marker or effect left by a cancelled cast, or an effect no longer valid\nif (actor.getFlag('world', END_FLAG)) await actor.unsetFlag('world', END_FLAG);\nconst old = featureEffect();\nif (old && (old.getFlag('world', FLAG)?.pending || actor.concentration.effects.size < 2)) await old.delete();\n\nif (typeof activity === 'undefined' || !activity?.requiresConcentration || activity.item?.id === feat.id) return;\nif (game.settings.get('dnd5e', 'disableConcentration')) return;\nconst spell = activity.item;\n\n// Feature active and third concentration: dnd5e ends one, the end-of-cast macro the other\nif (featureEffect()) {\n    await actor.setFlag('world', END_FLAG, {itemId: spell.id});\n    genericUtils.notify(`${feat.name}: lanciando ${spell.name} perdi la concentrazione su entrambi gli incantesimi attuali.`, {type: 'info', localize: false});\n    return;\n}\n\nconst {effects} = actor.concentration;\nif (effects.size !== 1 || (actor.system.attributes.concentration?.limit ?? 1) > 1) return;\nconst current = effects.first();\nconst currentItem = actor.items.get(current.getFlag('dnd5e', 'item')?.id);\nif (!isMoon(spell) || !isMoon(currentItem)) return;\n\nconst mind = feat.system.activities.find(a => a.identifier === 'mente-due-lune');\nconst channel = actor.items.get(mind?.consumption.targets[0]?.target);\nif (!channel) { genericUtils.notify(`${feat.name}: nessun Incanalare Divinità (identifier channel-divinity) su questo personaggio.`, {type: 'warn', localize: false}); return; }\nif (!(channel.system.uses?.value > 0)) return;\n\nconst yes = await dialogUtils.confirm(feat.name,\n    `<p>Ti stai già concentrando su <strong>${currentItem.name}</strong>.</p>` +\n    `<p>Spendi Incanalare Divinità (${channel.system.uses.value} rimasti) per mantenere la concentrazione anche su <strong>${spell.name}</strong>?</p>` +\n    `<p><em>Finché li mantieni entrambi, i TS di concentrazione hanno svantaggio; se ne fallisci uno, perdi entrambi.</em></p>`);\nif (!yes) return;\n\nconst effectData = feat.effects.contents[0].toObject();\ndelete effectData._id;\neffectData.origin = feat.uuid;\neffectData.transfer = false;\nfoundry.utils.setProperty(effectData, `flags.world.${FLAG}`, {pending: true, itemId: spell.id, firstEffectId: current.id});\nawait actor.createEmbeddedDocuments('ActiveEffect', [effectData]);\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Mente - Conferma",
+          "event": "roll",
+          "pass": "actorPreambleComplete",
+          "macros": [
+            {
+              "macro": "// Mente delle Due Lune (Mind of Two Moons) — CONFIRMATION (as in the working v13 version)\n// Event: roll | Pass: actorPreambleComplete   (after Midi has started the new concentration,\n// before the rest of the cast; returning a \"truthy\" value would cancel the cast: here only \"return;\")\n// Case 1: third concentration with the feature active → only the new one remains.\n// Case 2: second concentration started → effect dependent on BOTH, marked to be confirmed at the end of the cast.\nconst FLAG = 'menteDueLune', END_FLAG = 'menteDueLuneFine';\nconst itemId = workflow.item?.id;\nconst newConcentration = actor.effects.get(workflow.chatCard?.system?.concentration)\n    ?? Array.from(actor.concentration.effects).find(e => e.getFlag('dnd5e', 'item')?.id === itemId);\nconst featureEffect = () => actor.effects.find(e => e.getFlag('world', FLAG));\n\nconst end = actor.getFlag('world', END_FLAG);\nif (end) {\n    if (end.itemId !== itemId) return;\n    await actor.unsetFlag('world', END_FLAG);\n    for (const effect of Array.from(actor.concentration.effects)) {\n        if (effect.id === newConcentration?.id || !actor.effects.has(effect.id)) continue;\n        await actor.endConcentration(effect);\n    }\n    // The effect depends on the old concentrations: dnd5e deletes it by itself. Safety net if it remains.\n    await new Promise(r => setTimeout(r, 500));\n    const fx = featureEffect();\n    if (fx && actor.effects.has(fx.id)) await fx.delete().catch(() => null);\n    return;\n}\n\nconst effect = featureEffect();\nconst data = effect?.getFlag('world', FLAG);\nif (!data?.pending || data.itemId !== itemId) return;\nconst first = actor.effects.get(data.firstEffectId);\nif (!first || !newConcentration || first.id === newConcentration.id) { await effect.delete(); return; }\n// Native dnd5e dependency on BOTH concentrations: when one ends, the effect disappears.\nfor (const concentration of [first, newConcentration]) {\n    const dependents = concentration.getFlag('dnd5e', 'dependents') ?? [];\n    if (!dependents.some(d => d.uuid === effect.uuid)) await concentration.setFlag('dnd5e', 'dependents', [...dependents, {uuid: effect.uuid}]);\n}\nawait effect.setFlag('world', FLAG, {...data, pending: false, consume: true});\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Mente - Consumo",
+          "event": "roll",
+          "pass": "actorRollFinished",
+          "macros": [
+            {
+              "macro": "// Mente delle Due Lune (Mind of Two Moons) — CHANNEL DIVINITY CONSUMPTION\n// Event: roll | Pass: actorRollFinished   (at the end of the cast, outside the spell's workflow)\n// The item's hidden activity consumes Channel Divinity and writes to chat.\nconst FLAG = 'menteDueLune';\nconst effect = actor.effects.find(e => e.getFlag('world', FLAG));\nconst data = effect?.getFlag('world', FLAG);\nif (!data?.consume || data.itemId !== workflow.item?.id) return;\nawait effect.setFlag('world', FLAG, {...data, consume: false});\nconst mind = document.system.activities.find(a => a.identifier === 'mente-due-lune');\nif (mind) await workflowUtils.syntheticActivityRoll(mind, []);\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Mente - Animazione",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// --- Animations (JB2A via Sequencer): only if Sequencer and JB2A are active and CAT animations are not disabled ---\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (!animationUtils.sequencerCheck() || !animationUtils.jb2aCheck()) return;\nconst silver = {saturate: -0.6, brightness: 1.2};   // Catha, silver\nconst ruidus = {hue: 150, saturate: 0.4};            // Ruidus, crimson\nif (workflow.activity?.id !== 'b9E6VlaXR3gSClhc') return;\nconst me = workflow.token?.document ?? actorUtils.getFirstToken(workflow.actor);\nif (!me) return;\ntdrSfx('psfx.cantrips.dancing-lights.v1.002');\nnew Sequence()\n    .effect().file('jb2a.markers.light_orb.complete.blue').atLocation(me, {offset: {x: -0.35, y: -0.35}, gridUnits: true}).scaleToObject(0.8).filter('ColorMatrix', silver)\n    .effect().file('jb2a.markers.light_orb.complete.blue').atLocation(me, {offset: {x: 0.35, y: -0.35}, gridUnits: true}).scaleToObject(0.8).filter('ColorMatrix', ruidus).delay(250)\n    .play();\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "bhiB2lmQZMe2eMWI",
+  "folder": "x9a7RqkI8MKFzotw",
+  "sort": 0,
+  "_key": "!items!bhiB2lmQZMe2eMWI"
+}

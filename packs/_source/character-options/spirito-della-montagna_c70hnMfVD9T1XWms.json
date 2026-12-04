@@ -1,0 +1,199 @@
+{
+  "name": "Spirito della Montagna",
+  "type": "feat",
+  "img": "icons/magic/defensive/armor-stone-skin.webp",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Cammino del Juggernaut, 3° livello</em></p><p>Al 3° livello imbrigli la tua furia per ancorare i piedi al suolo, diventando un baluardo di forza. Mentre sei in ira non puoi essere buttato a terra prono né essere spostato lungo il terreno contro la tua volontà.</p><hr><p><strong>Automazione.</strong> Mentre sei in Ira l'immunità a Prono compare in scheda e ogni tentativo di renderti prono viene bloccato, con un messaggio in chat. Spinte e spostamenti forzati lungo il terreno vengono annullati; se a spostarti è un alleato, ti viene chiesto se accetti. Non si applica se stai volando o fluttuando, agli spostamenti solo verticali né a quelli che compi tu (per esempio il balzo di Colpo dell'Uragano).</p><p><strong>Regola della casa.</strong> Se entri in Ira mentre sei prono, ti rialzi subito senza spendere movimento (messaggio in chat).</p>",
+      "chat": ""
+    },
+    "identifier": "spirit-of-the-mountain",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 3
+    },
+    "properties": [],
+    "requirements": "Barbarian",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Spirito della Montagna",
+      "img": "icons/magic/defensive/armor-stone-skin.webp",
+      "system": {
+        "magical": false,
+        "origin": {
+          "item": null,
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "message": null
+        },
+        "changes": [
+          {
+            "key": "system.traits.ci.value",
+            "type": "add",
+            "value": "prone",
+            "phase": "initial",
+            "_id": "6ZGVmcmFYk2tlKjb",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
+        "conditions": "{}",
+        "rider": {
+          "statuses": []
+        }
+      },
+      "type": "base",
+      "_id": "Tan6czzJjr941xlG",
+      "disabled": true,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "disableCondition": "",
+          "stackable": "noneName",
+          "expiryMode": "default",
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "disableIncapacitated": false,
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!c70hnMfVD9T1XWms.Tan6czzJjr941xlG"
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Spirit - No Prone",
+          "event": "effect",
+          "pass": "actorDoCreated",
+          "macros": [
+            {
+              "macro": "// Spirito della Montagna (Spirit of the Mountain) — no Prone while raging\n// Event: effect | Pass: actorDoCreated\n// \"effect\" = data of the effect about to be created. Return true = creation cancelled.\n\nconst rage = actorUtils.getEffects(actor).find(e => e.active\n    && (documentUtils.getIdentifier(e) === 'rage' || e.parent?.system?.identifier === 'rage'));\nif (!rage) return;\n\nconst statuses = Array.from(effect.statuses ?? []);\nif (!statuses.includes('prone')) return;\n\n// --- Animations and sounds (JB2A + PSFX via Sequencer) ---\n// They run only if Sequencer and JB2A are active and CAT animations are not disabled.\n// The sound is looked up in the Sequencer database (free \"psfx\" or Patreon version): skipped if missing.\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();\nconst sfxSpaces = fxOn ? [...new Set(['psfx', 'psfx-patreon',\n    ...game.modules.filter(m => m.active && /psfx/i.test(m.id)).map(m => m.id),\n    ...Object.keys(Sequencer.Database.entries ?? {}).filter(k => /psfx/i.test(k))])] : [];\nconst sfx = path => sfxSpaces.map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\nconst addSound = (seq, path, volume, delay = 0) => { const file = sfx(path); if (file) seq.sound().file(file).volume(volume).delay(delay); return seq; };\nconst grey = {saturate: -1, brightness: 0.9};\n\n// Animation: the ground cracks under the Juggernaut, who holds firm\nconst rootToken = token ?? actorUtils.getFirstToken(actor);\nif (fxOn && rootToken) {\n    const seq = new Sequence()\n        .effect().file('jb2a.impact.ground_crack.orange.02').atLocation(rootToken).scaleToObject(2.2).belowTokens().filter('ColorMatrix', grey)\n        .effect().file('jb2a.impact.ground_crack.still_frame.02').atLocation(rootToken).scaleToObject(2.2).belowTokens().filter('ColorMatrix', grey)\n            .delay(900).duration(4000).fadeIn(300).fadeOut(1500);\n    addSound(seq, 'psfx.casting.earth.001', 0.7);\n    seq.play();\n}\n\nawait ChatMessage.create({\n    speaker: ChatMessage.getSpeaker({actor, token}),\n    content: `<p><strong>Spirito della Montagna:</strong> ${actor.name} è in Ira e non può essere buttato a terra.</p>`\n});\n\n// Effect that only grants Prone: block it entirely\nif (statuses.length === 1) return true;\n\n// Effect with other conditions: remove Prone only and keep the rest\nconst remaining = statuses.filter(s => s !== 'prone');\nif (typeof effect.updateSource === 'function') effect.updateSource({statuses: remaining});\nelse effect.statuses = remaining;",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Spirit - No Slide",
+          "event": "move",
+          "pass": "actorSlide",
+          "macros": [
+            {
+              "macro": "// Spirito della Montagna (Spirit of the Mountain) — no straight-line pushes while raging\n// Event: move | Pass: actorSlide\n// \"token\" = the moved Juggernaut, \"sourceToken\" = the pusher, \"range\" = distance (negative for a pull).\n// To cancel, return -range: the sum is 0 (returning 0 doesn't work in CAT).\n\nif (!range) return;\n\nconst rage = actorUtils.getEffects(actor).find(e => e.active\n    && (documentUtils.getIdentifier(e) === 'rage' || e.parent?.system?.identifier === 'rage'));\nif (!rage) return;\n\n// Flying is not \"along the ground\"\nif (actor.statuses.has('flying') || actor.statuses.has('hovering')) return;\n\n// Push from an ally: ask the player whether to accept it\nif (sourceToken && sourceToken.disposition === token.disposition) {\n    const accept = await dialogUtils.confirm(\n        'Spirito della Montagna',\n        `${sourceToken.name} vuole spostarti. Accetti?`,\n        {userId: queryUtils.firstOwner(actor, true)}\n    );\n    if (accept) return;\n}\n\n// --- Animations and sounds (JB2A + PSFX via Sequencer) ---\n// They run only if Sequencer and JB2A are active and CAT animations are not disabled.\n// The sound is looked up in the Sequencer database (free \"psfx\" or Patreon version): skipped if missing.\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();\nconst sfxSpaces = fxOn ? [...new Set(['psfx', 'psfx-patreon',\n    ...game.modules.filter(m => m.active && /psfx/i.test(m.id)).map(m => m.id),\n    ...Object.keys(Sequencer.Database.entries ?? {}).filter(k => /psfx/i.test(k))])] : [];\nconst sfx = path => sfxSpaces.map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\nconst addSound = (seq, path, volume, delay = 0) => { const file = sfx(path); if (file) seq.sound().file(file).volume(volume).delay(delay); return seq; };\nconst grey = {saturate: -1, brightness: 0.9};\n\n// Animation: the ground cracks under the Juggernaut, who holds firm\nconst rootToken = token ?? actorUtils.getFirstToken(actor);\nif (fxOn && rootToken) {\n    const seq = new Sequence()\n        .effect().file('jb2a.impact.ground_crack.orange.02').atLocation(rootToken).scaleToObject(2.2).belowTokens().filter('ColorMatrix', grey)\n        .effect().file('jb2a.impact.ground_crack.still_frame.02').atLocation(rootToken).scaleToObject(2.2).belowTokens().filter('ColorMatrix', grey)\n            .delay(900).duration(4000).fadeIn(300).fadeOut(1500);\n    addSound(seq, 'psfx.casting.earth.001', 0.7);\n    seq.play();\n}\n\nawait ChatMessage.create({\n    speaker: ChatMessage.getSpeaker({actor, token}),\n    content: `<p><strong>Spirito della Montagna:</strong> ${actor.name} è in Ira e resta saldo, non viene spostato.</p>`\n});\nreturn -range;",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Spirit - No Displace",
+          "event": "move",
+          "pass": "actorDisplace",
+          "macros": [
+            {
+              "macro": "// Spirito della Montagna (Spirit of the Mountain) — no chosen forced movement (e.g. Thunderous Blows) while raging\n// Event: move | Pass: actorDisplace\n// Return true = movement cancelled.\n\nconst rage = actorUtils.getEffects(actor).find(e => e.active\n    && (documentUtils.getIdentifier(e) === 'rage' || e.parent?.system?.identifier === 'rage'));\n// Self-caused movement (e.g. Hurricane Strike leap): it's voluntary\nif (sourceToken?.uuid === token.uuid) return;\nif (!rage) return;\n\n// Vertical-only movement (e.g. falling): not \"along the ground\"\nif (destination && destination.x === token.x && destination.y === token.y) return;\n\n// Flying is not \"along the ground\"\nif (actor.statuses.has('flying') || actor.statuses.has('hovering')) return;\n\n// Movement caused by an ally: ask the player whether to accept it\nif (sourceToken && sourceToken.disposition === token.disposition) {\n    const accept = await dialogUtils.confirm(\n        'Spirito della Montagna',\n        `${sourceToken.name} vuole spostarti. Accetti?`,\n        {userId: queryUtils.firstOwner(actor, true)}\n    );\n    if (accept) return;\n}\n\n// --- Animations and sounds (JB2A + PSFX via Sequencer) ---\n// They run only if Sequencer and JB2A are active and CAT animations are not disabled.\n// The sound is looked up in the Sequencer database (free \"psfx\" or Patreon version): skipped if missing.\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();\nconst sfxSpaces = fxOn ? [...new Set(['psfx', 'psfx-patreon',\n    ...game.modules.filter(m => m.active && /psfx/i.test(m.id)).map(m => m.id),\n    ...Object.keys(Sequencer.Database.entries ?? {}).filter(k => /psfx/i.test(k))])] : [];\nconst sfx = path => sfxSpaces.map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\nconst addSound = (seq, path, volume, delay = 0) => { const file = sfx(path); if (file) seq.sound().file(file).volume(volume).delay(delay); return seq; };\nconst grey = {saturate: -1, brightness: 0.9};\n\n// Animation: the ground cracks under the Juggernaut, who holds firm\nconst rootToken = token ?? actorUtils.getFirstToken(actor);\nif (fxOn && rootToken) {\n    const seq = new Sequence()\n        .effect().file('jb2a.impact.ground_crack.orange.02').atLocation(rootToken).scaleToObject(2.2).belowTokens().filter('ColorMatrix', grey)\n        .effect().file('jb2a.impact.ground_crack.still_frame.02').atLocation(rootToken).scaleToObject(2.2).belowTokens().filter('ColorMatrix', grey)\n            .delay(900).duration(4000).fadeIn(300).fadeOut(1500);\n    addSound(seq, 'psfx.casting.earth.001', 0.7);\n    seq.play();\n}\n\nawait ChatMessage.create({\n    speaker: ChatMessage.getSpeaker({actor, token}),\n    content: `<p><strong>Spirito della Montagna:</strong> ${actor.name} è in Ira e resta saldo, non viene spostato.</p>`\n});\nreturn true;",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Spirit - Sync Updated",
+          "event": "effect",
+          "pass": "actorUpdated",
+          "macros": [
+            {
+              "macro": "// Spirito della Montagna (Spirit of the Mountain) — native Prone immunity switched on by Rage\n// + HOUSE RULE: if prone while raging, stands up on its own (no movement cost)\n// Event: effect | Pass: actorUpdated / actorCreated / actorDeleted (same code)\n// \"document\" = this item. Run by CAT on the GM client only.\n\nconst raging = actorUtils.getEffects(actor).some(e => e.active\n    && (documentUtils.getIdentifier(e) === 'rage' || e.parent?.system?.identifier === 'rage'));\n\n// 1. Raging and prone: stand up (first of all, to avoid duplicate messages)\nif (raging) {\n    const proneEffects = actor.effects.filter(e => e.statuses.has('prone'));\n    let stoodUp = false;\n    for (const effect of proneEffects) {\n        if (!actor.effects.has(effect.id)) continue; // already removed by another run\n        if (effect.statuses.size === 1) await effect.delete();\n        else await effect.update({statuses: [...effect.statuses].filter(s => s !== 'prone')});\n        stoodUp = true;\n    }\n    if (stoodUp) {\n        await ChatMessage.create({\n            speaker: ChatMessage.getSpeaker({actor, token}),\n            content: `<p><strong>${actor.name}</strong> si è alzato in piedi in preda all'ira.</p>`\n        });\n    }\n}\n\n// 2. Keep the Prone immunity in sync with the Rage state\nconst spirit = document.effects.find(e => ['spirit-of-the-mountain', 'spirito-della-montagna'].includes(documentUtils.getIdentifier(e)))\n    ?? document.effects.contents[0];\nif (!spirit) return;\nif (spirit.disabled === raging) await spirit.update({disabled: !raging});",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Spirit - Sync Created",
+          "event": "effect",
+          "pass": "actorCreated",
+          "macros": [
+            {
+              "macro": "// Spirito della Montagna (Spirit of the Mountain) — native Prone immunity switched on by Rage\n// + HOUSE RULE: if prone while raging, stands up on its own (no movement cost)\n// Event: effect | Pass: actorUpdated / actorCreated / actorDeleted (same code)\n// \"document\" = this item. Run by CAT on the GM client only.\n\nconst raging = actorUtils.getEffects(actor).some(e => e.active\n    && (documentUtils.getIdentifier(e) === 'rage' || e.parent?.system?.identifier === 'rage'));\n\n// 1. Raging and prone: stand up (first of all, to avoid duplicate messages)\nif (raging) {\n    const proneEffects = actor.effects.filter(e => e.statuses.has('prone'));\n    let stoodUp = false;\n    for (const effect of proneEffects) {\n        if (!actor.effects.has(effect.id)) continue; // already removed by another run\n        if (effect.statuses.size === 1) await effect.delete();\n        else await effect.update({statuses: [...effect.statuses].filter(s => s !== 'prone')});\n        stoodUp = true;\n    }\n    if (stoodUp) {\n        await ChatMessage.create({\n            speaker: ChatMessage.getSpeaker({actor, token}),\n            content: `<p><strong>${actor.name}</strong> si è alzato in piedi in preda all'ira.</p>`\n        });\n    }\n}\n\n// 2. Keep the Prone immunity in sync with the Rage state\nconst spirit = document.effects.find(e => ['spirit-of-the-mountain', 'spirito-della-montagna'].includes(documentUtils.getIdentifier(e)))\n    ?? document.effects.contents[0];\nif (!spirit) return;\nif (spirit.disabled === raging) await spirit.update({disabled: !raging});",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Spirit - Sync Deleted",
+          "event": "effect",
+          "pass": "actorDeleted",
+          "macros": [
+            {
+              "macro": "// Spirito della Montagna (Spirit of the Mountain) — native Prone immunity switched on by Rage\n// + HOUSE RULE: if prone while raging, stands up on its own (no movement cost)\n// Event: effect | Pass: actorUpdated / actorCreated / actorDeleted (same code)\n// \"document\" = this item. Run by CAT on the GM client only.\n\nconst raging = actorUtils.getEffects(actor).some(e => e.active\n    && (documentUtils.getIdentifier(e) === 'rage' || e.parent?.system?.identifier === 'rage'));\n\n// 1. Raging and prone: stand up (first of all, to avoid duplicate messages)\nif (raging) {\n    const proneEffects = actor.effects.filter(e => e.statuses.has('prone'));\n    let stoodUp = false;\n    for (const effect of proneEffects) {\n        if (!actor.effects.has(effect.id)) continue; // already removed by another run\n        if (effect.statuses.size === 1) await effect.delete();\n        else await effect.update({statuses: [...effect.statuses].filter(s => s !== 'prone')});\n        stoodUp = true;\n    }\n    if (stoodUp) {\n        await ChatMessage.create({\n            speaker: ChatMessage.getSpeaker({actor, token}),\n            content: `<p><strong>${actor.name}</strong> si è alzato in piedi in preda all'ira.</p>`\n        });\n    }\n}\n\n// 2. Keep the Prone immunity in sync with the Rage state\nconst spirit = document.effects.find(e => ['spirit-of-the-mountain', 'spirito-della-montagna'].includes(documentUtils.getIdentifier(e)))\n    ?? document.effects.contents[0];\nif (!spirit) return;\nif (spirit.disabled === raging) await spirit.update({disabled: !raging});",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "c70hnMfVD9T1XWms",
+  "folder": "fvaX0IWNozwqEOTP",
+  "sort": 0,
+  "_key": "!items!c70hnMfVD9T1XWms"
+}

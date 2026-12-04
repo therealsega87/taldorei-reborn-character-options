@@ -1,0 +1,81 @@
+{
+  "name": "Legame della Sofferenza Condivisa",
+  "type": "feat",
+  "img": "icons/magic/life/heart-broken-red.webp",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "@scale.blood-magic.legame",
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll",
+          "formula": ""
+        },
+        {
+          "period": "lr",
+          "type": "recoverAll",
+          "formula": ""
+        }
+      ]
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Magia del Sangue, 6° livello</em></p><p>Quando una creatura che puoi vedere ti colpisce con un attacco, puoi usare la tua reazione per legare la tua vitalità a quella dell'attaccante e costringerlo a condividere il tuo dolore. L'attaccante subisce danni pari ai danni che hai subito.</p><p>Questo privilegio non può essere usato contro costrutti o non morti. Puoi usare questo privilegio una volta, e devi completare un riposo breve o lungo prima di poterlo usare di nuovo. Dal 14° livello puoi usarlo due volte tra un riposo e l'altro.</p><hr><p><strong>Automazione.</strong> Quando un attacco ti colpisce e ti fa danni, se hai la reazione e un uso, vedi l'attaccante e non è un costrutto né un non morto, ti chiede se legare il dolore: l'attaccante subisce danni <strong>necrotici</strong> pari a quelli che hai subito (PF temporanei compresi), con le sue resistenze. Usi: 1, 2 dal 14° livello; si recuperano con un riposo breve o lungo.</p>",
+      "chat": ""
+    },
+    "identifier": "bond-of-mutual-suffering",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "level": 6,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Mago (Magia del Sangue)",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Legame - Reazione quando sei colpito",
+          "event": "roll",
+          "pass": "targetRollFinished",
+          "macros": [
+            {
+              "macro": "// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Magia del Sangue | animazione non riprodotta', error); }\n};\nconst tokDoc = t => t?.document ?? t;\n// Legame della Sofferenza Condivisa (Bond of Mutual Suffering) — REACTION WHEN AN ATTACK HITS YOU\n// Event: roll | Pass: targetRollFinished   (document = «Legame della Sofferenza Condivisa» of the wizard being hit; damage already applied)\n// An attack hits you and deals damage, attacker visible and not a construct or undead, reaction and a use available:\n// «Bind the pain?» → the attacker takes necrotic damage equal to what you took (temporary HP included).\nconst a = document.actor;\nif (!a || workflow.actor === a || !workflowUtils.isAttackType(workflow, 'attack')) return;\nconst me = [...(workflow.hitTargets ?? [])].map(tokDoc).find(t => t?.actor === a);\nif (!me) return;\nconst dmg = workflowUtils.getDamageDealt(workflow, me);\nif (!(dmg > 0)) return;\nconst att = tokDoc(workflow.token);\nif (!att?.actor || ['undead', 'construct'].includes(att.actor.system.details?.type?.value)) return;\nconst item = a.items.get(document.id) ?? document;\nif (!(item.system.uses?.value > 0)) return;\nif (a.inCombat && MidiQOL.hasUsedReaction(a)) return;\nif (MidiQOL.checkIncapacitated?.(a, false, false)) return;\nif (MidiQOL.canSee && !MidiQOL.canSee(me, att)) return;\nconst yes = await dialogUtils.confirm(item.name, `<p><strong>${att.name}</strong> ti ha colpito e hai subito <strong>${dmg}</strong> danni.</p><p>Usi la reazione per legare la tua vitalità alla sua? Subisce ${dmg} danni necrotici. (Usi rimasti: ${item.system.uses.value})</p>`, {userId: queryUtils.firstOwner(a, true)});\nif (!yes) return;\nawait documentUtils.update(item, {'system.uses.spent': item.system.uses.spent + 1});\nif (a.inCombat) await MidiQOL.setReactionUsed(a);\ntdrFx(seq => seq.effect().file('jb2a.energy_strands.range.standard.purple.01').atLocation(me).stretchTo(att), 'psfx.cantrips.eldritch-blast.v1');\nconst roll = await new Roll(`${dmg}[necrotic]`).evaluate();\nawait workflowUtils.applyWorkflowDamage(me, roll, 'necrotic', [att], {flavor: `${item.name}: ${att.name} condivide il dolore`, sourceItem: item});\ntdrFx(seq => seq.effect().file('jb2a.markers.chain.standard.complete.02.red').attachTo(att).scaleToObject(1.5), 'psfx.impacts.magicaleffects.necrotic');\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "IJbzgZDNE85ljRIz",
+  "folder": "LgqBzCadkfkBtrPq",
+  "sort": 0,
+  "_key": "!items!IJbzgZDNE85ljRIz"
+}

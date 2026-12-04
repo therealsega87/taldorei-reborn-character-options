@@ -1,0 +1,487 @@
+{
+  "name": "Nembo di Pathos",
+  "type": "feat",
+  "img": "icons/magic/light/explosion-star-glow-silhouette.webp",
+  "system": {
+    "activities": {
+      "npNemboPathos001": {
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "npNemboEffect001",
+            "uuid": null,
+            "level": {}
+          }
+        ],
+        "range": {
+          "units": "touch",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "count": "1",
+            "type": "creature",
+            "special": "Una creatura consenziente"
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "",
+          "name": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "eroismo-tragico",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Eroismo Tragico",
+        "_id": "npNemboPathos001",
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll",
+          "formula": ""
+        }
+      ]
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Collegio della Tragedia, 14° livello</em></p><p>Al 14° livello puoi toccare una creatura consenziente come azione e infonderle un eroismo tragico. Per 1 minuto la creatura è avvolta da una musica luttuosa e da canti spettrali, che le conferiscono i seguenti benefici e svantaggi:</p><ul><li>La creatura ha un bonus di +4 alla CA.</li><li>Ha vantaggio ai tiri per colpire e ai tiri salvezza.</li><li>Quando la creatura colpisce un bersaglio con un attacco con arma o con un attacco con incantesimo, quel bersaglio subisce 1d10 danni radiosi extra.</li><li>Qualsiasi attacco con arma contro la creatura mette a segno un colpo critico con un risultato di 18–20.</li></ul><p>Quando questo effetto termina, la creatura scende immediatamente a 0 punti ferita ed è morente. Una volta usato questo privilegio, non puoi usarlo di nuovo finché non completi un riposo lungo.</p><hr><p><strong>Automazione.</strong> <em>Eroismo Tragico</em> consuma l'utilizzo e applica <em>Nembo di Pathos</em> alla creatura toccata (anche te stesso) per 1 minuto: +4 alla CA (in scheda), vantaggio ai tiri salvezza (compresi quelli per la concentrazione) e ai tiri per colpire, entrambi nativi di dnd5e, +1d10 radiosi ai danni dei suoi attacchi con arma e con incantesimo (raddoppiati sul critico), critico con 18–20 per gli attacchi con arma contro di lei (compresi colpo senz'armi e armi naturali). Comunque termini l'effetto (scadenza, rimozione a mano, dissolvi magie) la creatura scende a 0 PF, temporanei compresi: un PG cade privo di sensi ed è morente, un PNG muore.</p><p><strong>Attenzione.</strong> Togliere l'effetto a mano, anche per errore, porta la creatura a 0 PF. La creatura consenziente si gestisce al tavolo.</p>",
+      "chat": ""
+    },
+    "identifier": "nimbus-of-pathos",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 14
+    },
+    "properties": [],
+    "requirements": "Bard",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Nembo di Pathos",
+      "img": "icons/creatures/magical/spirit-undead-winged-ghost.webp",
+      "transfer": false,
+      "_id": "npNemboEffect001",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.attributes.ac.bonus",
+            "type": "add",
+            "value": "+4",
+            "phase": "initial",
+            "_id": "npChange00000001",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "system.abilities.str.save.roll.mode",
+            "type": "add",
+            "value": "1",
+            "phase": "initial",
+            "_id": "npChange00000010",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "system.abilities.dex.save.roll.mode",
+            "type": "add",
+            "value": "1",
+            "phase": "initial",
+            "_id": "npChange00000011",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "system.abilities.con.save.roll.mode",
+            "type": "add",
+            "value": "1",
+            "phase": "initial",
+            "_id": "npChange00000012",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "system.abilities.int.save.roll.mode",
+            "type": "add",
+            "value": "1",
+            "phase": "initial",
+            "_id": "npChange00000013",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "system.abilities.wis.save.roll.mode",
+            "type": "add",
+            "value": "1",
+            "phase": "initial",
+            "_id": "npChange00000014",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "system.abilities.cha.save.roll.mode",
+            "type": "add",
+            "value": "1",
+            "phase": "initial",
+            "_id": "npChange00000015",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "system.rolls.attack.mode",
+            "type": "add",
+            "value": "1",
+            "phase": "initial",
+            "_id": "npChange00000020",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "system.rolls.damage.mwak.bonus",
+            "type": "add",
+            "value": "1d10[radiant]",
+            "phase": "initial",
+            "_id": "npChange00000030",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "system.rolls.damage.rwak.bonus",
+            "type": "add",
+            "value": "1d10[radiant]",
+            "phase": "initial",
+            "_id": "npChange00000031",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "system.rolls.damage.msak.bonus",
+            "type": "add",
+            "value": "1d10[radiant]",
+            "phase": "initial",
+            "_id": "npChange00000032",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "system.rolls.damage.rsak.bonus",
+            "type": "add",
+            "value": "1d10[radiant]",
+            "phase": "initial",
+            "_id": "npChange00000033",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "flags.midi-qol.grants.criticalThreshold",
+            "type": "override",
+            "value": "[\"mwak\", \"rwak\"].includes(workflow.activity?.actionType) ? 18 : 20",
+            "phase": "initial",
+            "_id": "npChange00000040",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "enableCondition": "",
+          "disableCondition": "",
+          "stackable": "noneName",
+          "showIcon": true,
+          "disableIncapacitated": false,
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "embeddedMacros": [
+            {
+              "name": "Nembo - Fine",
+              "event": "effect",
+              "pass": "deleted",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\n// Nembo di Pathos (Cloud of Pathos) — END OF THE EFFECT\n// Event: effect | Pass: deleted   (macro on the effect itself)\n// \"document\" = this effect; \"actor\" = the empowered creature. Run by CAT on the GM client only.\n// However the effect ends (minute expires, removal, dispel magic) the creature drops to 0 HP,\n// temporary HP included. Unconscious (PC) or dead (NPC) is applied by Midi as for any creature at 0 HP.\n\nif (!actor) return;\nconst hp = actor.system.attributes.hp;\nif (hp.value <= 0 && !hp.temp) return;                 // already at 0 HP\n\nawait actor.update({'system.attributes.hp.value': 0, 'system.attributes.hp.temp': 0});\n\nconst dying = actor.type === 'character' || actor.hasPlayerOwner;\nawait ChatMessage.create({\n    speaker: ChatMessage.getSpeaker({actor}),\n    content: `<p><strong>Nembo di Pathos:</strong> la musica luttuosa si spegne. ${actor.name} crolla a 0 punti ferita${dying ? ' ed è morente' : ' e muore'}.</p>`\n});\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Nembo - Animazione attiva",
+              "event": "effect",
+              "pass": "created",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\n// --- Animations (JB2A via Sequencer): only if Sequencer and JB2A are active and CAT animations are not disabled ---\nif (!animationUtils.sequencerCheck() || !animationUtils.jb2aCheck()) return;\nconst fxEffect = typeof effect !== 'undefined' ? effect : document;\nif (!(fxEffect.parent instanceof Actor)) return;   // effect still on the item (template), not on a creature: no animation\nconst fxToken = (typeof token !== 'undefined' && token) || actorUtils.getFirstToken(fxEffect.parent);\nif (!fxToken) return;\nconst name = `tragedia-${fxEffect.id}`;\nif (Sequencer.EffectManager.getEffects({name}).length) return;\nnew Sequence()\n    .effect().file('jb2a.token_border.circle.spinning.blue.004').attachTo(fxToken).scaleToObject(1.9).opacity(0.7).persist().name(name)\n    .effect().file('jb2a.energy_strands.overlay.blue.01').attachTo(fxToken).scaleToObject(1.3).opacity(0.45).persist().name(name)\n    .play();\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Nembo - Animazione fine",
+              "event": "effect",
+              "pass": "deleted",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (!animationUtils.sequencerCheck()) return;\nconst fxEffect = typeof effect !== 'undefined' ? effect : document;\nif (!(fxEffect.parent instanceof Actor)) return;   // effect still on the item (template), not on a creature: no animation\nconst fxToken = (typeof token !== 'undefined' && token) || actorUtils.getFirstToken(fxEffect.parent);\nconst name = `tragedia-${fxEffect.id}`;\nif (Sequencer.EffectManager.getEffects({name}).length) await Sequencer.EffectManager.endEffects({name});\nif (!animationUtils.jb2aCheck() || !fxToken) return;\ntdrSfx('psfx.cantrips.toll-the-dead.ominous-bell.001');\nnew Sequence().effect().file('jb2a.toll_the_dead.green.complete').atLocation(fxToken).scaleToObject(1.8).filter('ColorMatrix', {saturate: -1, brightness: 1.1}).play();\n",
+                  "priority": 50
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "origin": null,
+      "_key": "!items.effects!LAG1VL4HMyZUbfWS.npNemboEffect001"
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Nembo - Animazione tocco",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// --- Animations (JB2A via Sequencer): only if Sequencer and JB2A are active and CAT animations are not disabled ---\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (!animationUtils.sequencerCheck() || !animationUtils.jb2aCheck()) return;\nif (workflow.activity?.id !== 'npNemboPathos001') return;\nfor (const t of workflow.targets) {\n    tdrSfx('psfx.1st-level-spells.bless.v1.004');\n    new Sequence().effect().file('jb2a.bless.200px.intro.yellow').atLocation(t).scaleToObject(1.8).filter('ColorMatrix', {hue: 200, saturate: -0.3}).play();\n}\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "LAG1VL4HMyZUbfWS",
+  "folder": "ijctHUSbDo5ours6",
+  "sort": 0,
+  "_key": "!items!LAG1VL4HMyZUbfWS"
+}

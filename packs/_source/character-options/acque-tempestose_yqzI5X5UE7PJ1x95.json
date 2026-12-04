@@ -1,0 +1,325 @@
+{
+  "name": "Acque Tempestose",
+  "type": "feat",
+  "img": "icons/magic/water/water-jet-wave-blue.webp",
+  "system": {
+    "activities": {
+      "acqueTempestose1": {
+        "type": "save",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "Reazione: una creatura ostile entra nella tua portata o ne esce"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "L'acqua si abbatte sulla creatura con la forza dei marosi."
+        },
+        "duration": {
+          "units": "inst",
+          "value": "",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "acqueProno000001",
+            "onSave": false,
+            "level": {},
+            "uuid": null
+          }
+        ],
+        "range": {
+          "units": "any",
+          "value": "",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "count": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "1",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "damage": {
+          "onSave": "full",
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "number": 1,
+              "denomination": 12,
+              "bonus": "",
+              "types": [
+                "bludgeoning"
+              ],
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              },
+              "modifiers": []
+            }
+          ]
+        },
+        "save": {
+          "ability": [
+            "str"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          },
+          "visible": true
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "acque-tempestose",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "name": "Acque Tempestose",
+        "_id": "acqueTempestose1",
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Giuramento del Mare Aperto, 15° livello</em></p><p>Puoi invocare la forza delle acque impetuose come reazione quando una creatura ostile entra nella tua portata o ne esce. La creatura subisce 1d12 danni contundenti e deve superare un tiro salvezza su Forza contro la CD dei tuoi incantesimi, altrimenti cade prona.</p><hr><p><strong>Automazione.</strong> Quando una creatura ostile entra nella tua portata o ne esce (1,5 m, o 3 m se impugni un'arma da mischia con portata), se sei in combattimento, non sei incapacitato e hai la reazione, ti chiede se usarla. Se accetti: 1d12 contundenti sempre e TS Forza, prona se lo fallisce; la reazione risulta usata. Contano il punto di partenza e quello d'arrivo di ogni movimento, spinte comprese; il teletrasporto no. «Ostile» segue la disposizione del token: le creature neutrali sono escluse.</p><p><strong>Da sapere.</strong> Se una creatura entra ed esce dalla portata nello stesso movimento (la attraversa), il movimento non viene rilevato: usa l'activity a mano.</p>",
+      "chat": ""
+    },
+    "identifier": "stormy-waters",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "level": 15,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Paladino (Giuramento del Mare Aperto)",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "acqueProno000001",
+      "name": "Prono (Acque Tempestose)",
+      "img": "icons/magic/control/silhouette-fall-slip-prone.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "origin": null,
+      "system": {
+        "changes": [],
+        "rider": {
+          "statuses": []
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Gettato a terra da Acque Tempestose.</p>",
+      "tint": "#ffffff",
+      "statuses": [
+        "prone"
+      ],
+      "start": null,
+      "showIcon": 1,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "showIcon": false
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_key": "!items.effects!yqzI5X5UE7PJ1x95.acqueProno000001"
+    }
+  ],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Acque - Entra o esce dalla portata",
+          "event": "move",
+          "pass": "sceneMoved",
+          "macros": [
+            {
+              "macro": "// Acque Tempestose (Stormy Waters) — MOVEMENT REACTION\n// Event: move | Pass: sceneMoved   (any token moves; document = the paladin's «Acque Tempestose» item)\n// A HOSTILE creature enters or leaves your reach: if you're in combat, not incapacitated and have your reaction,\n// asks whether to use it. If you accept: 1d12 bludgeoning and a Strength save against the spell save DC, prone on a failure.\n// Counts the start and end point of the movement (pushes and drags too; not teleportation).\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Mare Aperto | animazione non riprodotta', error); }\n};\nif (teleport) return;\nconst paladin = document.actor;\nconst me = actorUtils.getFirstToken(paladin);\nconst mover = token;\nif (!me || !mover?.actor || mover === me || mover.parent !== me.parent || !origin) return;\nif (!me.disposition || mover.disposition !== -me.disposition) return;          // hostile only\nif (!paladin.inCombat || MidiQOL.hasUsedReaction(paladin)) return;\nif (MidiQOL.checkIncapacitated?.(paladin, false, false)) return;\n// Reach: 1.5 m, or 3 m when wielding a melee weapon with reach\nconst reach = paladin.items.some(i => i.type === 'weapon' && i.system.equipped && i.system.properties?.has('rch')) ? 10 : 5;\nconst grid = me.parent.grid;\nconst gap = (a, ax, ay, b, bx, by) => {      // distance in squares between two footprints (1.5 m diagonals)\n    const cx = Math.max(0, bx - (ax + a.width * grid.size), ax - (bx + b.width * grid.size)) / grid.size;\n    const cy = Math.max(0, by - (ay + a.height * grid.size), ay - (by + b.height * grid.size)) / grid.size;\n    return (Math.max(Math.round(cx), Math.round(cy)) + 1) * grid.distance;\n};\nconst before = gap(me, me.x, me.y, mover, origin.x, origin.y) <= reach;\nconst after = gap(me, me.x, me.y, mover, mover.x, mover.y) <= reach;\nif (before === after) return;\nconst item = document;\nconst act = item.system.activities.find(x => x.identifier === 'acque-tempestose');\nif (!act) return;\nconst userId = queryUtils.firstOwner(paladin, true);\nconst yes = await dialogUtils.confirm(item.name, `<p><strong>${dialogUtils.getTokenName(mover)}</strong> ${after ? 'entra nella' : 'esce dalla'} tua portata.</p><p>Usi la reazione per ${item.name}?</p>`, {userId});\nif (!yes || MidiQOL.hasUsedReaction(paladin)) return;\nawait tdrFx(seq => seq.effect().file('jb2a.water_splash.circle.01.blue').atLocation(mover).scaleToObject(1.8), 'psfx.casting.water.001');\nawait workflowUtils.completeActivityUse(act, [mover], {userId});\nif (!MidiQOL.hasUsedReaction(paladin)) await MidiQOL.setReactionUsed(paladin);\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "yqzI5X5UE7PJ1x95",
+  "folder": "nfoRA3Cu4wWQGsyJ",
+  "sort": 0,
+  "_key": "!items!yqzI5X5UE7PJ1x95"
+}

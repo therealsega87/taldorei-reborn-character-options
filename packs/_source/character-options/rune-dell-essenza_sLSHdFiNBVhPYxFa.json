@@ -1,0 +1,605 @@
+{
+  "name": "Rune dell'Essenza",
+  "type": "feat",
+  "img": "icons/magic/symbols/rune-sigil-black-pink.webp",
+  "system": {
+    "activities": {
+      "runeConverti0001": {
+        "type": "utility",
+        "name": "Converti",
+        "_id": "runeConverti0001",
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "font-of-magic",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Due rune si accendono sulla pelle."
+        },
+        "duration": {
+          "units": "minute",
+          "concentration": false,
+          "override": false,
+          "value": "10",
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "value": "",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "count": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 0,
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "rune-converti",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      },
+      "runeRisveglia001": {
+        "type": "utility",
+        "name": "Risveglia",
+        "_id": "runeRisveglia001",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false,
+          "condition": "Non hai punti stregoneria né rune caricate"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Una runa inerte si risveglia."
+        },
+        "duration": {
+          "units": "minute",
+          "concentration": false,
+          "override": false,
+          "value": "10",
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "value": "",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "count": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 1,
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "rune-risveglia",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "@classes.sorcerer.levels",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "loseAll",
+          "formula": ""
+        }
+      ]
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Discendente delle Rune, 3° livello</em></p><p>Il tuo corpo comincia a esprimere la tua magia innata sotto forma di rune tracciate sulla pelle. Hai un numero di rune dell'essenza pari al tuo livello da stregone. Le rune possono manifestarsi ovunque sul corpo, anche se la prima di solito compare sulla fronte. Quando sono inerti restano invisibili.</p><p>Alla fine di un turno durante il quale hai speso uno o più punti stregoneria, un numero di rune dell'essenza pari ai punti spesi comincia a brillare di energia accumulata e diventa una runa caricata. Le rune caricate alimentano i privilegi del Discendente delle Rune. Inoltre, come azione bonus, puoi spendere 1 punto stregoneria per trasformare due rune dell'essenza in due rune caricate.</p><p>Se non hai punti stregoneria né rune caricate, puoi trasformare una singola runa dell'essenza in una runa caricata come azione.</p><p>Se hai 5 o più rune caricate, emetti luce intensa in un raggio di 1,5 metri e luce fioca per altri 1,5 metri.</p><p>Quando spendi una runa caricata per usare un privilegio, torna a essere una runa dell'essenza inerte. Le rune caricate tornano inerti anche quando completi un riposo lungo.</p><hr><p><strong>Automazione.</strong> Gli usi dell'item sono le <strong>rune caricate</strong> (massimo = livello da stregone; al riposo lungo si azzerano). La macro segue i punti stregoneria spesi con qualunque cosa (Font of Magic, Metamagia, Converti...): in combattimento carica le rune alla fine del turno in cui li hai spesi, fuori dal combattimento subito. <em>Converti</em> spende 1 punto e carica subito 2 rune; il punto speso ne carica un'altra a fine turno, come da testo. <em>Risveglia</em> carica 1 runa e si può usare solo senza punti e senza rune caricate. Con 5 o più rune caricate il token si illumina (effetto <em>Rune Luminose</em>).</p>",
+      "chat": ""
+    },
+    "identifier": "essence-runes",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "level": 3,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Stregone (Discendente delle Rune)",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "runeLuceEff00001",
+      "name": "Rune Luminose",
+      "img": "icons/magic/symbols/runes-star-blue.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "origin": null,
+      "system": {
+        "changes": [
+          {
+            "key": "token.light.bright",
+            "type": "upgrade",
+            "value": "5",
+            "phase": "initial",
+            "priority": null,
+            "_id": "UFawfnXlgH1JnxlJ",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.dim",
+            "type": "upgrade",
+            "value": "10",
+            "phase": "initial",
+            "priority": null,
+            "_id": "Pv4bxOe5Lxl5S8yL",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.color",
+            "type": "override",
+            "value": "#9ecfff",
+            "phase": "initial",
+            "priority": null,
+            "_id": "aDGJ9zmaKs5rYkFc",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.alpha",
+            "type": "override",
+            "value": "0.35",
+            "phase": "initial",
+            "priority": null,
+            "_id": "KTmfb729qKLmymMI",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.type",
+            "type": "override",
+            "value": "pulse",
+            "phase": "initial",
+            "priority": null,
+            "_id": "XoiaSXedCpoEPrNF",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.speed",
+            "type": "override",
+            "value": "2",
+            "phase": "initial",
+            "priority": null,
+            "_id": "k7Xa7Vo0wlGv1lpR",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.intensity",
+            "type": "override",
+            "value": "3",
+            "phase": "initial",
+            "priority": null,
+            "_id": "81hcRLgw5QON7RiO",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Cinque o più rune caricate: emetti luce intensa in un raggio di 1,5 m e luce fioca per altri 1,5 m.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "start": null,
+      "showIcon": 1,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "showIcon": false
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_key": "!items.effects!sLSHdFiNBVhPYxFa.runeLuceEff00001"
+    }
+  ],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Rune - Punti stregoneria spesi",
+          "event": "item",
+          "pass": "actorUpdated",
+          "macros": [
+            {
+              "macro": "// Rune dell'Essenza (Essence Runes) — SORCERY POINTS SPENT → RUNES TO CHARGE\n// Event: item | Pass: actorUpdated   (runs on the GM; item = the updated item, document = «Rune dell'Essenza»)\n// Tracks spent uses of Font of Magic (whatever spends them: creating slots, Metamagic, Convert...).\n// In combat runes charge at the end of the turn in which you spent the points; outside combat immediately.\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Discendente delle Rune | animazione non riprodotta', error); }\n};\n// --- Charged runes: uses of the «Rune dell'Essenza» item (identifier essence-runes). Remaining uses = charged runes. ---\nconst runeItem = a => a?.items.find(i => i.system.identifier === 'essence-runes');\nconst charged = a => runeItem(a)?.system.uses?.value ?? 0;\nconst spendRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.value); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent + k}); return k; };\nconst chargeRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.spent); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent - k}); return k; };\nif (item?.system?.identifier !== 'font-of-magic') return;\nif (foundry.utils.getProperty(updates ?? {}, 'system.uses.spent') === undefined) return;\nconst rune = document, a = rune.actor;\nconst now = item.system.uses.spent ?? 0;\nconst last = rune.flags?.world?.puntiSpesi ?? 0;\nconst delta = now - last;\nconst inCombat = !!game.combat?.started && game.combat.combatants.some(c => c.actorId === a.id);\nconst upd = {'flags.world.puntiSpesi': now};\nif (delta > 0 && inCombat) upd['flags.world.runeInAttesa'] = (rune.flags?.world?.runeInAttesa ?? 0) + delta;\nawait rune.update(upd);\nif (delta <= 0 || inCombat) return;\nconst k = await chargeRunes(a, delta);\nconst tok = actorUtils.getFirstToken(a);\nif (k && tok) tdrFx(seq => seq.effect().file('jb2a.magic_signs.rune.transmutation.complete.yellow').attachTo(tok).scaleToObject(1.5), 'psfx.magic-signs.rune.v1.abjuration.complete');\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Rune - Carica a fine turno",
+          "event": "combat",
+          "pass": "sceneTurnEnd",
+          "macros": [
+            {
+              "macro": "// Rune dell'Essenza (Essence Runes) — CHARGE AT END OF TURN\n// Event: combat | Pass: sceneTurnEnd and actorCombatEnd   (document = «Rune dell'Essenza»)\n// At the end of each turn (and when combat ends) charges the runes for the sorcery points spent during that turn.\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Discendente delle Rune | animazione non riprodotta', error); }\n};\n// --- Charged runes: uses of the «Rune dell'Essenza» item (identifier essence-runes). Remaining uses = charged runes. ---\nconst runeItem = a => a?.items.find(i => i.system.identifier === 'essence-runes');\nconst charged = a => runeItem(a)?.system.uses?.value ?? 0;\nconst spendRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.value); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent + k}); return k; };\nconst chargeRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.spent); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent - k}); return k; };\nconst rune = document, a = rune.actor;\nconst n = rune.flags?.world?.runeInAttesa ?? 0;\nif (!n) return;\nawait documentUtils.update(rune, {'flags.world.runeInAttesa': 0});\nconst k = await chargeRunes(a, n);\nif (!k) return;\nconst tok = actorUtils.getFirstToken(a);\nif (tok) tdrFx(seq => seq.effect().file('jb2a.magic_signs.rune.transmutation.complete.yellow').attachTo(tok).scaleToObject(1.5), 'psfx.magic-signs.rune.v1.abjuration.complete');\nChatMessage.create({speaker: ChatMessage.getSpeaker({actor: a}), whisper: game.users.filter(u => u.isGM || a.testUserPermission(u, 'OWNER')).map(u => u.id),\n    content: `<p><strong>Rune dell'Essenza</strong>: ${k} ${k === 1 ? 'runa si carica' : 'rune si caricano'} (punti stregoneria spesi). Rune caricate: ${charged(a)}/${runeItem(a)?.system.uses.max}.</p>`});\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Rune - Carica a fine combattimento",
+          "event": "combat",
+          "pass": "actorCombatEnd",
+          "macros": [
+            {
+              "macro": "// Rune dell'Essenza (Essence Runes) — CHARGE AT END OF TURN\n// Event: combat | Pass: sceneTurnEnd and actorCombatEnd   (document = «Rune dell'Essenza»)\n// At the end of each turn (and when combat ends) charges the runes for the sorcery points spent during that turn.\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Discendente delle Rune | animazione non riprodotta', error); }\n};\n// --- Charged runes: uses of the «Rune dell'Essenza» item (identifier essence-runes). Remaining uses = charged runes. ---\nconst runeItem = a => a?.items.find(i => i.system.identifier === 'essence-runes');\nconst charged = a => runeItem(a)?.system.uses?.value ?? 0;\nconst spendRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.value); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent + k}); return k; };\nconst chargeRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.spent); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent - k}); return k; };\nconst rune = document, a = rune.actor;\nconst n = rune.flags?.world?.runeInAttesa ?? 0;\nif (!n) return;\nawait documentUtils.update(rune, {'flags.world.runeInAttesa': 0});\nconst k = await chargeRunes(a, n);\nif (!k) return;\nconst tok = actorUtils.getFirstToken(a);\nif (tok) tdrFx(seq => seq.effect().file('jb2a.magic_signs.rune.transmutation.complete.yellow').attachTo(tok).scaleToObject(1.5), 'psfx.magic-signs.rune.v1.abjuration.complete');\nChatMessage.create({speaker: ChatMessage.getSpeaker({actor: a}), whisper: game.users.filter(u => u.isGM || a.testUserPermission(u, 'OWNER')).map(u => u.id),\n    content: `<p><strong>Rune dell'Essenza</strong>: ${k} ${k === 1 ? 'runa si carica' : 'rune si caricano'} (punti stregoneria spesi). Rune caricate: ${charged(a)}/${runeItem(a)?.system.uses.max}.</p>`});\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Rune - Luce",
+          "event": "item",
+          "pass": "updated",
+          "macros": [
+            {
+              "macro": "// Rune dell'Essenza (Essence Runes) — LIGHT WITH 5 OR MORE CHARGED RUNES\n// Event: item | Pass: updated and deleted   (runs on the GM; document = «Rune dell'Essenza»)\n// --- Charged runes: uses of the «Rune dell'Essenza» item (identifier essence-runes). Remaining uses = charged runes. ---\nconst runeItem = a => a?.items.find(i => i.system.identifier === 'essence-runes');\nconst charged = a => runeItem(a)?.system.uses?.value ?? 0;\nconst spendRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.value); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent + k}); return k; };\nconst chargeRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.spent); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent - k}); return k; };\nconst rune = document, a = rune.actor;\nif (!a) return;\nconst sync = async () => {\n    const on = !!a.items.get(rune.id) && charged(a) >= 5;\n    const effs = a.effects.filter(e => e.flags?.world?.runeLuminose);\n    if (on && !effs.length) {\n        const src = rune.effects.get('runeLuceEff00001');\n        if (!src) return;\n        const data = src.toObject(); delete data._id;\n        data.origin = rune.uuid; data.transfer = false;\n        foundry.utils.setProperty(data, 'flags.world.runeLuminose', true);\n        await a.createEmbeddedDocuments('ActiveEffect', [data]);\n    } else if (!on && effs.length) await a.deleteEmbeddedDocuments('ActiveEffect', effs.map(e => e.id).filter(id => a.effects.has(id)));\n    else if (effs.length > 1) await a.deleteEmbeddedDocuments('ActiveEffect', effs.slice(1).map(e => e.id));\n};\nawait sync();\nawait new Promise(r => setTimeout(r, 400));   // a second check: an update arriving at the same time may have seen the old state\nawait sync();\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Rune - Luce (item tolto)",
+          "event": "item",
+          "pass": "deleted",
+          "macros": [
+            {
+              "macro": "// Rune dell'Essenza (Essence Runes) — LIGHT WITH 5 OR MORE CHARGED RUNES\n// Event: item | Pass: updated and deleted   (runs on the GM; document = «Rune dell'Essenza»)\n// --- Charged runes: uses of the «Rune dell'Essenza» item (identifier essence-runes). Remaining uses = charged runes. ---\nconst runeItem = a => a?.items.find(i => i.system.identifier === 'essence-runes');\nconst charged = a => runeItem(a)?.system.uses?.value ?? 0;\nconst spendRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.value); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent + k}); return k; };\nconst chargeRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.spent); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent - k}); return k; };\nconst rune = document, a = rune.actor;\nif (!a) return;\nconst sync = async () => {\n    const on = !!a.items.get(rune.id) && charged(a) >= 5;\n    const effs = a.effects.filter(e => e.flags?.world?.runeLuminose);\n    if (on && !effs.length) {\n        const src = rune.effects.get('runeLuceEff00001');\n        if (!src) return;\n        const data = src.toObject(); delete data._id;\n        data.origin = rune.uuid; data.transfer = false;\n        foundry.utils.setProperty(data, 'flags.world.runeLuminose', true);\n        await a.createEmbeddedDocuments('ActiveEffect', [data]);\n    } else if (!on && effs.length) await a.deleteEmbeddedDocuments('ActiveEffect', effs.map(e => e.id).filter(id => a.effects.has(id)));\n    else if (effs.length > 1) await a.deleteEmbeddedDocuments('ActiveEffect', effs.slice(1).map(e => e.id));\n};\nawait sync();\nawait new Promise(r => setTimeout(r, 400));   // a second check: an update arriving at the same time may have seen the old state\nawait sync();\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Rune - Inerti alla creazione",
+          "event": "item",
+          "pass": "created",
+          "macros": [
+            {
+              "macro": "// Rune dell'Essenza (Essence Runes) — RUNES INERT WHEN THE ITEM ARRIVES ON THE CHARACTER\n// Event: item | Pass: created   (runs on the GM; document = «Rune dell'Essenza» just added, e.g. by advancement)\n// A new item has 0 spent uses, i.e. all runes charged: start instead with all runes inert\n// and the counter of sorcery points already spent is synced, so they aren't counted as spent now.\nconst rune = document, a = rune.actor;\nif (!a) return;\nconst font = a.items.find(i => i.system.identifier === 'font-of-magic');\nconst max = rune.system.uses?.max ?? 0;\nawait rune.update({'system.uses.spent': max, 'flags.world.puntiSpesi': font?.system.uses?.spent ?? 0, 'flags.world.runeInAttesa': 0, 'flags.world.runeInizializzate': true});\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Rune - Converti e Risveglia (controllo)",
+          "event": "roll",
+          "pass": "itemPreTargeting",
+          "macros": [
+            {
+              "macro": "// Rune dell'Essenza (Essence Runes) — CONVERT and AWAKEN\n// Event: roll | Pass: itemPreTargeting (checks, true = cancel) and itemRollFinished (charges the runes)\n// Convert (bonus action): 1 sorcery point → 2 charged runes (the spent point also counts at end of turn).\n// Awaken (action): only with no sorcery points and no charged runes → 1 charged rune.\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Discendente delle Rune | animazione non riprodotta', error); }\n};\n// --- Charged runes: uses of the «Rune dell'Essenza» item (identifier essence-runes). Remaining uses = charged runes. ---\nconst runeItem = a => a?.items.find(i => i.system.identifier === 'essence-runes');\nconst charged = a => runeItem(a)?.system.uses?.value ?? 0;\nconst spendRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.value); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent + k}); return k; };\nconst chargeRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.spent); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent - k}); return k; };\nconst id = (typeof workflow === 'undefined' || !workflow) ? activity?.identifier : workflow.activity?.identifier;\nif (!['rune-converti', 'rune-risveglia'].includes(id)) return;\nconst a = document.actor ?? actor;\nconst it = runeItem(a);\nconst inert = it?.system.uses.spent ?? 0;\nconst sp = a.items.find(i => i.system.identifier === 'font-of-magic')?.system.uses?.value ?? 0;\nconst warn = t => genericUtils.notify(`Rune dell'Essenza: ${t}`, {type: 'warn', localize: false});\nif (typeof workflow === 'undefined' || !workflow) {\n    if (!inert) { warn('tutte le rune sono già caricate.'); return true; }\n    if (id === 'rune-risveglia' && (sp > 0 || charged(a) > 0)) { warn('Risveglia si usa solo senza punti stregoneria e senza rune caricate.'); return true; }\n    return;\n}\nconst k = await chargeRunes(a, id === 'rune-converti' ? 2 : 1);\nconst tok = workflow.token?.document ?? actorUtils.getFirstToken(a);\nif (!k || !tok) return;\nif (id === 'rune-converti') tdrFx(seq => seq.effect().file('jb2a.magic_signs.rune.transmutation.complete.yellow').attachTo(tok).scaleToObject(1.5), 'psfx.magic-signs.rune.v1.abjuration.complete');\nelse tdrFx(seq => seq.effect().file('jb2a.magic_signs.rune.divination.complete.blue').attachTo(tok).scaleToObject(1.5), 'psfx.magic-signs.rune.v1.divination.complete');\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Rune - Converti e Risveglia",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// Rune dell'Essenza (Essence Runes) — CONVERT and AWAKEN\n// Event: roll | Pass: itemPreTargeting (checks, true = cancel) and itemRollFinished (charges the runes)\n// Convert (bonus action): 1 sorcery point → 2 charged runes (the spent point also counts at end of turn).\n// Awaken (action): only with no sorcery points and no charged runes → 1 charged rune.\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Discendente delle Rune | animazione non riprodotta', error); }\n};\n// --- Charged runes: uses of the «Rune dell'Essenza» item (identifier essence-runes). Remaining uses = charged runes. ---\nconst runeItem = a => a?.items.find(i => i.system.identifier === 'essence-runes');\nconst charged = a => runeItem(a)?.system.uses?.value ?? 0;\nconst spendRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.value); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent + k}); return k; };\nconst chargeRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.spent); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent - k}); return k; };\nconst id = (typeof workflow === 'undefined' || !workflow) ? activity?.identifier : workflow.activity?.identifier;\nif (!['rune-converti', 'rune-risveglia'].includes(id)) return;\nconst a = document.actor ?? actor;\nconst it = runeItem(a);\nconst inert = it?.system.uses.spent ?? 0;\nconst sp = a.items.find(i => i.system.identifier === 'font-of-magic')?.system.uses?.value ?? 0;\nconst warn = t => genericUtils.notify(`Rune dell'Essenza: ${t}`, {type: 'warn', localize: false});\nif (typeof workflow === 'undefined' || !workflow) {\n    if (!inert) { warn('tutte le rune sono già caricate.'); return true; }\n    if (id === 'rune-risveglia' && (sp > 0 || charged(a) > 0)) { warn('Risveglia si usa solo senza punti stregoneria e senza rune caricate.'); return true; }\n    return;\n}\nconst k = await chargeRunes(a, id === 'rune-converti' ? 2 : 1);\nconst tok = workflow.token?.document ?? actorUtils.getFirstToken(a);\nif (!k || !tok) return;\nif (id === 'rune-converti') tdrFx(seq => seq.effect().file('jb2a.magic_signs.rune.transmutation.complete.yellow').attachTo(tok).scaleToObject(1.5), 'psfx.magic-signs.rune.v1.abjuration.complete');\nelse tdrFx(seq => seq.effect().file('jb2a.magic_signs.rune.divination.complete.blue').attachTo(tok).scaleToObject(1.5), 'psfx.magic-signs.rune.v1.divination.complete');\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "sLSHdFiNBVhPYxFa",
+  "folder": "9enfq5lUQJDpiVPt",
+  "sort": 0,
+  "_key": "!items!sLSHdFiNBVhPYxFa"
+}

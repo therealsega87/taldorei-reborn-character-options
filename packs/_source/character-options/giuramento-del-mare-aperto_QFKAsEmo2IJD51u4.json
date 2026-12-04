@@ -1,0 +1,311 @@
+{
+  "name": "Giuramento del Mare Aperto",
+  "type": "subclass",
+  "img": "modules/taldorei-reborn-character-options/assets/subclasses/paladino-mare-aperto.webp",
+  "system": {
+    "advancement": {
+      "TGDfFc4PdZMSzoFM": {
+        "_id": "TGDfFc4PdZMSzoFM",
+        "type": "ItemGrant",
+        "level": 3,
+        "title": "Privilegi del giuramento (3°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.qlgLeX2M2ra6iVJw",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.VmJIC4MjPXQ06sZq",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        }
+      },
+      "ABx09s1NL9J9LiXW": {
+        "_id": "ABx09s1NL9J9LiXW",
+        "type": "ItemGrant",
+        "level": 7,
+        "title": "Privilegi del giuramento (7°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.uUKn6yy1Od4PtScY",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        }
+      },
+      "qXzfoV9som5h1fm8": {
+        "_id": "qXzfoV9som5h1fm8",
+        "type": "ItemGrant",
+        "level": 15,
+        "title": "Privilegi del giuramento (15°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.yqzI5X5UE7PJ1x95",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        }
+      },
+      "bUdEsTXd6yvNpg3O": {
+        "_id": "bUdEsTXd6yvNpg3O",
+        "type": "ItemGrant",
+        "level": 20,
+        "title": "Privilegi del giuramento (20°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.FnlxcQ2LJZVuIy2C",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        }
+      },
+      "m7KtqOWyWp09C3g1": {
+        "_id": "m7KtqOWyWp09C3g1",
+        "type": "ItemGrant",
+        "level": 3,
+        "title": "Incantesimi del giuramento (3°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplCreateorDe",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd-players-handbook.spells.Item.phbsplExpeditiou",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": {
+            "ability": [],
+            "method": "spell",
+            "prepared": 2,
+            "uses": {
+              "max": "",
+              "per": "",
+              "requireSlot": false
+            }
+          },
+          "sorting": "m"
+        }
+      },
+      "4JbgkWZMwG3doWRT": {
+        "_id": "4JbgkWZMwG3doWRT",
+        "type": "ItemGrant",
+        "level": 5,
+        "title": "Incantesimi del giuramento (5°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.dnd-players-handbook.spells.Item.phbsplAugury0000",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplMistyStep0",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": {
+            "ability": [],
+            "method": "spell",
+            "prepared": 2,
+            "uses": {
+              "max": "",
+              "per": "",
+              "requireSlot": false
+            }
+          },
+          "sorting": "m"
+        }
+      },
+      "v1zlPlDpQh4IphUt": {
+        "_id": "v1zlPlDpQh4IphUt",
+        "type": "ItemGrant",
+        "level": 9,
+        "title": "Incantesimi del giuramento (9°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplCallLightn",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.TZdAZJK7R8n9AVTq",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": {
+            "ability": [],
+            "method": "spell",
+            "prepared": 2,
+            "uses": {
+              "max": "",
+              "per": "",
+              "requireSlot": false
+            }
+          },
+          "sorting": "m"
+        }
+      },
+      "C8gPczPiCNqJUly7": {
+        "_id": "C8gPczPiCNqJUly7",
+        "type": "ItemGrant",
+        "level": 13,
+        "title": "Incantesimi del giuramento (13°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplControlWat",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplFreedomofM",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": {
+            "ability": [],
+            "method": "spell",
+            "prepared": 2,
+            "uses": {
+              "max": "",
+              "per": "",
+              "requireSlot": false
+            }
+          },
+          "sorting": "m"
+        }
+      },
+      "srb7DWnau1yzqcQt": {
+        "_id": "srb7DWnau1yzqcQt",
+        "type": "ItemGrant",
+        "level": 17,
+        "title": "Incantesimi del giuramento (17°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplCommunewit",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.gdtAZ2EONw0kd43E",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": {
+            "ability": [],
+            "method": "spell",
+            "prepared": 2,
+            "uses": {
+              "max": "",
+              "per": "",
+              "requireSlot": false
+            }
+          },
+          "sorting": "m"
+        }
+      }
+    },
+    "description": {
+      "value": "<p>Il Giuramento del Mare Aperto chiama guerrieri navigatori, marinai spavaldi e custodi giramondo in cerca del brivido di un orizzonte senza limiti. Spinti a cercare avventura e mistero sopra e sotto ogni distesa oceanica, i paladini che pronunciano questo giuramento si oppongono a chi negherebbe la libertà ad altri viaggiatori come loro, estirpando tirannia e corruzione ovunque si trovino.</p><p>Questi custodi credono nella bellezza naturale del mare, e spesso rivolgono offerte e preghiere a entità o divinità come la <strong>Madre Selvaggia</strong> o il <strong>Signore della Tempesta</strong>, che vegliano sulle traversate sicure. Al tempo stesso rispondono al richiamo della caccia alle creature mostruose che troppo spesso insanguinano le acque con violenza gratuita e intenti malvagi, terrorizzando le genti del mare e della costa.</p><h3>Precetti del Mare Aperto</h3><p>La libertà può essere una virtù altruista o un desiderio egoista. Per i paladini del Mare Aperto è la vocazione più alta, un dono da concedere a tutti.</p><ul><li><strong>Nessuna vita è più grande di una vita libera.</strong> Ognuno dev'essere libero di tracciare la propria rotta senza oppressione. Chi usa il proprio potere per dominare gli altri sarà abbattuto.</li><li><strong>Fidati dei cieli.</strong> La guida di una brezza forte. Il brontolio che annuncia la tempesta. La natura è fonte di presagi e consigli da ascoltare.</li><li><strong>Adattati come l'acqua.</strong> Le acque dell'oceano aggirano ogni ostacolo, o diventano l'ostacolo più invalicabile di tutti. Erodono la terra per svelare i segreti del passato, o inghiottono la verità e la nascondono per sempre. Abbracciare questa fluidità significa essere pronti a ogni sfida.</li><li><strong>Esplora l'ignoto.</strong> Il mondo è pieno di misteri. Inseguendo fini enigmatici si smascherano coloro che nascondono le proprie malefatte e si trova la via per diventare qualcosa di grande.</li></ul><h3>Privilegi del giuramento</h3><ul><li><strong>3° livello:</strong> incantesimi del giuramento, Incanalare Divinità: @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.qlgLeX2M2ra6iVJw]{Velo del Mare} e @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.VmJIC4MjPXQ06sZq]{Furia delle Maree}</li><li><strong>7° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.uUKn6yy1Od4PtScY]{Aura di Liberazione} (9 m dal 18° livello)</li><li><strong>15° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.yqzI5X5UE7PJ1x95]{Acque Tempestose}</li><li><strong>20° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.FnlxcQ2LJZVuIy2C]{Spavalderia Epica}</li></ul><h3>Incantesimi del giuramento</h3><table><tr><th>Livello da paladino</th><th>Incantesimi (sempre preparati)</th></tr><tr><td>3°</td><td>@UUID[Compendium.dnd5e.spells24.Item.phbsplCreateorDe]{Create or Destroy Water}, @UUID[Compendium.dnd-players-handbook.spells.Item.phbsplExpeditiou]{Expeditious Retreat}</td></tr><tr><td>5°</td><td>@UUID[Compendium.dnd-players-handbook.spells.Item.phbsplAugury0000]{Augury}, @UUID[Compendium.dnd5e.spells24.Item.phbsplMistyStep0]{Misty Step}</td></tr><tr><td>9°</td><td>@UUID[Compendium.dnd5e.spells24.Item.phbsplCallLightn]{Call Lightning}, @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.TZdAZJK7R8n9AVTq]{Libertà delle Onde}</td></tr><tr><td>13°</td><td>@UUID[Compendium.dnd5e.spells24.Item.phbsplControlWat]{Control Water}, @UUID[Compendium.dnd5e.spells24.Item.phbsplFreedomofM]{Freedom of Movement}</td></tr><tr><td>17°</td><td>@UUID[Compendium.dnd5e.spells24.Item.phbsplCommunewit]{Commune with Nature}, @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.gdtAZ2EONw0kd43E]{Libertà dei Venti}</td></tr></table><p><em>Adattamento 2024:</em> Incanalare Divinità viene dalla classe (2 usi, 3 dall'11° livello); le due opzioni del giuramento ne spendono un uso. L'Aura di Liberazione segue il raggio dell'Aura di Protezione.</p>",
+      "chat": ""
+    },
+    "identifier": "open-sea-oath",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "classIdentifier": "paladin",
+    "spellcasting": {
+      "progression": "none",
+      "preparation": {
+        "formula": ""
+      },
+      "ability": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "QFKAsEmo2IJD51u4",
+  "folder": "ySY2u6zTKfgRgBjA",
+  "sort": 0,
+  "_key": "!items!QFKAsEmo2IJD51u4"
+}

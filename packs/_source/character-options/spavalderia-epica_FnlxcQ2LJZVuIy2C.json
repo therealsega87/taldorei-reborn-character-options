@@ -1,0 +1,822 @@
+{
+  "name": "Spavalderia Epica",
+  "type": "feat",
+  "img": "icons/equipment/head/hat-tricorn-pirate-black.webp",
+  "system": {
+    "activities": {
+      "spavalderiaAtt01": {
+        "type": "utility",
+        "name": "Spavalderia Epica",
+        "_id": "spavalderiaAtt01",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Gli spiriti dei grandi capitani del mare ti prestano il loro coraggio."
+        },
+        "duration": {
+          "units": "minute",
+          "value": "1",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "spavalderiaEff01",
+            "level": {},
+            "uuid": null
+          }
+        ],
+        "range": {
+          "units": "self",
+          "value": "",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "count": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 0,
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "spavalderia-epica",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      },
+      "spavScattoAtt001": {
+        "type": "utility",
+        "name": "Scatto",
+        "_id": "spavScattoAtt001",
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "turn",
+          "value": "1",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "spavScattoEff001",
+            "level": {},
+            "uuid": null
+          }
+        ],
+        "range": {
+          "units": "self",
+          "value": "",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "count": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 1,
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "scatto-spavalderia",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "img": "icons/equipment/feet/shoes-running.webp",
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      },
+      "spavDisimpAtt001": {
+        "type": "utility",
+        "name": "Disimpegno",
+        "_id": "spavDisimpAtt001",
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "turn",
+          "value": "1",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "spavDisimpEff001",
+            "level": {},
+            "uuid": null
+          }
+        ],
+        "range": {
+          "units": "self",
+          "value": "",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "count": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 2,
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "disimpegno-spavalderia",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "img": "icons/creatures/magical/humanoid-silhouette-dashing-blue.webp",
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll",
+          "formula": ""
+        }
+      ]
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Giuramento del Mare Aperto, 20° livello</em></p><p>Impari a incanalare gli spiriti di storici capitani di mare per diventare, per breve tempo, un modello di eroica avventura. Come azione, accogli questi spiriti del mare e ottieni i seguenti benefici per 1 minuto:</p><ul><li>Hai vantaggio alle prove di Forza (Atletica) e ottieni una velocità di scalata pari alla tua velocità sul terreno. Se hai già una velocità di scalata, raddoppia.</li><li>Se sei entro 1,5 metri da una creatura e nessun'altra creatura è entro 1,5 metri da te, hai vantaggio ai tiri per colpire contro quella creatura.</li><li>Puoi effettuare l'azione di Scatto o di Disimpegno come azione bonus.</li><li>Hai vantaggio alle prove di Destrezza e ai tiri salvezza su Destrezza contro effetti che puoi vedere.</li></ul><p>Una volta usato questo privilegio, non puoi usarlo di nuovo finché non completi un riposo lungo.</p><hr><p><strong>Automazione.</strong> <em>Spavalderia Epica</em> (1 uso per riposo lungo) ti mette l'effetto per 1 minuto: vantaggio ad Atletica e a prove e TS di Destrezza; scalata calcolata all'attivazione (la più alta tra il doppio della scalata e la velocità sul terreno); vantaggio automatico all'attacco quando il bersaglio è l'unica creatura entro 1,5 m da te. Finché dura compaiono nella scheda (e nei preferiti) le activity <em>Scatto</em> e <em>Disimpegno</em> come azioni bonus, che spariscono alla fine.</p><p><strong>Al tavolo.</strong> «Contro effetti che puoi vedere» per Destrezza; il Disimpegno (gli attacchi di opportunità non sono automatici).</p>",
+      "chat": ""
+    },
+    "identifier": "mythic-swashbuckler",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "level": 20,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Paladino (Giuramento del Mare Aperto)",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "spavalderiaEff01",
+      "name": "Spavalderia Epica",
+      "img": "icons/equipment/head/hat-tricorn-pirate-black.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "origin": null,
+      "system": {
+        "changes": [
+          {
+            "key": "system.skills.ath.roll.mode",
+            "type": "add",
+            "value": "1",
+            "phase": "initial",
+            "priority": null,
+            "_id": "aDGJ9zmaKs5rYkFc",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.abilities.dex.check.roll.mode",
+            "type": "add",
+            "value": "1",
+            "phase": "initial",
+            "priority": null,
+            "_id": "KTmfb729qKLmymMI",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.abilities.dex.save.roll.mode",
+            "type": "add",
+            "value": "1",
+            "phase": "initial",
+            "priority": null,
+            "_id": "XoiaSXedCpoEPrNF",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.attributes.movement.speeds.climb",
+            "type": "upgrade",
+            "value": "0",
+            "phase": "initial",
+            "priority": null,
+            "_id": "k7Xa7Vo0wlGv1lpR",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Vantaggio alle prove di Forza (Atletica) e alle prove e ai tiri salvezza di Destrezza; velocità di scalata pari a quella sul terreno (o doppia, se ne avevi già una); vantaggio contro una creatura entro 1,5 m se nessun'altra è entro 1,5 m da te; Scatto e Disimpegno come azione bonus.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "start": null,
+      "showIcon": 1,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "showIcon": false
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "unhideActivities": [
+            "scatto-spavalderia",
+            "disimpegno-spavalderia"
+          ],
+          "favoriteActivities": true,
+          "embeddedMacros": [
+            {
+              "name": "Spavalderia - Scalata",
+              "event": "effect",
+              "pass": "created",
+              "macros": [
+                {
+                  "macro": "// Spavalderia Epica (Epic Swashbuckler) — CLIMB SPEED\n// Event: effect | Pass: created   (runs on the GM; document = the «Spavalderia Epica» effect)\n// Climb = walking speed; if you already have a climb speed, it doubles (the higher of the two is kept).\nconst a = document.parent;\nif (!(a instanceof Actor)) return;\nconst sp = a.system.attributes.movement.speeds;\nconst climb = Math.max(2 * (Number(sp.climb) || 0), Number(sp.walk) || 0);\nconst changes = foundry.utils.deepClone(document._source.system.changes);\nconst c = changes.find(x => x.key === 'system.attributes.movement.speeds.climb');\nif (!c || String(c.value) === String(climb)) return;\nc.value = String(climb);\nawait document.update({'system.changes': changes});\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Spavalderia - Vantaggio nel duello",
+              "event": "roll",
+              "pass": "actorAttackRollConfig",
+              "macros": [
+                {
+                  "macro": "// Spavalderia Epica (Epic Swashbuckler) — DUELING ADVANTAGE\n// Event: roll | Pass: actorAttackRollConfig   (document = the «Spavalderia Epica» effect)\n// If the target is within 1.5 m of you and no other creature is within 1.5 m of you, you have advantage against it.\nconst me = workflow.token?.document;\nconst target = workflow.targets?.first()?.document;\nif (!me || !target || workflow.targets.size !== 1) return;\nif (tokenUtils.getDistance(me, target) > 5) return;\nif (tokenUtils.findNearby(me, 5).some(t => t !== target)) return;\nworkflow.tracker.advantage.add('spavalderia-epica', 'Spavalderia Epica');\n",
+                  "priority": 50
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!FnlxcQ2LJZVuIy2C.spavalderiaEff01"
+    },
+    {
+      "_id": "spavScattoEff001",
+      "name": "Scatto (Spavalderia)",
+      "img": "icons/equipment/feet/shoes-running.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "origin": null,
+      "system": {
+        "changes": [
+          {
+            "key": "system.attributes.movement.multiplier",
+            "type": "multiply",
+            "value": "2",
+            "phase": "initial",
+            "priority": null,
+            "_id": "81hcRLgw5QON7RiO",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "duration": {
+        "value": 6,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Scatto: velocità raddoppiata fino alla fine del turno.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "start": null,
+      "showIcon": 1,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [
+            "turnEnd"
+          ],
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "showIcon": false
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_key": "!items.effects!FnlxcQ2LJZVuIy2C.spavScattoEff001"
+    },
+    {
+      "_id": "spavDisimpEff001",
+      "name": "Disimpegno (Spavalderia)",
+      "img": "icons/creatures/magical/humanoid-silhouette-dashing-blue.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "origin": null,
+      "system": {
+        "changes": [],
+        "rider": {
+          "statuses": []
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "duration": {
+        "value": 6,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Disimpegno: il tuo movimento non provoca attacchi di opportunità fino alla fine del turno.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "start": null,
+      "showIcon": 1,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [
+            "turnEnd"
+          ],
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "showIcon": false
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_key": "!items.effects!FnlxcQ2LJZVuIy2C.spavDisimpEff001"
+    }
+  ],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Spavalderia - Attivazione",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// Spavalderia Epica (Epic Swashbuckler) — ACTIVATION (animation + sound) and Dash/Disengage\n// Event: roll | Pass: itemRollFinished\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Mare Aperto | animazione non riprodotta', error); }\n};\nconst id = workflow.activity?.identifier;\nconst me = workflow.token?.document ?? actorUtils.getFirstToken(actor);\nif (!me) return;\nif (id === 'spavalderia-epica') tdrFx(seq => seq.effect().file('jb2a.energy_strands.overlay.blue.01').atLocation(me).scaleToObject(1.8).fadeOut(400), 'psfx.conditions.boon.004.01');\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "FnlxcQ2LJZVuIy2C",
+  "folder": "nfoRA3Cu4wWQGsyJ",
+  "sort": 0,
+  "_key": "!items!FnlxcQ2LJZVuIy2C"
+}

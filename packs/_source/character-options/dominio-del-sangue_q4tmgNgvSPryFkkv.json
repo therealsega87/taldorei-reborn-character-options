@@ -1,0 +1,320 @@
+{
+  "name": "Dominio del Sangue",
+  "type": "subclass",
+  "img": "modules/taldorei-reborn-character-options/assets/subclasses/chierico-dominio-sangue.webp",
+  "system": {
+    "advancement": {
+      "TGDfFc4PdZMSzoFM": {
+        "type": "ItemGrant",
+        "_id": "TGDfFc4PdZMSzoFM",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.sYpPFm0trOA3JQqJ",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.bVzwqihxB7ysgahJ",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 3,
+        "hint": "",
+        "name": "Privilegi del Dominio",
+        "flags": {}
+      },
+      "ABx09s1NL9J9LiXW": {
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.AhTHH4Erc7Yq3WDS",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.PVnFVLyp9EJOS3KJ",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 6,
+        "hint": "",
+        "_id": "ABx09s1NL9J9LiXW",
+        "name": "Privilegi del Dominio",
+        "flags": {}
+      },
+      "mBMmgYRRY7Dgqj5U": {
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.HJU5aftuSGy04Z6c",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 17,
+        "hint": "",
+        "_id": "mBMmgYRRY7Dgqj5U",
+        "name": "Privilegi del Dominio",
+        "flags": {}
+      },
+      "ENnfRz6anOOI7s8t": {
+        "type": "Trait",
+        "_id": "ENnfRz6anOOI7s8t",
+        "configuration": {
+          "allowReplacements": false,
+          "choices": [],
+          "grants": [
+            "weapon:mar"
+          ],
+          "mode": "default"
+        },
+        "level": 3,
+        "hint": "",
+        "value": {},
+        "name": "Competenze Bonus",
+        "flags": {}
+      },
+      "m7KtqOWyWp09C3g1": {
+        "type": "ItemGrant",
+        "_id": "m7KtqOWyWp09C3g1",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplSleep00000",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplFalseLife0",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplHoldPerson",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplRayofEnfee",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": {
+            "ability": [],
+            "method": "spell",
+            "prepared": 2,
+            "uses": {
+              "max": "",
+              "per": "",
+              "requireSlot": false
+            }
+          },
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 3,
+        "hint": "",
+        "name": "Incantesimi del Dominio",
+        "flags": {}
+      },
+      "4JbgkWZMwG3doWRT": {
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplSlow000000",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplHaste00000",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": {
+            "ability": [],
+            "method": "spell",
+            "prepared": 2,
+            "uses": {
+              "max": "",
+              "per": "",
+              "requireSlot": false
+            }
+          },
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 5,
+        "hint": "",
+        "_id": "4JbgkWZMwG3doWRT",
+        "name": "Incantesimi del Dominio",
+        "flags": {}
+      },
+      "v1zlPlDpQh4IphUt": {
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplBlight0000",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplStoneskin0",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": {
+            "ability": [],
+            "method": "spell",
+            "prepared": 2,
+            "uses": {
+              "max": "",
+              "per": "",
+              "requireSlot": false
+            }
+          },
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 7,
+        "hint": "",
+        "_id": "v1zlPlDpQh4IphUt",
+        "name": "Incantesimi del Dominio",
+        "flags": {}
+      },
+      "C8gPczPiCNqJUly7": {
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplHoldMonste",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplDominatePe",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": {
+            "ability": [],
+            "method": "spell",
+            "prepared": 2,
+            "uses": {
+              "max": "",
+              "per": "",
+              "requireSlot": false
+            }
+          },
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 9,
+        "hint": "",
+        "_id": "C8gPczPiCNqJUly7",
+        "name": "Incantesimi del Dominio",
+        "flags": {}
+      },
+      "bdBloodPuppetSz1": {
+        "_id": "bdBloodPuppetSz1",
+        "type": "ScaleValue",
+        "name": "Marionetta di Sangue",
+        "configuration": {
+          "identifier": "blood-puppet-size",
+          "type": "string",
+          "distance": {
+            "units": ""
+          },
+          "scale": {
+            "6": {
+              "value": "lg"
+            },
+            "17": {
+              "value": "huge"
+            }
+          }
+        },
+        "value": {},
+        "flags": {},
+        "hint": "Taglia massima della creatura o del cadavere bersaglio di Marionetta di Sangue.",
+        "img": "icons/magic/symbols/mask-yellow-orange.webp"
+      }
+    },
+    "description": {
+      "value": "<p>Sviluppato nel Wildemount dagli Ordini Claret, il Dominio del Sangue si fonda sulla comprensione della forza vitale naturale così come esiste nel corpo, e del condotto divino che essa può diventare. Chi abbraccia questo dominio sa che il potere del sangue è il potere del sacrificio, l'equilibrio tra vita e morte, l'ancora dello spirito nel guscio mortale.</p><p>Le divinità che concedono il Dominio del Sangue, tra cui il <em>Ruiner</em> e la <em>Matron of Ravens</em>, spingono i loro seguaci ad attingere al legame tra corpo e anima, a sfruttare le riserve nascoste di volontà nella propria vitalità e a corrompere i corpi altrui con i riti segreti dell'emomanzia. I chierici di divinità benevole usano l'emomanzia per dare scopo e potere al proprio sacrificio, mentre quelli con meno scrupoli usano il sangue altrui per i propri fini malvagi.</p><h3>Privilegi del dominio</h3><ul><li><strong>3° livello:</strong> incantesimi del dominio, competenza nelle armi da guerra, @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.sYpPFm0trOA3JQqJ]{Sanguinamento Copioso}, @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.bVzwqihxB7ysgahJ]{Legame Cremisi}</li><li><strong>6° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.AhTHH4Erc7Yq3WDS]{Marionetta di Sangue}, @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.PVnFVLyp9EJOS3KJ]{Recupero Sanguinoso}</li><li><strong>17° livello:</strong> Marionetta di Sangue (fino a taglia Enorme), @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.HJU5aftuSGy04Z6c]{Aura di Corruzione Vascolare}</li></ul><h3>Incantesimi del dominio</h3><table><tr><th>Livello da chierico</th><th>Incantesimi (sempre preparati)</th></tr><tr><td>3°</td><td>@UUID[Compendium.dnd5e.spells24.Item.phbsplFalseLife0]{False Life}, @UUID[Compendium.dnd5e.spells24.Item.phbsplSleep00000]{Sleep}, @UUID[Compendium.dnd5e.spells24.Item.phbsplHoldPerson]{Hold Person}, @UUID[Compendium.dnd5e.spells24.Item.phbsplRayofEnfee]{Ray of Enfeeblement}</td></tr><tr><td>5°</td><td>@UUID[Compendium.dnd5e.spells24.Item.phbsplHaste00000]{Haste}, @UUID[Compendium.dnd5e.spells24.Item.phbsplSlow000000]{Slow}</td></tr><tr><td>7°</td><td>@UUID[Compendium.dnd5e.spells24.Item.phbsplBlight0000]{Blight}, @UUID[Compendium.dnd5e.spells24.Item.phbsplStoneskin0]{Stoneskin}</td></tr><tr><td>9°</td><td>@UUID[Compendium.dnd5e.spells24.Item.phbsplDominatePe]{Dominate Person}, @UUID[Compendium.dnd5e.spells24.Item.phbsplHoldMonste]{Hold Monster}</td></tr></table><p><em>Adattamento 2024:</em> il dominio si sceglie al 3° livello; Divine Strike del testo originale è coperto da Blessed Strikes del chierico (7° livello).</p>",
+      "chat": ""
+    },
+    "identifier": "blood-domain",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "classIdentifier": "cleric",
+    "spellcasting": {
+      "progression": "none",
+      "preparation": {
+        "formula": ""
+      },
+      "ability": ""
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "cat": {
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "q4tmgNgvSPryFkkv",
+  "folder": "eCHK8Pnjc6WtzYJA",
+  "sort": 0,
+  "_key": "!items!q4tmgNgvSPryFkkv"
+}

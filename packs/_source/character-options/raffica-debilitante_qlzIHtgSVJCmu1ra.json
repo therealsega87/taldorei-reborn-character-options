@@ -1,0 +1,371 @@
+{
+  "name": "Raffica Debilitante",
+  "type": "feat",
+  "img": "icons/magic/lightning/fist-unarmed-strike-blue.webp",
+  "system": {
+    "activities": {
+      "dJj1DpCR3tLWDXXa": {
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "3",
+              "target": "monks-focus",
+              "scaling": {}
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "units": "minute",
+          "concentration": false,
+          "override": false,
+          "value": "1",
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "units": "any",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "count": "1",
+            "type": "creature",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "",
+          "name": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": true,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Raffica Debilitante",
+        "_id": "dJj1DpCR3tLWDXXa",
+        "img": null,
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Via dell'Animo di Cobalto, 17° livello</em></p><p>Hai imparato a manipolare il ki di una creatura per minarne la tempra. Quando colpisci una creatura con un colpo senz'armi, puoi spendere 3 punti Focus per farle ottenere vulnerabilità a un tipo di danno a tua scelta per 1 minuto, o fino alla fine di un turno in cui ha subito danni di quel tipo.</p><p>Se la creatura ha resistenza al tipo di danno scelto, la resistenza è soppressa per 1 minuto invece di ottenere la vulnerabilità. Una creatura immune al tipo scelto non subisce effetti. Una creatura colpita da questo privilegio non può esserlo di nuovo per 24 ore.</p><hr><p><strong>Automazione.</strong> Quando colpisci con un colpo senz'armi e hai almeno 3 punti Focus, scegli il tipo di danno (o <em>No</em>). Se il bersaglio è immune non succede nulla e non spendi punti. Altrimenti si spendono 3 punti Focus e il bersaglio riceve <em>Raffica Debilitante (tipo)</em> per 1 minuto: su una creatura resistente vulnerabilità e resistenza si annullano, come la resistenza soppressa. L'effetto finisce alla fine del primo turno in cui subisce danni di quel tipo. Per 24 ore la creatura non può subire di nuovo il privilegio.</p>",
+      "chat": ""
+    },
+    "identifier": "debilitating-barrage",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 17
+    },
+    "properties": [],
+    "requirements": "Monk",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Raffica Debilitante",
+      "img": "icons/commodities/treasure/stone-cracked-lightning-blue.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "nQQp1Sdpax6HLEW6",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "specialDuration": []
+        },
+        "world": {
+          "cobaltTemplate": "vulnerable"
+        },
+        "cat": {
+          "embeddedMacros": [
+            {
+              "name": "Raffica - Danni del tipo scelto",
+              "event": "roll",
+              "pass": "targetDamageComplete",
+              "macros": [
+                {
+                  "macro": "// Raffica Debilitante (Debilitating Barrage) — the creature took damage of the chosen type this turn\n// Macro on the effect. Event: roll | Pass: targetDamageComplete\nconst data = document.flags?.world?.debilitatingBarrage;\nif (!data || data.tookType || typeof ditem === 'undefined' || !ditem) return;\nif (targetToken?.actor !== document.parent) return;\nconst took = (ditem.damageDetail ?? []).some(d => d.type === data.type && (d.value ?? d.damage ?? 0) > 0);\nif (took) await documentUtils.update(document, {'flags.world.debilitatingBarrage.tookType': true});\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Raffica - Fine del turno",
+              "event": "combat",
+              "pass": "sceneTurnEnd",
+              "macros": [
+                {
+                  "macro": "// Raffica Debilitante (Debilitating Barrage) — END at the end of a turn in which it took damage of that type\n// Macro on the effect. Event: combat | Pass: sceneTurnEnd   (end of any turn)\nif (!document.flags?.world?.debilitatingBarrage?.tookType) return;\nawait documentUtils.deleteDocument(document);\n",
+                  "priority": 50
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!qlzIHtgSVJCmu1ra.nQQp1Sdpax6HLEW6"
+    },
+    {
+      "name": "Raffica Debilitante (24 ore)",
+      "img": "icons/magic/time/hourglass-tilted-gray.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "rdImmune24Ore001",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": 86400,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Non può essere colpita di nuovo da Raffica Debilitante per 24 ore.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "specialDuration": []
+        },
+        "world": {
+          "cobaltTemplate": "immune"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "start": null,
+      "showIcon": 0,
+      "folder": null,
+      "_key": "!items.effects!qlzIHtgSVJCmu1ra.rdImmune24Ore001"
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Raffica - Domanda",
+          "event": "roll",
+          "pass": "actorRollFinished",
+          "macros": [
+            {
+              "macro": "// Raffica Debilitante (Debilitating Barrage) — PROMPT when you hit with an unarmed strike (3 Focus points)\n// Event: roll | Pass: actorRollFinished\n// Animation + sound (chosen in preview). Only if Sequencer is active and CAT animations are not disabled.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Animo di Cobalto | animazione non riprodotta', error); }\n};\nconst isUnarmed = documentUtils.getIdentifier(workflow.item) === 'unarmed-strike' || workflow.item?.system?.type?.value === 'unarmed'\n    || /unarmed strike|colpo senz'armi/i.test(workflow.item?.name ?? '');\nif (!isUnarmed || !workflow.hitTargets.size) return;\nconst focus = actorUtils.getItemByIdentifier(actor, 'monks-focus');\nif (!(focus?.system.uses?.value >= 3)) return;\nconst vulnTemplate = document.effects.find(e => e.flags?.world?.cobaltTemplate === 'vulnerable');\nconst immuneTemplate = document.effects.find(e => e.flags?.world?.cobaltTemplate === 'immune');\nif (!vulnTemplate || !immuneTemplate) return;\nconst target = workflow.hitTargets.first()?.document ?? workflow.hitTargets.first();\nconst a = target?.actor;\nif (!a || a.system.attributes.hp.value <= 0) return;\nif (a.effects.some(e => e.flags?.world?.debilitatingBarrage || e.flags?.world?.debilitatingBarrageImmune)) return;   // already hit in the last 24 hours\nconst types = Object.entries(CONFIG.DND5E.damageTypes).filter(([k]) => k !== 'midi-none');\nconst userId = queryUtils.firstOwner(actor, true);\nconst choice = await dialogUtils.buttonDialog(document.name,\n    `<p>Hai colpito ${dialogUtils.getTokenName(target)}. Spendi 3 punti Focus per renderlo vulnerabile a un tipo di danno?</p>`,\n    [...types.map(([k, v]) => [v.label, k]), ['No', 'no']], {userId});\nif (!choice || choice === 'no') return;\nconst typeLabel = CONFIG.DND5E.damageTypes[choice]?.label ?? choice;\nif (a.system.traits.di?.value?.has(choice)) {\n    return ChatMessage.create({speaker: ChatMessage.getSpeaker({actor}), content: `<p><strong>${document.name}:</strong> ${a.name} è immune ai danni ${typeLabel}: nessun effetto, nessun punto Focus speso.</p>`});\n}\nconst activity = actor.items.get(document.id)?.system.activities.get('dJj1DpCR3tLWDXXa');\nconst used = activity && await workflowUtils.syntheticActivityRoll(activity, [target]);\nif (!used) return;\nconst resistant = a.system.traits.dr?.value?.has(choice);\nconst vuln = vulnTemplate.toObject();\ndelete vuln._id;\nvuln.name = `${vulnTemplate.name} (${typeLabel})`;\nvuln.origin = document.uuid;\nvuln.system.changes = [{key: 'system.traits.dv.value', type: 'add', value: choice, phase: 'initial', priority: 20}];\nfoundry.utils.setProperty(vuln, 'flags.world', {debilitatingBarrage: {type: choice, monkUuid: actor.uuid, tookType: false}});\nvuln.description = resistant\n    ? `<p>Resistenza ai danni ${typeLabel} soppressa (vulnerabilità e resistenza si annullano) per 1 minuto, o fino alla fine di un turno in cui subisce danni ${typeLabel}.</p>`\n    : `<p>Vulnerabile ai danni ${typeLabel} per 1 minuto, o fino alla fine di un turno in cui subisce danni ${typeLabel}.</p>`;\nconst immune = immuneTemplate.toObject();\ndelete immune._id;\nimmune.origin = document.uuid;\nfoundry.utils.setProperty(immune, 'flags.world', {debilitatingBarrageImmune: {monkUuid: actor.uuid}});\nawait effectUtils.createEffects(a, [vuln, immune]);\nconst me = workflow.token ?? actorUtils.getFirstToken(actor);\nif (me) tdrFx(seq => seq.effect().file('jb2a.flurry_of_blows.magical.01.blue').atLocation(me).stretchTo(target), 'psfx.impacts.bludgeoning.v1');\nawait ChatMessage.create({speaker: ChatMessage.getSpeaker({actor}),\n    content: `<p><strong>${document.name}:</strong> ${a.name} ${resistant ? `perde la resistenza ai danni ${typeLabel}` : `diventa vulnerabile ai danni ${typeLabel}`} per 1 minuto.</p>`});\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "qlzIHtgSVJCmu1ra",
+  "folder": "TDBl7eLYf7Vm9sre",
+  "sort": 0,
+  "_key": "!items!qlzIHtgSVJCmu1ra"
+}

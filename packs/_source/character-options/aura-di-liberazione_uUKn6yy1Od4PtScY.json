@@ -1,0 +1,217 @@
+{
+  "name": "Aura di Liberazione",
+  "type": "feat",
+  "img": "icons/magic/air/air-burst-spiral-large-blue.webp",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Giuramento del Mare Aperto, 7° livello (portata ampliata al 18°)</em></p><p>Riempi le creature vicine dell'energia del movimento. Finché non sei incapacitato, tu e le creature di tua scelta entro 3 metri (10 piedi) da te non potete essere afferrate o trattenute e ignorate le penalità al movimento e agli attacchi sott'acqua. Le creature che sono già afferrate o trattenute quando entrano nell'aura possono spendere 1,5 metri (5 piedi) di movimento per liberarsi automaticamente, a meno che non siano bloccate da vincoli magici.</p><p><strong>18° livello.</strong> L'aura si estende alle creature entro 9 metri (30 piedi) da te.</p><hr><p><strong>Automazione.</strong> Aura di CAT, sempre attiva, con raggio pari a quello dell'Aura di Protezione del paladino (3 m, 9 m dal 18° livello). Le «creature di tua scelta» sono tu e i tuoi alleati (disposizione amica). Chi è nell'aura riceve <em>Liberazione</em>: immunità alle condizioni afferrato e trattenuto. Se entra (o è dentro quando l'aura si attiva) già afferrato o trattenuto da qualcosa di non magico, si libera subito senza spendere movimento; prese e vincoli che vengono da incantesimi o da oggetti magici restano. L'aura si spegne se sei incapacitato, privo di sensi, paralizzato, pietrificato o stordito. Fuori dal combattimento segue l'impostazione di CAT sulle aure.</p><p><strong>Al tavolo.</strong> Le penalità sott'acqua da ignorare.</p>",
+      "chat": ""
+    },
+    "identifier": "aura-of-liberation",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "level": 7,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Paladino (Giuramento del Mare Aperto)",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "auraLiberazione1",
+      "name": "Aura di Liberazione",
+      "img": "icons/magic/air/air-burst-spiral-large-blue.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "origin": null,
+      "system": {
+        "changes": [],
+        "rider": {
+          "statuses": []
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Tu e le creature alleate entro 3 m (9 m dal 18° livello) non potete essere afferrate né trattenute.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "start": null,
+      "showIcon": 0,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "showIcon": false
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "macros": {
+            "aura": [
+              {
+                "source": "cat",
+                "rules": "all",
+                "identifier": "aura"
+              }
+            ]
+          },
+          "genericConfig": {
+            "cat": {
+              "aura": {
+                "radius": "@scale.paladin.aura",
+                "dispositions": [
+                  "ally"
+                ],
+                "includeSelf": true,
+                "walls": false,
+                "sourceDisable": [
+                  "incapacitated",
+                  "unconscious",
+                  "paralyzed",
+                  "petrified",
+                  "stunned"
+                ],
+                "effect": "auraLiberazEff01",
+                "enterOnCreate": true,
+                "oncePerTurn": false
+              }
+            }
+          }
+        }
+      },
+      "_key": "!items.effects!uUKn6yy1Od4PtScY.auraLiberazione1"
+    },
+    {
+      "_id": "auraLiberazEff01",
+      "name": "Liberazione",
+      "img": "icons/magic/water/bubbles-air-water-blue.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "origin": null,
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.ci.value",
+            "type": "add",
+            "value": "grappled",
+            "phase": "initial",
+            "priority": null,
+            "_id": "UFawfnXlgH1JnxlJ",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.ci.value",
+            "type": "add",
+            "value": "restrained",
+            "phase": "initial",
+            "priority": null,
+            "_id": "Pv4bxOe5Lxl5S8yL",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Nell'aura di liberazione di un paladino del Mare Aperto: non può essere afferrata né trattenuta e ignora le penalità al movimento e agli attacchi sott'acqua.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "start": null,
+      "showIcon": 2,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "showIcon": false
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "embeddedMacros": [
+            {
+              "name": "Liberazione - Libera entrando",
+              "event": "effect",
+              "pass": "created",
+              "macros": [
+                {
+                  "macro": "// Aura di Liberazione (Aura of Liberation) — FREED ON ENTERING\n// Event: effect | Pass: created   (runs on the GM; document = the «Liberazione» effect placed by the aura on the creature)\n// Whoever enters the aura (or is in it when the aura activates) already grappled or restrained is freed immediately,\n// unless the grapple or restraint is magical (comes from a spell or a magic item).\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Mare Aperto | animazione non riprodotta', error); }\n};\nconst creature = document.parent;\nif (!(creature instanceof Actor)) return;\nconst magical = e => {\n    const src = e.origin ? fromUuidSync(e.origin, {strict: false}) : null;\n    const it = src?.item ?? (src instanceof Item ? src : null);\n    if (!it) return false;\n    return it.type === 'spell' || it.system?.properties?.has?.('mgc') || !!e.flags?.dnd5e?.spellLevel;\n};\nconst bonds = creature.effects.filter(e => e.id !== document.id && (e.statuses.has('grappled') || e.statuses.has('restrained')) && !magical(e));\nif (!bonds.length) return;\n// First the «real» grapples, then (after a moment) any leftover dnd5e status effects (fixed ID «dnd5e…000», e.g.\n// «dnd5egrappled000»): they usually vanish on their own with the grapple, and deleting them right away would cause the red error\n// «does not exist».\nconst isStatus = e => /^dnd5e[a-z]+0+$/.test(e.id);\nfor (const e of bonds.filter(e => !isStatus(e))) {\n    if (!creature.effects.has(e.id)) continue;\n    try { await documentUtils.deleteDocument(e); } catch (error) { console.warn('Aura di Liberazione | effetto già tolto', e.name, error.message); }\n}\nawait genericUtils.sleep(400);\nfor (const e of bonds.filter(isStatus)) {\n    if (!creature.effects.has(e.id)) continue;\n    try { await documentUtils.deleteDocument(e); } catch (error) { console.warn('Aura di Liberazione | effetto già tolto', e.name, error.message); }\n}\nconst tok = actorUtils.getFirstToken(creature);\nif (tok) tdrFx(seq => seq.effect().file('jb2a.markers.chain.spectral_standard.complete.02.blue').attachTo(tok).scaleToObject(1.5), 'psfx.conditions.boon.001.01');\nChatMessage.create({speaker: ChatMessage.getSpeaker({actor: creature}), whisper: game.users.filter(u => u.isGM || creature.testUserPermission(u, 'OWNER')).map(u => u.id),\n    content: `<p><strong>Aura di Liberazione</strong>: ${creature.name} si libera (${bonds.map(e => e.name).join(', ')}).</p>`});\n",
+                  "priority": 50
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!uUKn6yy1Od4PtScY.auraLiberazEff01"
+    }
+  ],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "uUKn6yy1Od4PtScY",
+  "folder": "nfoRA3Cu4wWQGsyJ",
+  "sort": 0,
+  "_key": "!items!uUKn6yy1Od4PtScY"
+}

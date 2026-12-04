@@ -1,0 +1,214 @@
+{
+  "name": "Circolo della Rovina",
+  "type": "subclass",
+  "img": "modules/taldorei-reborn-character-options/assets/subclasses/druido-rovina.webp",
+  "system": {
+    "advancement": {
+      "TGDfFc4PdZMSzoFM": {
+        "_id": "TGDfFc4PdZMSzoFM",
+        "type": "ItemGrant",
+        "level": 3,
+        "name": "Privilegi del Circolo",
+        "hint": "",
+        "value": {},
+        "flags": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.eh2qBrumSTR6BYKx",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.UUgSvTWr6NGXHy3Y",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        }
+      },
+      "ABx09s1NL9J9LiXW": {
+        "_id": "ABx09s1NL9J9LiXW",
+        "type": "ItemGrant",
+        "level": 6,
+        "name": "Privilegi del Circolo",
+        "hint": "",
+        "value": {},
+        "flags": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.57JDmeLfWXnwvGyp",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        }
+      },
+      "qXzfoV9som5h1fm8": {
+        "_id": "qXzfoV9som5h1fm8",
+        "type": "ItemGrant",
+        "level": 10,
+        "name": "Privilegi del Circolo",
+        "hint": "",
+        "value": {},
+        "flags": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.F695bhqjn5rfHohq",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        }
+      },
+      "mBMmgYRRY7Dgqj5U": {
+        "_id": "mBMmgYRRY7Dgqj5U",
+        "type": "ItemGrant",
+        "level": 14,
+        "name": "Privilegi del Circolo",
+        "hint": "",
+        "value": {},
+        "flags": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.vfTcubsX8clFsVQl",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        }
+      },
+      "crIntimidire0001": {
+        "_id": "crIntimidire0001",
+        "type": "Trait",
+        "level": 3,
+        "name": "Forma della Rovina: Intimidire",
+        "hint": "",
+        "value": {},
+        "flags": {},
+        "configuration": {
+          "allowReplacements": false,
+          "choices": [],
+          "grants": [
+            "skills:itm"
+          ],
+          "mode": "default"
+        }
+      },
+      "crRaggioContam01": {
+        "_id": "crRaggioContam01",
+        "type": "ScaleValue",
+        "name": "Contaminare la Terra: raggio",
+        "hint": "",
+        "value": {},
+        "flags": {},
+        "configuration": {
+          "identifier": "defile-radius",
+          "type": "distance",
+          "distance": {
+            "units": "ft"
+          },
+          "scale": {
+            "3": {
+              "value": 10
+            },
+            "10": {
+              "value": 20
+            }
+          }
+        }
+      },
+      "crDadoContamin01": {
+        "_id": "crDadoContamin01",
+        "type": "ScaleValue",
+        "name": "Contaminare la Terra: danno extra",
+        "hint": "",
+        "value": {},
+        "flags": {},
+        "configuration": {
+          "identifier": "defile-die",
+          "type": "dice",
+          "distance": {
+            "units": ""
+          },
+          "scale": {
+            "3": {
+              "number": 1,
+              "faces": 4
+            },
+            "10": {
+              "number": 1,
+              "faces": 6
+            },
+            "14": {
+              "number": 1,
+              "faces": 8
+            }
+          }
+        }
+      }
+    },
+    "description": {
+      "value": "<p>I druidi che incanalano la magia della vita e della natura si legano spesso a un santuario o a un luogo naturale, unendo corpo e spirito a questi luoghi di potere. Ne traggono vitalità e li proteggono con la vita, ma non tutti riescono a difendere questi regni sacri.</p><p>Per la sottile corruzione di magie immonde, per la presenza contaminante di un antico terrore o per un terribile errore degli stessi druidi, una terra può essere maledetta da una magia che deforma ogni druido a essa legato. Distorti dal legame con un territorio profanato, questi guardiani finiscono per incarnare la natura corrotta che servono, esaltando il naturale processo del decadimento e usandolo per i propri scopi, o talvolta cercando un modo per spezzare la maledizione che li affligge.</p><h3>Privilegi del circolo</h3><ul><li><strong>3° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.eh2qBrumSTR6BYKx]{Contaminare la Terra}, @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.UUgSvTWr6NGXHy3Y]{Forma della Rovina}</li><li><strong>6° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.57JDmeLfWXnwvGyp]{Richiamo dei Semi d'Ombra}</li><li><strong>10° livello:</strong> Contaminare la Terra migliora (raggio 6 m, 1d6), @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.F695bhqjn5rfHohq]{Evocazioni Corrotte}</li><li><strong>14° livello:</strong> Contaminare la Terra migliora (1d8), @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.vfTcubsX8clFsVQl]{Incarnazione della Corruzione}</li></ul><p><em>Adattamento 2024:</em> il circolo si sceglie al 3° livello; i privilegi del 2° livello del testo originale passano al 3°.</p>",
+      "chat": ""
+    },
+    "identifier": "circle-of-the-blighted",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "classIdentifier": "druid",
+    "spellcasting": {
+      "progression": "none",
+      "preparation": {
+        "formula": ""
+      },
+      "ability": ""
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "cat": {
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "R0NIhw12qA1MZG2o",
+  "folder": "9EGwYNJnrpf4D5zB",
+  "sort": 0,
+  "_key": "!items!R0NIhw12qA1MZG2o"
+}

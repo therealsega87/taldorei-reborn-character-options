@@ -1,0 +1,190 @@
+{
+  "name": "Più Denso dell'Acqua",
+  "type": "feat",
+  "img": "icons/magic/life/heart-glowing-red.webp",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Magia del Sangue, 14° livello</em></p><p>Il sangue che scorre nelle tue vene è potenziato da un vigore arcano che risana le ferite e aiuta a preservare la tua vita. Ogni volta che un incantesimo o un effetto magico ti fa recuperare punti ferita, recuperi un numero aggiuntivo di punti ferita pari al tuo bonus di competenza.</p><p>Inoltre, mentre sei concentrato su un incantesimo, hai resistenza ai danni contundenti, perforanti e taglienti degli attacchi non magici.</p><hr><p><strong>Automazione.</strong> Quando un incantesimo (anche lanciato da altri) o un oggetto magico ti fa recuperare PF, recuperi in più PF pari al bonus di competenza, solo tu. L'effetto <em>Più Denso dell'Acqua (concentrazione)</em> si accende quando inizi a concentrarti e si spegne quando smetti: resistenza a contundente, perforante e tagliente, non contro le armi magiche.</p>",
+      "chat": ""
+    },
+    "identifier": "thicker-than-water",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "level": 14,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Mago (Magia del Sangue)",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "piuDensoResist01",
+      "name": "Più Denso dell'Acqua (concentrazione)",
+      "img": "icons/magic/life/heart-glowing-red.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": true,
+      "origin": null,
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "bludgeoning",
+            "phase": "initial",
+            "priority": null,
+            "_id": "UFawfnXlgH1JnxlJ",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "piercing",
+            "phase": "initial",
+            "priority": null,
+            "_id": "Pv4bxOe5Lxl5S8yL",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "slashing",
+            "phase": "initial",
+            "priority": null,
+            "_id": "aDGJ9zmaKs5rYkFc",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.dr.bypasses",
+            "type": "add",
+            "value": "mgc",
+            "phase": "initial",
+            "priority": null,
+            "_id": "KTmfb729qKLmymMI",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Mentre sei concentrato su un incantesimo hai resistenza ai danni contundenti, perforanti e taglienti degli attacchi non magici.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "start": null,
+      "showIcon": 1,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "showIcon": false
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_key": "!items.effects!oJAt5EDD7RsmAk7F.piuDensoResist01"
+    }
+  ],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Più Denso - Cure magiche",
+          "event": "roll",
+          "pass": "targetRollFinished",
+          "macros": [
+            {
+              "macro": "// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Magia del Sangue | animazione non riprodotta', error); }\n};\nconst tokDoc = t => t?.document ?? t;\n// Più Denso dell'Acqua (Thicker Than Water) — MAGICAL HEALING: +PROFICIENCY BONUS\n// Event: roll | Pass: targetRollFinished   (document = «Più Denso dell'Acqua» of the healed wizard; healing already applied)\n// A spell (by anyone) or magic item made you regain HP: you regain extra HP equal to your proficiency\n// bonus. Only you, not others healed by the same healing. Hit dice, rests and non-magical healing excluded.\nconst a = document.actor;\nconst it = workflow.item;\nif (!a || !it || !(it.type === 'spell' || it.system.properties?.has?.('mgc'))) return;\nconst entry = (workflow.damageList ?? []).find(e => e.actorUuid === a.uuid || e.actorId === a.id);\nif (!entry || !((entry.newHP ?? 0) > (entry.oldHP ?? 0))) return;\nconst me = [...(workflow.targets ?? [])].map(tokDoc).find(t => t?.actor === a) ?? actorUtils.getFirstToken(a);\nconst pb = a.system.attributes.prof ?? 2;\nif (me) await workflowUtils.applyDamage([me], pb, 'healing');\nelse await documentUtils.update(a, {'system.attributes.hp.value': Math.min(a.system.attributes.hp.max, a.system.attributes.hp.value + pb)});\nawait ChatMessage.create({speaker: ChatMessage.getSpeaker({actor: a}), content: `<p>${document.name}: recuperi <strong>${pb}</strong> PF in più.</p>`});\nif (me) tdrFx(seq => seq.effect().file('jb2a.markers.heart.pink.01').attachTo(me).scaleToObject(1.5), 'psfx.1st-level-spells.cure-wounds.v1.001');\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Più Denso - Inizio concentrazione",
+          "event": "effect",
+          "pass": "actorCreated",
+          "macros": [
+            {
+              "macro": "// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Magia del Sangue | animazione non riprodotta', error); }\n};\nconst tokDoc = t => t?.document ?? t;\n// Più Denso dell'Acqua (Thicker Than Water) — RESISTANCE ONLY WHILE CONCENTRATING\n// Event: effect | Pass: actorCreated / actorDeleted / item created   (document = «Più Denso dell'Acqua»)\n// Enables the resistance effect (bludgeoning, piercing, slashing; not against magical weapons) when you start\n// concentrating and disables it when you stop.\nconst a = document.actor;\nif (!a) return;\nif (typeof effect !== 'undefined' && effect && !effect.statuses?.has('concentrating')) return;\nconst item = a.items.get(document.id) ?? document;\nconst res = item.effects.get('piuDensoResist01');\nif (!res) return;\nconst conc = a.effects.some(e => !e.disabled && e.statuses?.has('concentrating'));\nif (res.disabled === !conc) return;\nawait documentUtils.update(res, {disabled: !conc});\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Più Denso - Fine concentrazione",
+          "event": "effect",
+          "pass": "actorDeleted",
+          "macros": [
+            {
+              "macro": "// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Magia del Sangue | animazione non riprodotta', error); }\n};\nconst tokDoc = t => t?.document ?? t;\n// Più Denso dell'Acqua (Thicker Than Water) — RESISTANCE ONLY WHILE CONCENTRATING\n// Event: effect | Pass: actorCreated / actorDeleted / item created   (document = «Più Denso dell'Acqua»)\n// Enables the resistance effect (bludgeoning, piercing, slashing; not against magical weapons) when you start\n// concentrating and disables it when you stop.\nconst a = document.actor;\nif (!a) return;\nif (typeof effect !== 'undefined' && effect && !effect.statuses?.has('concentrating')) return;\nconst item = a.items.get(document.id) ?? document;\nconst res = item.effects.get('piuDensoResist01');\nif (!res) return;\nconst conc = a.effects.some(e => !e.disabled && e.statuses?.has('concentrating'));\nif (res.disabled === !conc) return;\nawait documentUtils.update(res, {disabled: !conc});\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Più Denso - Allineamento alla creazione",
+          "event": "item",
+          "pass": "created",
+          "macros": [
+            {
+              "macro": "// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Magia del Sangue | animazione non riprodotta', error); }\n};\nconst tokDoc = t => t?.document ?? t;\n// Più Denso dell'Acqua (Thicker Than Water) — RESISTANCE ONLY WHILE CONCENTRATING\n// Event: effect | Pass: actorCreated / actorDeleted / item created   (document = «Più Denso dell'Acqua»)\n// Enables the resistance effect (bludgeoning, piercing, slashing; not against magical weapons) when you start\n// concentrating and disables it when you stop.\nconst a = document.actor;\nif (!a) return;\nif (typeof effect !== 'undefined' && effect && !effect.statuses?.has('concentrating')) return;\nconst item = a.items.get(document.id) ?? document;\nconst res = item.effects.get('piuDensoResist01');\nif (!res) return;\nconst conc = a.effects.some(e => !e.disabled && e.statuses?.has('concentrating'));\nif (res.disabled === !conc) return;\nawait documentUtils.update(res, {disabled: !conc});\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "oJAt5EDD7RsmAk7F",
+  "folder": "LgqBzCadkfkBtrPq",
+  "sort": 0,
+  "_key": "!items!oJAt5EDD7RsmAk7F"
+}

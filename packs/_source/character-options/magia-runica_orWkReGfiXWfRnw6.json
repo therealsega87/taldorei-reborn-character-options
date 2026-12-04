@@ -1,0 +1,57 @@
+{
+  "name": "Magia Runica",
+  "type": "feat",
+  "img": "icons/magic/symbols/rune-sigil-green.webp",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Discendente delle Rune, 3° livello</em></p><p>Impari incantesimi aggiuntivi quando raggiungi certi livelli da stregone, come indicato nella tabella degli incantesimi runici della sottoclasse. Ognuno di questi incantesimi conta come incantesimo da stregone per te ed è sempre preparato.</p><p>Quando sali di livello in questa classe, puoi sostituire uno degli incantesimi ottenuti con questo privilegio con un altro incantesimo dello stesso livello. Il nuovo incantesimo deve essere di abiurazione o di trasmutazione e appartenere alla lista degli incantesimi da stregone, warlock o mago.</p><hr><p><strong>Automazione.</strong> Gli incantesimi arrivano dagli avanzamenti della sottoclasse (3°, 5°, 7° e 9° livello), sempre preparati. La sostituzione si fa a mano.</p>",
+      "chat": ""
+    },
+    "identifier": "runic-magic",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "level": 3,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Stregone (Discendente delle Rune)",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "orWkReGfiXWfRnw6",
+  "folder": "9enfq5lUQJDpiVPt",
+  "sort": 0,
+  "_key": "!items!orWkReGfiXWfRnw6"
+}

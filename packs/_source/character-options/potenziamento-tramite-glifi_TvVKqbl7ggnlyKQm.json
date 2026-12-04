@@ -1,0 +1,109 @@
+{
+  "name": "Potenziamento Tramite Glifi",
+  "type": "feat",
+  "img": "icons/magic/symbols/rune-sigil-green-purple.webp",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll",
+          "formula": ""
+        }
+      ]
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Discendente delle Rune, 6° livello</em></p><p>Puoi incanalare le tue rune per potenziare temporaneamente le tue capacità fisiche. Quando effettui una prova di caratteristica di Forza, Destrezza o Costituzione, puoi spendere una runa caricata come reazione per avere vantaggio al tiro.</p><p>Inoltre, quando devi effettuare un tiro salvezza su Forza, Destrezza o Costituzione, puoi usare la reazione e spendere una runa caricata per avere vantaggio al tiro salvezza. Una volta usato il privilegio in questo modo, non puoi farlo di nuovo finché non completi un riposo lungo.</p><hr><p><strong>Automazione.</strong> Prima di una prova di Forza, Destrezza o Costituzione (abilità e strumenti compresi) ti chiede se spendere una runa caricata: se sì, vantaggio; in combattimento usa la reazione. Per i tiri salvezza su queste caratteristiche vale lo stesso, ma una volta per riposo lungo (l'uso dell'item). Senza reazione o senza rune non chiede nulla.</p>",
+      "chat": ""
+    },
+    "identifier": "sigilic-augmentation",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "level": 6,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Stregone (Discendente delle Rune)",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Potenziamento - Prove (caratteristica)",
+          "event": "check",
+          "pass": "actorSituational",
+          "macros": [
+            {
+              "macro": "// Potenziamento Tramite Glifi (Sigilic Augmentation) — STRENGTH, DEXTERITY, CONSTITUTION CHECKS (skills and tools included)\n// Event: check / skill / tool | Pass: actorSituational   (document = «Potenziamento Tramite Glifi»)\n// If you have your reaction and a charged rune: «Spend a rune for advantage?».\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Discendente delle Rune | animazione non riprodotta', error); }\n};\n// --- Charged runes: uses of the «Rune dell'Essenza» item (identifier essence-runes). Remaining uses = charged runes. ---\nconst runeItem = a => a?.items.find(i => i.system.identifier === 'essence-runes');\nconst charged = a => runeItem(a)?.system.uses?.value ?? 0;\nconst spendRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.value); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent + k}); return k; };\nconst chargeRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.spent); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent - k}); return k; };\nconst a = document.actor;\nconst abil = typeof checkId !== 'undefined' ? checkId\n    : typeof skillId !== 'undefined' ? (config?.ability ?? a.system.skills?.[skillId]?.ability)\n    : typeof toolId !== 'undefined' ? (config?.ability ?? a.system.tools?.[toolId]?.ability) : null;\nif (!['str', 'dex', 'con'].includes(abil)) return;\nif (options?.advantage) return;\nif (a.inCombat && MidiQOL.hasUsedReaction(a)) return;\nif (MidiQOL.checkIncapacitated?.(a, false, false)) return;\nif (!charged(a)) return;\nconst label = CONFIG.DND5E.abilities[abil]?.label ?? abil;\nconst yes = await dialogUtils.confirm(document.name, `<p>Prova di ${label}.</p><p>Usi la reazione e spendi una runa caricata per avere vantaggio? (rune caricate: ${charged(a)})</p>`, {userId: queryUtils.firstOwner(a, true)});\nif (!yes || !(await spendRunes(a, 1))) return;\nif (a.inCombat) await MidiQOL.setReactionUsed(a);\noptions.advantage = true;\nconst tok = actorUtils.getFirstToken(a);\nif (tok) tdrFx(seq => seq.effect().file('jb2a.condition.boon.01.001.green').attachTo(tok).scaleToObject(1.5), 'psfx.conditions.boon.001.01');\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Potenziamento - Prove (abilità)",
+          "event": "skill",
+          "pass": "actorSituational",
+          "macros": [
+            {
+              "macro": "// Potenziamento Tramite Glifi (Sigilic Augmentation) — STRENGTH, DEXTERITY, CONSTITUTION CHECKS (skills and tools included)\n// Event: check / skill / tool | Pass: actorSituational   (document = «Potenziamento Tramite Glifi»)\n// If you have your reaction and a charged rune: «Spend a rune for advantage?».\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Discendente delle Rune | animazione non riprodotta', error); }\n};\n// --- Charged runes: uses of the «Rune dell'Essenza» item (identifier essence-runes). Remaining uses = charged runes. ---\nconst runeItem = a => a?.items.find(i => i.system.identifier === 'essence-runes');\nconst charged = a => runeItem(a)?.system.uses?.value ?? 0;\nconst spendRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.value); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent + k}); return k; };\nconst chargeRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.spent); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent - k}); return k; };\nconst a = document.actor;\nconst abil = typeof checkId !== 'undefined' ? checkId\n    : typeof skillId !== 'undefined' ? (config?.ability ?? a.system.skills?.[skillId]?.ability)\n    : typeof toolId !== 'undefined' ? (config?.ability ?? a.system.tools?.[toolId]?.ability) : null;\nif (!['str', 'dex', 'con'].includes(abil)) return;\nif (options?.advantage) return;\nif (a.inCombat && MidiQOL.hasUsedReaction(a)) return;\nif (MidiQOL.checkIncapacitated?.(a, false, false)) return;\nif (!charged(a)) return;\nconst label = CONFIG.DND5E.abilities[abil]?.label ?? abil;\nconst yes = await dialogUtils.confirm(document.name, `<p>Prova di ${label}.</p><p>Usi la reazione e spendi una runa caricata per avere vantaggio? (rune caricate: ${charged(a)})</p>`, {userId: queryUtils.firstOwner(a, true)});\nif (!yes || !(await spendRunes(a, 1))) return;\nif (a.inCombat) await MidiQOL.setReactionUsed(a);\noptions.advantage = true;\nconst tok = actorUtils.getFirstToken(a);\nif (tok) tdrFx(seq => seq.effect().file('jb2a.condition.boon.01.001.green').attachTo(tok).scaleToObject(1.5), 'psfx.conditions.boon.001.01');\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Potenziamento - Prove (strumenti)",
+          "event": "tool",
+          "pass": "actorSituational",
+          "macros": [
+            {
+              "macro": "// Potenziamento Tramite Glifi (Sigilic Augmentation) — STRENGTH, DEXTERITY, CONSTITUTION CHECKS (skills and tools included)\n// Event: check / skill / tool | Pass: actorSituational   (document = «Potenziamento Tramite Glifi»)\n// If you have your reaction and a charged rune: «Spend a rune for advantage?».\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Discendente delle Rune | animazione non riprodotta', error); }\n};\n// --- Charged runes: uses of the «Rune dell'Essenza» item (identifier essence-runes). Remaining uses = charged runes. ---\nconst runeItem = a => a?.items.find(i => i.system.identifier === 'essence-runes');\nconst charged = a => runeItem(a)?.system.uses?.value ?? 0;\nconst spendRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.value); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent + k}); return k; };\nconst chargeRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.spent); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent - k}); return k; };\nconst a = document.actor;\nconst abil = typeof checkId !== 'undefined' ? checkId\n    : typeof skillId !== 'undefined' ? (config?.ability ?? a.system.skills?.[skillId]?.ability)\n    : typeof toolId !== 'undefined' ? (config?.ability ?? a.system.tools?.[toolId]?.ability) : null;\nif (!['str', 'dex', 'con'].includes(abil)) return;\nif (options?.advantage) return;\nif (a.inCombat && MidiQOL.hasUsedReaction(a)) return;\nif (MidiQOL.checkIncapacitated?.(a, false, false)) return;\nif (!charged(a)) return;\nconst label = CONFIG.DND5E.abilities[abil]?.label ?? abil;\nconst yes = await dialogUtils.confirm(document.name, `<p>Prova di ${label}.</p><p>Usi la reazione e spendi una runa caricata per avere vantaggio? (rune caricate: ${charged(a)})</p>`, {userId: queryUtils.firstOwner(a, true)});\nif (!yes || !(await spendRunes(a, 1))) return;\nif (a.inCombat) await MidiQOL.setReactionUsed(a);\noptions.advantage = true;\nconst tok = actorUtils.getFirstToken(a);\nif (tok) tdrFx(seq => seq.effect().file('jb2a.condition.boon.01.001.green').attachTo(tok).scaleToObject(1.5), 'psfx.conditions.boon.001.01');\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Potenziamento - Tiri salvezza",
+          "event": "save",
+          "pass": "actorSituational",
+          "macros": [
+            {
+              "macro": "// Potenziamento Tramite Glifi (Sigilic Augmentation) — STRENGTH, DEXTERITY, CONSTITUTION SAVES (once per long rest)\n// Event: save | Pass: actorSituational   (document = «Potenziamento Tramite Glifi»)\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Discendente delle Rune | animazione non riprodotta', error); }\n};\n// --- Charged runes: uses of the «Rune dell'Essenza» item (identifier essence-runes). Remaining uses = charged runes. ---\nconst runeItem = a => a?.items.find(i => i.system.identifier === 'essence-runes');\nconst charged = a => runeItem(a)?.system.uses?.value ?? 0;\nconst spendRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.value); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent + k}); return k; };\nconst chargeRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.spent); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent - k}); return k; };\nif (typeof saveId === 'undefined' || !['str', 'dex', 'con'].includes(saveId)) return;\nconst a = document.actor;\nif (options?.advantage) return;\nif (!(document.system.uses?.value > 0)) return;\nif (a.inCombat && MidiQOL.hasUsedReaction(a)) return;\nif (MidiQOL.checkIncapacitated?.(a, false, false)) return;\nif (!charged(a)) return;\nconst label = CONFIG.DND5E.abilities[saveId]?.label ?? saveId;\nconst yes = await dialogUtils.confirm(document.name, `<p>Tiro salvezza su ${label}.</p><p>Usi la reazione e spendi una runa caricata per avere vantaggio? Si può fare una volta per riposo lungo.</p>`, {userId: queryUtils.firstOwner(a, true)});\nif (!yes || !(await spendRunes(a, 1))) return;\nawait documentUtils.update(document, {'system.uses.spent': (document.system.uses.spent ?? 0) + 1});\nif (a.inCombat) await MidiQOL.setReactionUsed(a);\noptions.advantage = true;\nconst tok = actorUtils.getFirstToken(a);\nif (tok) tdrFx(seq => seq.effect().file('jb2a.condition.boon.01.001.green').attachTo(tok).scaleToObject(1.5), 'psfx.conditions.boon.001.01');\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "TvVKqbl7ggnlyKQm",
+  "folder": "9enfq5lUQJDpiVPt",
+  "sort": 0,
+  "_key": "!items!TvVKqbl7ggnlyKQm"
+}

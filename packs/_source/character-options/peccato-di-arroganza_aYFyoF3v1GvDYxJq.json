@@ -1,0 +1,367 @@
+{
+  "name": "Peccato di Arroganza",
+  "type": "feat",
+  "img": "icons/skills/social/intimidation-impressing.webp",
+  "system": {
+    "activities": {
+      "WtDhTs3LGOC5OjyY": {
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "value": 1,
+          "override": false,
+          "condition": "Una creatura mette a segno un colpo critico contro di te o un alleato entro 18 metri che puoi vedere"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "bardic-inspiration",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "y1dkXd0oJy8pzQ6p",
+            "uuid": null,
+            "level": {}
+          }
+        ],
+        "range": {
+          "units": "any",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "count": "1",
+            "type": "creature",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "",
+          "name": ""
+        },
+        "useConditionText": "false",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "racconto-della-caduta",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Racconto della Caduta",
+        "_id": "WtDhTs3LGOC5OjyY",
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Collegio della Tragedia, 6° livello</em></p><p>Dal 6° livello impari a intessere una narrazione magica che fa emergere la fatale arroganza dei tuoi nemici. Quando una creatura mette a segno un colpo critico contro di te o contro un alleato entro 18 metri (60 piedi) che puoi vedere, puoi usare la tua reazione e spendere un utilizzo di Bardic Inspiration per prendere di mira la creatura che ha attaccato ed evocare la storia della sua caduta. Per 1 minuto, o finché il bersaglio non subisce un colpo critico, qualsiasi attacco con arma contro di esso mette a segno un colpo critico con un risultato di 18–20.</p><p><strong>14° livello.</strong> L'intervallo di critico di questo privilegio sale a 17–20.</p><hr><p><strong>Automazione.</strong> Quando un attacco critico colpisce te o un alleato entro 18 m che vedi, e hai la reazione e almeno una Bardic Inspiration, ti viene chiesto se usare il privilegio. Se accetti, <em>Racconto della Caduta</em> consuma la reazione e la Bardic Inspiration e applica all'attaccante l'effetto <em>Peccato di Arroganza</em>: gli attacchi con arma contro di lui (compresi colpo senz'armi e armi naturali) sono critici con 18–20, o 17–20 dal 14° livello (Scale Value della sottoclasse). L'effetto termina dopo 1 minuto o subito dopo il primo colpo critico che la creatura subisce.</p><p><strong>Limiti.</strong> Se un attacco ha più bersagli, Midi applica la soglia ridotta solo al primo. Se la creatura è già sotto l'effetto di un altro bardo, vale l'ultimo applicato.</p>",
+      "chat": ""
+    },
+    "identifier": "tale-of-hubris",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 6
+    },
+    "properties": [],
+    "requirements": "Bard",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Peccato di Arroganza",
+      "img": "icons/magic/death/skull-humanoid-white-red.webp",
+      "transfer": false,
+      "_id": "y1dkXd0oJy8pzQ6p",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.grants.criticalThreshold",
+            "type": "override",
+            "value": "[\"mwak\", \"rwak\"].includes(workflow.activity?.actionType) ? (@scale.tragedy.tale-of-hubris || 18) : 20",
+            "phase": "initial",
+            "_id": "thCritThresh0001",
+            "conditions": "{}",
+            "replacement": "origin",
+            "priority": null
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "enableCondition": "",
+          "disableCondition": "",
+          "stackable": "noneName",
+          "showIcon": true,
+          "disableIncapacitated": false,
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "specialDuration": [
+            "isHitCritical"
+          ]
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "embeddedMacros": [
+            {
+              "name": "Peccato - Animazione attiva",
+              "event": "effect",
+              "pass": "created",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\n// --- Animations (JB2A via Sequencer): only if Sequencer and JB2A are active and CAT animations are not disabled ---\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (!animationUtils.sequencerCheck() || !animationUtils.jb2aCheck()) return;\nconst fxEffect = typeof effect !== 'undefined' ? effect : document;\nif (!(fxEffect.parent instanceof Actor)) return;   // effect still on the item (template), not on a creature: no animation\nconst fxToken = (typeof token !== 'undefined' && token) || actorUtils.getFirstToken(fxEffect.parent);\nif (!fxToken) return;\nconst name = `tragedia-${fxEffect.id}`;\nif (Sequencer.EffectManager.getEffects({name}).length) return;\ntdrSfx('psfx.conditions.generic-layer.002');\nnew Sequence().effect().file('jb2a.markers.skull.purple.02').attachTo(fxToken).scaleToObject(1.1).opacity(0.55).persist().name(name).play();\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Peccato - Animazione fine",
+              "event": "effect",
+              "pass": "deleted",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (!animationUtils.sequencerCheck()) return;\nconst fxEffect = typeof effect !== 'undefined' ? effect : document;\nif (!(fxEffect.parent instanceof Actor)) return;   // effect still on the item (template), not on a creature: no animation\nconst fxToken = (typeof token !== 'undefined' && token) || actorUtils.getFirstToken(fxEffect.parent);\nconst name = `tragedia-${fxEffect.id}`;\nif (Sequencer.EffectManager.getEffects({name}).length) await Sequencer.EffectManager.endEffects({name});\nif (!animationUtils.jb2aCheck() || !fxToken) return;\ntdrSfx('psfx.cantrips.toll-the-dead.v1.002');\nnew Sequence().effect().file('jb2a.toll_the_dead.green.skull_smoke').atLocation(fxToken).scaleToObject(1.6).filter('ColorMatrix', {hue: 60}).play();\n",
+                  "priority": 50
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "origin": null,
+      "_key": "!items.effects!aYFyoF3v1GvDYxJq.y1dkXd0oJy8pzQ6p"
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Peccato - Critico",
+          "event": "roll",
+          "pass": "nearbyAttackRollComplete",
+          "macros": [
+            {
+              "macro": "// Peccato di Arroganza (Sin of Hubris) — College of Tragedy (lvl 6 / 14) — TRIGGER\n// Event: roll | Pass: nearbyAttackRollComplete\n// CAT filters: Skip If Target Is Incapacitated/Unconscious/Dead (refers to the bard). No distance limit:\n// for attacks CAT measures the distance from the attacker, here we need the distance from the bard and compute it below.\n// \"document\" = this item (the bard's); \"workflow\" = the attack just rolled (the result is final).\n// The macro detects the critical and starts the \"Racconto della Caduta\" activity: reaction, consumption and effect belong to the activity.\n\nif (typeof workflow === 'undefined' || !workflow?.isCritical) return;\n\n// Same attack already checked by this item\nconst checked = workflowUtils.getWorkflowProperty(workflow, 'taleOfHubris') ?? [];\nif (checked.includes(document.uuid)) return;\nworkflowUtils.setWorkflowProperty(workflow, 'taleOfHubris', [...checked, document.uuid]);\n\nconst bard = document.actor;\nif (!bard) return;\nconst attackerToken = workflow.token?.document;\nif (!attackerToken?.actor || attackerToken.actor === bard) return;\n\nconst bardToken = actorUtils.getTokens(bard).find(t => t.parent === attackerToken.parent);\nif (!bardToken) return;\nif (actorUtils.hasUsedReaction(bard)) return;\nconst inspiration = actorUtils.getItemByIdentifier(bard, 'bardic-inspiration');\nif (!inspiration?.system.uses?.value) return;                  // no Bardic Inspiration\n\n// Hit by the critical: the bard, or an ally (same disposition) within 60 ft whom the bard can see.\n// Explicit disposition check: CAT's \"Ally\" filter is not reliable (see Poesia nella Miseria).\nconst victims = [...(workflow.hitTargets ?? [])].map(t => t.document ?? t).filter(t => {\n    if (!t?.actor) return false;\n    if (t.actor === bard) return true;\n    if (t.disposition !== bardToken.disposition) return false;\n    if (tokenUtils.getDistance(bardToken, t) > 60) return false;\n    return tokenUtils.canSee(bardToken, t);\n});\nif (!victims.length) return;\n\nconst activity = document.system.activities.find(a => a.identifier === 'racconto-della-caduta')\n    ?? document.system.activities.find(a => a.type === 'utility');\nif (!activity) return;\n\nconst attackerName = dialogUtils.getTokenName(attackerToken);\nconst victimNames = victims.map(t => t.actor === bard ? 'te' : dialogUtils.getTokenName(t)).join(', ');\nconst accept = await dialogUtils.confirm(\n    document.name,\n    `${attackerName} ha messo a segno un colpo critico contro ${victimNames}. Usare la reazione e 1 Bardic Inspiration per narrare la sua caduta?`,\n    {userId: queryUtils.firstOwner(bard, true)}\n);\nif (!accept) return;\n\nawait workflowUtils.completeActivityUse(document.system.activities.get(activity.id), [attackerToken]);\n",
+              "priority": 50,
+              "disabled": [
+                "incapacitated",
+                "unconscious",
+                "dead"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Peccato - Animazione",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// --- Animations (JB2A via Sequencer): only if Sequencer and JB2A are active and CAT animations are not disabled ---\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (!animationUtils.sequencerCheck() || !animationUtils.jb2aCheck()) return;\nif (workflow.activity?.id !== 'WtDhTs3LGOC5OjyY') return;\nfor (const t of workflow.targets) {\n    tdrSfx('psfx.cantrips.toll-the-dead.rasping-whispers.001');\n    new Sequence().effect().file('jb2a.markers.skull.dark_orange.01').atLocation(t).scaleToObject(1.4).duration(2500).fadeOut(600).play();\n}\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "aYFyoF3v1GvDYxJq",
+  "folder": "ijctHUSbDo5ours6",
+  "sort": 0,
+  "_key": "!items!aYFyoF3v1GvDYxJq"
+}

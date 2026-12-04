@@ -1,0 +1,159 @@
+{
+  "name": "Magia del Sangue",
+  "type": "subclass",
+  "img": "modules/taldorei-reborn-character-options/assets/subclasses/mago-sangue.webp",
+  "system": {
+    "advancement": {
+      "TGDfFc4PdZMSzoFM": {
+        "_id": "TGDfFc4PdZMSzoFM",
+        "type": "ItemGrant",
+        "level": 3,
+        "title": "Privilegi della sottoclasse (3°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.AqM6yCkP4sgwVkkc",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.xMXIJvfRhiB20ETy",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        }
+      },
+      "ABx09s1NL9J9LiXW": {
+        "_id": "ABx09s1NL9J9LiXW",
+        "type": "ItemGrant",
+        "level": 6,
+        "title": "Privilegi della sottoclasse (6°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.IJbzgZDNE85ljRIz",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        }
+      },
+      "qXzfoV9som5h1fm8": {
+        "_id": "qXzfoV9som5h1fm8",
+        "type": "ItemGrant",
+        "level": 10,
+        "title": "Privilegi della sottoclasse (10°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.BRyUe6zIwJklBLl3",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        }
+      },
+      "mBMmgYRRY7Dgqj5U": {
+        "_id": "mBMmgYRRY7Dgqj5U",
+        "type": "ItemGrant",
+        "level": 14,
+        "title": "Privilegi della sottoclasse (14°)",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.oJAt5EDD7RsmAk7F",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        }
+      },
+      "legameSofferScal": {
+        "_id": "legameSofferScal",
+        "type": "ScaleValue",
+        "title": "Usi del Legame della Sofferenza Condivisa",
+        "hint": "",
+        "flags": {},
+        "value": {},
+        "configuration": {
+          "identifier": "legame",
+          "type": "number",
+          "distance": {
+            "units": ""
+          },
+          "scale": {
+            "6": {
+              "value": 1
+            },
+            "14": {
+              "value": 2
+            }
+          }
+        }
+      }
+    },
+    "description": {
+      "value": "<p>Considerata un tabù da molte società e da molti praticanti della magia, la magia del sangue (nota anche come emocrazia) è un'arte rara che sfrutta i poteri latenti della vitalità di una creatura per alimentare e amplificare le capacità dell'incantatore, manipolando e indebolendo dall'interno i corpi dei nemici. Alcuni dei maghi più macabri, in cerca di potenziare le proprie ricerche arcane, si rivolgono all'emocrazia per rafforzare i loro incantesimi, offrendo il proprio sangue per raggiungere nuove, spaventose vette di potere magico.</p><p>I segreti dell'emocrazia e delle altre forme di magia del sangue erano un tempo esclusiva dei misteriosi <em>Ordini Claret</em>. Negli ultimi anni, però, hanno cominciato a diffondersi oltre i membri dell'ordine, finendo nelle mani di maghi meno scrupolosi. La magia del sangue ha una cattiva reputazione nel Tal'Dorei, anche se i suoi poteri possono servire a molto più che al male.</p><h3>Privilegi della sottoclasse</h3><ul><li><strong>3° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.AqM6yCkP4sgwVkkc]{Incanalare il Sangue}, @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.xMXIJvfRhiB20ETy]{Esplosione di Sangue}</li><li><strong>6° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.IJbzgZDNE85ljRIz]{Legame della Sofferenza Condivisa}</li><li><strong>10° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.BRyUe6zIwJklBLl3]{Glifo del Dissanguamento}</li><li><strong>14° livello:</strong> Legame della Sofferenza Condivisa (2 usi), @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.oJAt5EDD7RsmAk7F]{Più Denso dell'Acqua}</li></ul><p><em>Adattamento 2024:</em> la sottoclasse si sceglie al 3° livello; i privilegi del 2° livello arrivano al 3°.</p>",
+      "chat": ""
+    },
+    "identifier": "blood-magic",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "classIdentifier": "wizard",
+    "spellcasting": {
+      "progression": "none",
+      "preparation": {
+        "formula": ""
+      },
+      "ability": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "pRylOPxh7XHfNdjn",
+  "folder": "GGxkpmXxbR2FUh7Y",
+  "sort": 0,
+  "_key": "!items!pRylOPxh7XHfNdjn"
+}

@@ -1,0 +1,322 @@
+{
+  "name": "Incanalare Divinità: Velo del Mare",
+  "type": "feat",
+  "img": "icons/magic/air/fog-gas-smoke-dense-blue.webp",
+  "system": {
+    "description": {
+      "value": "<p><em>Giuramento del Mare Aperto, 3° livello — Incanalare Divinità</em></p><p>Come azione, incanali il mare per creare una fitta coltre di nebbia che ti circonda per 6 metri (20 piedi) in tutte le direzioni. La nebbia si muove con te, restando centrata su di te, e rende la sua area pesantemente oscurata. Tu e ogni creatura entro 1,5 metri da te trattate invece l'area come leggermente oscurata. La nebbia dura 10 minuti, si diffonde dietro gli angoli e non può essere dispersa a meno che tu non scelga di porre fine all'effetto (nessuna azione richiesta).</p><hr><p><strong>Automazione.</strong> L'activity spende un uso di Incanalare Divinità e ti mette l'effetto <em>Velo del Mare</em> (10 minuti). Nasce una regione di nebbia di 6 m dal bordo del tuo token, agganciata a te, che CAT tratta come pesantemente oscurata: chi attacca senza vedere ha svantaggio, chi è attaccato senza vedere concede vantaggio. Tu e chi è entro 1,5 m da te vedete normalmente (l'elenco si aggiorna a ogni movimento). Una nebbia animata ti segue. Per porre fine alla nebbia togli l'effetto dalla scheda: regione e animazione spariscono.</p><p><strong>Al tavolo.</strong> Le prove che richiedono la vista (per chi è nella nebbia pesante) e lo svantaggio alle prove di Saggezza (Percezione) basate sulla vista per chi la tratta come leggermente oscurata.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "type": {
+      "value": "class",
+      "subtype": "channelDivinity"
+    },
+    "prerequisites": {
+      "level": 3,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Paladino (Giuramento del Mare Aperto)",
+    "activities": {
+      "veloMareAttiva01": {
+        "type": "utility",
+        "name": "Velo del Mare",
+        "_id": "veloMareAttiva01",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "channel-divinity",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Il mare risponde: una nebbia densa e salmastra ti avvolge."
+        },
+        "duration": {
+          "units": "minute",
+          "value": "10",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "veloMareEffetto1",
+            "level": {},
+            "uuid": null
+          }
+        ],
+        "range": {
+          "units": "self",
+          "value": "",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "count": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 0,
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "velo-del-mare",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "enchant": {},
+    "identifier": "marine-layer",
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "veloMareEffetto1",
+      "name": "Velo del Mare",
+      "img": "icons/magic/air/fog-gas-smoke-dense-blue.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "origin": null,
+      "system": {
+        "changes": [],
+        "rider": {
+          "statuses": []
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "duration": {
+        "value": 600,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Una fitta nebbia marina ti circonda per 6 metri e si muove con te: per gli altri è pesantemente oscurata; tu e chi è entro 1,5 m da te la trattate come leggermente oscurata. Togli l'effetto per disperdere la nebbia.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "start": null,
+      "showIcon": 1,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "stackable": "multi",
+          "specialDuration": [],
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "showIcon": false
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "embeddedMacros": [
+            {
+              "name": "Velo - Nebbia creata",
+              "event": "effect",
+              "pass": "created",
+              "macros": [
+                {
+                  "macro": "// Velo del Mare (Veil of the Sea) — FOG CREATED\n// Event: effect | Pass: created   (runs on the GM; document = the «Velo del Mare» effect on the paladin)\n// Creates the fog region (6 m from the token edge, attached to the paladin, «heavily obscured» for CAT),\n// removes any previous fogs of the same paladin, starts the animated fog and who can see inside.\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Mare Aperto | animazione non riprodotta', error); }\n};\nconst effect = document;\nconst paladin = effect.parent;\nconst token = actorUtils.getFirstToken(paladin);\nconst warn = t => genericUtils.notify(`Velo del Mare: ${t}`, {type: 'warn', localize: false});\nif (!token) return warn('serve il token del paladino sulla scena.');\nconst scene = token.parent;\nconst item = paladin.items.find(i => i.system.identifier === 'marine-layer');\n// Previous fogs of the same paladin (one Veil at a time)\nfor (const old of paladin.effects.filter(e => e.id !== effect.id && e.flags?.world?.veloMare)) await documentUtils.deleteDocument(old);\nfor (const s of game.scenes) for (const r of s.regions.filter(r => r.flags?.world?.veloMare === paladin.uuid)) await documentUtils.deleteDocument(r);\nconst px = 20 * scene.grid.size / scene.grid.distance;\nconst src = token._source;\nconst [region] = await scene.createEmbeddedDocuments('Region', [{\n    name: `Velo del Mare (${paladin.name})`,\n    color: '#7fa9c9',\n    shapes: [{type: 'emanation', radius: px, base: {type: 'token', x: src.x, y: src.y, width: src.width, height: src.height, shape: src.shape, rotation: 0}}],\n    elevation: {bottom: null, top: null},\n    levels: token.level ? [token.level] : undefined,\n    restriction: {enabled: false, type: 'move'},\n    visibility: CONST.REGION_VISIBILITY.LAYER,\n    attachment: {token: token.id},\n    flags: {\n        world: {veloMare: paladin.uuid, veloEffect: effect.uuid},\n        cat: {visibility: {obscured: true}, canSeeTokens: [token.uuid, ...tokenUtils.findNearby(token, 5).map(t => t.uuid)]}\n    }\n}]);\nif (region) await effect.update({'flags.world.veloRegion': region.uuid});\n// Animated, persistent fog attached to the paladin\ntry {\n    if (animationUtils.sequencerCheck() && animationUtils.jb2aCheck()) {\n        const name = `tdr-velo-${paladin.id}`;\n        await Sequencer.EffectManager.endEffects({name});\n        await new Sequence().effect().name(name).file('jb2a.ambient_fog.001.loop.large.white').attachTo(token)\n            .size(8 + token.width, {gridUnits: true}).opacity(0.85).fadeIn(1500).fadeOut(1500).persist().play();\n    }\n} catch (error) { console.warn('Mare Aperto | nebbia non animata', error); }\ntdrFx(() => {}, 'psfx.cantrips.gust.v1');\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Velo - Fine",
+              "event": "effect",
+              "pass": "deleted",
+              "macros": [
+                {
+                  "macro": "// Velo del Mare (Veil of the Sea) — END OF THE FOG\n// Event: effect | Pass: deleted   (runs on the GM) — the effect ends after 10 minutes or when removed from the sheet\nconst paladin = document.parent;\nfor (const s of game.scenes) for (const r of s.regions.filter(r => r.flags?.world?.veloEffect === document.uuid || (r.flags?.world?.veloMare === paladin?.uuid && !paladin?.effects.some(e => e.flags?.world?.veloMare && e.id !== document.id)))) await documentUtils.deleteDocument(r);\ntry { if (animationUtils.sequencerCheck() && paladin) await Sequencer.EffectManager.endEffects({name: `tdr-velo-${paladin.id}`}); } catch {}\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Velo - Chi vede",
+              "event": "move",
+              "pass": "sceneMoved",
+              "macros": [
+                {
+                  "macro": "// Velo del Mare (Veil of the Sea) — WHO SEES IN THE FOG\n// Event: move | Pass: sceneMoved   (any token in the scene moves; document = the effect on the paladin)\n// The paladin and anyone within 1.5 m of them treat the fog as lightly obscured: CAT gives them neither advantage\n// nor disadvantage for the fog. Others inside (or looking through it) are as if blinded for attacks.\nconst paladin = document.parent;\nconst me = actorUtils.getFirstToken(paladin);\nconst region = document.flags?.world?.veloRegion && fromUuidSync(document.flags.world.veloRegion, {strict: false});\nif (!me || !region || region.parent !== me.parent) return;\nconst want = [me.uuid, ...tokenUtils.findNearby(me, 5).map(t => t.uuid)].sort();\nconst have = [...(region.flags?.cat?.canSeeTokens ?? [])].sort();\nif (want.join() === have.join()) return;\nawait documentUtils.update(region, {'flags.cat.canSeeTokens': want});\n",
+                  "priority": 10
+                }
+              ]
+            }
+          ]
+        },
+        "world": {
+          "veloMare": true
+        }
+      },
+      "_key": "!items.effects!qlgLeX2M2ra6iVJw.veloMareEffetto1"
+    }
+  ],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "qlgLeX2M2ra6iVJw",
+  "folder": "nfoRA3Cu4wWQGsyJ",
+  "sort": 0,
+  "_key": "!items!qlgLeX2M2ra6iVJw"
+}

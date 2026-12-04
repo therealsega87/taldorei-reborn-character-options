@@ -1,0 +1,368 @@
+{
+  "name": "Campione Arcano",
+  "type": "feat",
+  "img": "icons/magic/symbols/rune-sigil-white-pink.webp",
+  "system": {
+    "activities": {
+      "campioneAttiva01": {
+        "type": "utility",
+        "name": "Campione Arcano",
+        "_id": "campioneAttiva01",
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "essence-runes",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            },
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Diventi pura energia magica."
+        },
+        "duration": {
+          "units": "minute",
+          "concentration": false,
+          "override": false,
+          "value": "10",
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "campioneEff00001",
+            "level": {},
+            "uuid": null
+          }
+        ],
+        "range": {
+          "units": "self",
+          "value": "",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "count": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 0,
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "campione-arcano",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll",
+          "formula": ""
+        }
+      ]
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Discendente delle Rune, 18° livello</em></p><p>Puoi usare un'azione bonus e spendere una runa caricata per diventare un essere di pura energia magica. Nella forma di campione ottieni i seguenti benefici:</p><ul><li>Hai una velocità di volare di 18 metri (60 piedi).</li><li>Le creature hanno svantaggio ai tiri salvezza contro i tuoi incantesimi da stregone.</li><li>Hai resistenza ai danni inflitti dagli incantesimi.</li><li>Ogni volta che lanci un incantesimo di 1° livello o superiore, recuperi punti ferita pari al livello dell'incantesimo.</li></ul><p>La forma dura fino alla fine del tuo turno. Puoi però spendere una runa caricata alla fine del tuo turno (nessuna azione richiesta) per estendere la durata fino alla fine del tuo turno successivo. Quando la forma finisce, sei stordito fino alla fine del tuo turno successivo.</p><p>Una volta usato questo privilegio, non puoi farlo di nuovo finché non completi un riposo lungo.</p><hr><p><strong>Automazione.</strong> L'activity (azione bonus, 1 runa, 1 uso per riposo lungo) ti mette <em>Campione Arcano</em>: volare 18 m e resistenza ai danni da incantesimo (Midi). Le creature che fanno un TS contro un tuo incantesimo da stregone (Magia Runica compresa) lo tirano con svantaggio. Quando lanci un incantesimo di 1° livello o superiore recuperi PF pari al livello a cui l'hai lanciato. Alla fine del tuo turno, se hai rune caricate, ti chiede se spenderne una per restare; se no (o senza rune) la forma finisce e ricevi <em>Stordito (Campione Arcano)</em> fino alla fine del tuo prossimo turno. Se togli l'effetto a mano non vieni stordito.</p>",
+      "chat": ""
+    },
+    "identifier": "arcane-exemplar",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "level": 18,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Stregone (Discendente delle Rune)",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "campioneEff00001",
+      "name": "Campione Arcano",
+      "img": "icons/magic/symbols/rune-sigil-white-pink.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "origin": null,
+      "system": {
+        "changes": [
+          {
+            "key": "system.attributes.movement.speeds.fly",
+            "type": "upgrade",
+            "value": "60",
+            "phase": "initial",
+            "priority": null,
+            "_id": "4nArJKpArpkZldAh",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "spell",
+            "phase": "initial",
+            "priority": null,
+            "_id": "GyvtsDZ89PWX88Ne",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Forma di pura energia magica: volare 18 m; le creature hanno svantaggio ai TS contro i tuoi incantesimi da stregone; resistenza ai danni degli incantesimi; quando lanci un incantesimo di 1° livello o superiore recuperi PF pari al suo livello. Alla fine del turno puoi spendere una runa per restare; quando la forma finisce sei stordito fino alla fine del tuo prossimo turno.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "start": null,
+      "showIcon": 1,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "showIcon": false
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "embeddedMacros": [
+            {
+              "name": "Campione - Cura al lancio",
+              "event": "roll",
+              "pass": "actorRollFinished",
+              "macros": [
+                {
+                  "macro": "// Campione Arcano (Arcane Exemplar) — HEALING WHEN YOU CAST A SPELL OF 1ST LEVEL OR HIGHER\n// Event: roll | Pass: actorRollFinished   (document = the «Campione Arcano» effect)\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Discendente delle Rune | animazione non riprodotta', error); }\n};\nif (workflow.item?.type !== 'spell') return;\nconst lvl = Number(workflow.castData?.castLevel ?? workflow.spellLevel ?? workflow.item.system.level) || 0;\nif (lvl < 1) return;\nconst me = workflow.token?.document ?? actorUtils.getFirstToken(actor);\nif (!me) return;\nawait workflowUtils.applyDamage([me], lvl, 'healing');\ntdrFx(seq => seq.effect().file('jb2a.healing_generic.03.burst.bluegreen').attachTo(me).scaleToObject(1.5), 'psfx.conditions.boon.005.01');\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Campione - Svantaggio ai TS",
+              "event": "save",
+              "pass": "sceneTargetSituational",
+              "macros": [
+                {
+                  "macro": "// Campione Arcano (Arcane Exemplar) — DISADVANTAGE ON SAVES AGAINST YOUR SORCERER SPELLS\n// Event: save | Pass: sceneTargetSituational   (someone else is rolling; document = the effect on the sorcerer)\n// Applies to sorcerer spells, including Runic Magic ones (source class: sorcerer).\nconst caster = document.parent;\nconst src = workflowUtils.getSaveSource(config ?? {});\nif (!src || src.actor !== caster || actor === caster) return;\nif (src.item?.type !== 'spell') return;\n// Source class: if the spell doesn't set one, it counts when sorcerer is the only spellcasting class\nconst sc = src.item.system.sourceClass;\nconst casterClasses = Object.values(caster.classes ?? {}).filter(c => c.system.spellcasting?.progression && c.system.spellcasting.progression !== 'none');\nif (sc ? sc !== 'sorcerer' : !(casterClasses.length === 1 && caster.classes?.sorcerer)) return;\noptions.disadvantage = true;\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Campione - Fine del turno",
+              "event": "combat",
+              "pass": "actorTurnEnd",
+              "macros": [
+                {
+                  "macro": "// Campione Arcano (Arcane Exemplar) — END OF YOUR TURN: STAY OR NOT\n// Event: combat | Pass: actorTurnEnd   (document = the «Campione Arcano» effect)\n// With a charged rune it asks whether to spend it to stay until the end of your next turn; otherwise the form ends\n// and you are stunned until the end of your next turn. Only this is the natural end: removing the effect by hand doesn't stun.\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Discendente delle Rune | animazione non riprodotta', error); }\n};\n// --- Charged runes: uses of the «Rune dell'Essenza» item (identifier essence-runes). Remaining uses = charged runes. ---\nconst runeItem = a => a?.items.find(i => i.system.identifier === 'essence-runes');\nconst charged = a => runeItem(a)?.system.uses?.value ?? 0;\nconst spendRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.value); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent + k}); return k; };\nconst chargeRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.spent); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent - k}); return k; };\nconst a = document.parent;\nif (!(a instanceof Actor)) return;\nif (charged(a) > 0) {\n    const yes = await dialogUtils.confirm('Campione Arcano', `<p>Il tuo turno finisce.</p><p>Spendi una runa caricata per restare in forma di Campione Arcano fino alla fine del prossimo turno? (rune caricate: ${charged(a)})</p>`, {userId: queryUtils.firstOwner(a, true)});\n    if (yes && await spendRunes(a, 1)) return;\n}\nconst origin = document.origin;\nawait documentUtils.deleteDocument(document);\nawait effectUtils.createEffects(a, [{name: 'Stordito (Campione Arcano)', img: 'icons/magic/control/hypnosis-mesmerism-swirl.webp', statuses: ['stunned'], origin,\n    duration: {value: 6, units: 'seconds', expiry: 'turnEnd'}, description: '<p>La forma di pura energia si è esaurita: stordito fino alla fine del tuo prossimo turno.</p>'}]);\nconst tok = actorUtils.getFirstToken(a);\nif (tok) tdrFx(seq => seq.effect().file('jb2a.icon.stun.purple').attachTo(tok).scaleToObject(1.2), 'psfx.conditions.generic-layer.002');\n",
+                  "priority": 50
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!8yZ54HG3BY6eUN6o.campioneEff00001"
+    }
+  ],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Campione - Attivazione",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// Campione Arcano (Arcane Exemplar) — ACTIVATION (animation + sound)\n// Event: roll | Pass: itemRollFinished\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Discendente delle Rune | animazione non riprodotta', error); }\n};\nif (workflow.activity?.identifier !== 'campione-arcano') return;\nconst me = workflow.token?.document ?? actorUtils.getFirstToken(actor);\nif (me) tdrFx(seq => seq.effect().file('jb2a.template_circle.aura.01.complete.small.bluepurple').attachTo(me).scaleToObject(2.5).fadeOut(500), 'psfx.magic-signs.circle.v1.conjuration.complete');\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "8yZ54HG3BY6eUN6o",
+  "folder": "9enfq5lUQJDpiVPt",
+  "sort": 0,
+  "_key": "!items!8yZ54HG3BY6eUN6o"
+}

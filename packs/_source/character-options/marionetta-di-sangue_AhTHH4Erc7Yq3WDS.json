@@ -1,0 +1,404 @@
+{
+  "name": "Marionetta di Sangue",
+  "type": "feat",
+  "img": "icons/magic/control/control-influence-puppet.webp",
+  "system": {
+    "description": {
+      "value": "<p><em>Dominio del Sangue, 6° livello — Channel Divinity</em></p><p>Puoi usare il tuo Channel Divinity per controllare brevemente le azioni di una creatura, viva o morta. Come azione, bersagli una creatura o un cadavere di taglia Grande o inferiore entro 18 metri (60 piedi) da te che abbia sangue. Una creatura bersagliata deve superare un tiro salvezza su Saggezza contro la CD dei tuoi incantesimi, altrimenti è affascinata da te. Una creatura priva di sensi fallisce automaticamente il tiro salvezza e non è incapacitata mentre controlli le sue azioni. Un cadavere bersagliato da questo effetto acquisisce una parvenza di vita che controlli tu.</p><p>Nel turno della creatura o del cadavere animato, puoi comandargli (nessuna azione richiesta) di muoversi fino a metà della sua velocità e di usare la sua azione per una delle seguenti: interagire con un oggetto, effettuare un singolo attacco, non fare nulla.</p><p>Un cadavere animato o una creatura priva di sensi agisce subito dopo di te, ma non può muoversi né compiere azioni se non glielo comandi. Le sue statistiche sono quelle che aveva da viva o cosciente.</p><p>Una creatura viva affetta ripete il tiro salvezza alla fine di ogni suo turno, ponendo fine all'effetto su di sé se lo supera. Per qualsiasi bersaglio, il controllo dura 1 minuto o finché la tua concentrazione non si interrompe (come se ti concentrassi su un incantesimo).</p><p><strong>17° livello.</strong> Puoi bersagliare una creatura o un cadavere di taglia Enorme o inferiore.</p><hr><p><strong>Automazione.</strong> Prima dell'uso (prima di qualsiasi consumo) viene controllato il bersaglio: uno solo, con sangue e non più grande della taglia permessa (Scale Value della sottoclasse); se non va bene l'uso si annulla e il Channel Divinity non si spende. Consuma 1 uso del Channel Divinity, concentrazione di 1 minuto; se il TS fallisce la creatura è affascinata e ripete il TS a fine turno (Midi). Una creatura priva di sensi o un cadavere fallisce automaticamente. Un cadavere perde lo stato Morto finché è controllato e non ripete il TS. In combattimento, un cadavere o una creatura priva di sensi viene messo subito dopo di te nell'iniziativa (aggiunto se non c'era). Alla fine tutto torna com'era.</p><p><strong>Al tavolo.</strong> I comandi (metà velocità e azione) li esegui tu; il fatto che una creatura priva di sensi possa agire quando la comandi si gestisce a voce.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "type": {
+      "value": "class",
+      "subtype": "channelDivinity"
+    },
+    "prerequisites": {
+      "level": 6,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Cleric",
+    "activities": {
+      "bpMarionetta0001": {
+        "type": "save",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "channel-divinity",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Il sangue della creatura risponde al tuo comando."
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "concentration": true,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "bpEffMarionetta1",
+            "onSave": false,
+            "uuid": null,
+            "level": {}
+          }
+        ],
+        "range": {
+          "units": "ft",
+          "value": "60",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false,
+            "special": "Creatura o cadavere con sangue, di taglia Grande o inferiore (Enorme dal 17° livello)"
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "damage": {
+          "onSave": "none",
+          "critical": {
+            "allow": false
+          },
+          "parts": []
+        },
+        "save": {
+          "ability": [
+            "wis"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          },
+          "visible": true
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "marionetta-di-sangue",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "name": "Marionetta di Sangue",
+        "_id": "bpMarionetta0001",
+        "img": "",
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "enchant": {},
+    "identifier": "blood-puppet",
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [
+    {
+      "name": "Marionetta di Sangue",
+      "img": "icons/magic/control/control-influence-puppet.webp",
+      "transfer": false,
+      "_id": "bpEffMarionetta1",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.OverTime",
+            "type": "override",
+            "value": "turn=end, saveAbility=wis, saveDC=@attributes.spell.dc, label=Marionetta di Sangue",
+            "phase": "initial",
+            "_id": "bpOverTime000001",
+            "conditions": "{}",
+            "replacement": "origin",
+            "priority": null
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Affascinata dal chierico, che può comandarle di muoversi fino a metà velocità e di usare l'azione per interagire con un oggetto, fare un singolo attacco o non fare nulla. Una creatura viva ripete il TS su Saggezza alla fine di ogni suo turno.</p>",
+      "tint": "#ffffff",
+      "statuses": [
+        "charmed"
+      ],
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "showIcon": true
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "embeddedMacros": [
+            {
+              "name": "Marionetta - Fine",
+              "event": "effect",
+              "pass": "deleted",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\n// Marionetta di Sangue (Blood Puppet) — END OF CONTROL\n// Event: effect | Pass: deleted   (macro on the effect itself; run by CAT on the GM client)\n// Restores the \"dead\" status on a corpse and removes from combat whoever was added to it.\n\nif (!actor) return;\nconst notes = document.flags?.world?.bloodPuppet ?? {};\nif (notes.corpse && !actor.statuses.has('dead')) await actor.toggleStatusEffect('dead', {active: true, overlay: true});\nif (notes.combatant) {\n    const combatant = fromUuidSync(notes.combatant);\n    if (combatant) await combatant.delete();\n}\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Marionetta - Animazione attiva",
+              "event": "effect",
+              "pass": "created",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\n// --- Animations and sounds (JB2A + PSFX via Sequencer) ---\n// They run only if Sequencer and JB2A are active and CAT animations are not disabled.\n// The sound is looked up in the Sequencer database (free \"psfx\" or Patreon version): skipped if missing.\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();\nif (!fxOn) return;\nconst sfxSpaces = fxOn ? [...new Set(['psfx', 'psfx-patreon',\n    ...game.modules.filter(m => m.active && /psfx/i.test(m.id)).map(m => m.id),\n    ...Object.keys(Sequencer.Database.entries ?? {}).filter(k => /psfx/i.test(k))])] : [];\nconst sfx = path => sfxSpaces.map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\nconst addSound = (seq, path, volume, delay = 0) => { const file = sfx(path); if (file) seq.sound().file(file).volume(volume).delay(delay); return seq; };\nconst grey = {saturate: -1, brightness: 0.9};\nconst blood = {hue: 120, saturate: 0.4, brightness: 0.8};\nconst red = {hue: 80, saturate: 0.3};\nconst fxEffect = typeof effect !== 'undefined' ? effect : document;\nif (!(fxEffect.parent instanceof Actor)) return;   // effect still on the item (template), not on a creature: no animation\nconst fxToken = (typeof token !== 'undefined' && token) || actorUtils.getFirstToken(fxEffect.parent);\nif (!fxToken) return;\nconst name = `sangue-${fxEffect.id}`;\nif (Sequencer.EffectManager.getEffects({name}).length) return;\nnew Sequence().effect().file('jb2a.markers.chain.spectral_standard.loop.02.blue').attachTo(fxToken).scaleToObject(1.3)\n    .opacity(0.8).filter('ColorMatrix', {hue: 140, saturate: 0.3}).persist().name(name).play();\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Marionetta - Animazione fine",
+              "event": "effect",
+              "pass": "deleted",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\nif (!animationUtils.sequencerCheck()) return;\nconst fxEffect = typeof effect !== 'undefined' ? effect : document;\nif (!(fxEffect.parent instanceof Actor)) return;   // effect still on the item (template), not on a creature: no animation\nconst fxToken = (typeof token !== 'undefined' && token) || actorUtils.getFirstToken(fxEffect.parent);\nconst name = `sangue-${fxEffect.id}`;\nif (Sequencer.EffectManager.getEffects({name}).length) await Sequencer.EffectManager.endEffects({name});\n",
+                  "priority": 50
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "showIcon": 1,
+      "start": null,
+      "folder": null,
+      "origin": null,
+      "_key": "!items.effects!AhTHH4Erc7Yq3WDS.bpEffMarionetta1"
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Marionetta - Controllo bersaglio",
+          "event": "roll",
+          "pass": "itemPreTargeting",
+          "macros": [
+            {
+              "macro": "// Marionetta di Sangue (Blood Puppet) — CONTROL OF THE TARGET\n// Event: roll | Pass: itemPreTargeting   (before any consumption: \"return true\" cancels the use and Channel Divinity is not spent)\n// The target must be a single creature, have blood and be no larger than the \"blood-puppet-size\" Scale Value.\n\nif (typeof activity === 'undefined' || activity?.identifier !== 'marionetta-di-sangue') return;\n\n// Targets: those passed to the use (e.g. by another macro) or those the player targeted with T\nconst passed = (typeof config !== 'undefined' && config?.midiOptions?.targetUuids) || [];\nconst targets = (passed.length ? passed.map(uuid => fromUuidSync(uuid)) : [...game.user.targets])\n    .map(t => t?.document ?? t).filter(Boolean);\nconst warn = text => { genericUtils.notify(`${document.name}: ${text}`, {type: 'warn', localize: false}); return true; };\nif (targets.length !== 1 || !targets[0]?.actor) return warn('bersaglia una sola creatura o un cadavere.');\n\nconst target = targets[0].actor;\nconst BLOODLESS = ['construct', 'elemental', 'ooze', 'plant', 'undead'];\nconst creatureType = a => a?.system.details?.type?.value ?? a?.system.details?.race?.system?.type?.value ?? 'humanoid';\nif (BLOODLESS.includes(creatureType(target))) return warn(`${target.name} non ha sangue.`);\n\nconst SIZES = ['tiny', 'sm', 'med', 'lg', 'huge', 'grg'];\nconst scale = actor.system.scale?.['blood-domain']?.['blood-puppet-size'];\nconst maxSize = scale?.value ?? scale ?? 'lg';\nconst size = target.system.traits?.size ?? 'med';\nif (SIZES.indexOf(size) > SIZES.indexOf(maxSize)) {\n    const label = s => game.i18n.localize(CONFIG.DND5E.actorSizes[s]?.label ?? s);\n    return warn(`${target.name} è troppo grande (${label(size)}): al tuo livello puoi controllare fino a ${label(maxSize)}.`);\n}\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Marionetta - Fallimento automatico",
+          "event": "roll",
+          "pass": "itemSavesComplete",
+          "macros": [
+            {
+              "macro": "// Marionetta di Sangue (Blood Puppet) — AUTOMATIC FAILURE\n// Event: roll | Pass: itemSavesComplete   (here CAT lets you change who passed or failed the save)\n// An unconscious creature or a corpse (\"dead\" status) automatically fails.\n\nif (typeof workflow === 'undefined' || workflow?.activity?.identifier !== 'marionetta-di-sangue') return;\n\nfor (const token of [...(workflow.saves ?? [])]) {\n    const statuses = token.actor?.statuses;\n    if (!statuses?.has('unconscious') && !statuses?.has('dead')) continue;\n    workflow.saves.delete(token);\n    workflow.failedSaves.add(token);\n}\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Marionetta - Dopo il TS",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// Marionetta di Sangue (Blood Puppet) — AFTER THE SAVE\n// Event: roll | Pass: itemRollFinished\n// For a corpse: removes the \"dead\" status while controlled and disables the repeated save (it has no turns of its own).\n// For a corpse or an unconscious creature in combat: it acts right after the cleric.\n// What the macro does is recorded on the effect, so everything can be restored at the end.\n\nif (typeof workflow === 'undefined' || workflow?.activity?.identifier !== 'marionetta-di-sangue') return;\nconst EFFECT = 'Marionetta di Sangue';\n\nfor (const token of [...(workflow.failedSaves ?? [])]) {\n    const tokenDoc = token.document ?? token;\n    const target = tokenDoc.actor;\n    if (!target) continue;\n    const effect = target.effects.find(e => e.name === EFFECT);\n    if (!effect) continue;\n    const isCorpse = target.statuses.has('dead');\n    const isUnconscious = target.statuses.has('unconscious');\n    if (!isCorpse && !isUnconscious) continue;\n    const notes = {};\n\n    if (isCorpse) {\n        for (const dead of target.effects.filter(e => e.statuses.has('dead') && e !== effect)) await documentUtils.deleteDocument(dead);\n        const changes = effect.system.changes.filter(c => !c.key.startsWith('flags.midi-qol.OverTime'));\n        await documentUtils.update(effect, {'system.changes': changes});\n        notes.corpse = true;\n    }\n\n    // Turn right after the cleric\n    const combat = game.combat;\n    const mine = combat?.combatants.find(c => c.actor === actor || c.actorId === actor.id);\n    if (combat?.active && mine && mine.initiative !== null) {\n        const initiative = mine.initiative - 0.01;\n        const existing = combat.combatants.find(c => c.tokenId === tokenDoc.id);\n        if (existing) await documentUtils.update(existing, {initiative});\n        else {\n            const [created] = await documentUtils.createEmbeddedDocuments(combat, 'Combatant',\n                [{tokenId: tokenDoc.id, sceneId: tokenDoc.parent.id, actorId: target.id, initiative}]);\n            if (created) notes.combatant = created.uuid;\n        }\n    }\n    if (Object.keys(notes).length) await documentUtils.update(effect, {'flags.world.bloodPuppet': notes});\n}\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Marionetta - Animazione",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// --- Animations and sounds (JB2A + PSFX via Sequencer) ---\n// They run only if Sequencer and JB2A are active and CAT animations are not disabled.\n// The sound is looked up in the Sequencer database (free \"psfx\" or Patreon version): skipped if missing.\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();\nif (!fxOn) return;\nconst sfxSpaces = fxOn ? [...new Set(['psfx', 'psfx-patreon',\n    ...game.modules.filter(m => m.active && /psfx/i.test(m.id)).map(m => m.id),\n    ...Object.keys(Sequencer.Database.entries ?? {}).filter(k => /psfx/i.test(k))])] : [];\nconst sfx = path => sfxSpaces.map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\nconst addSound = (seq, path, volume, delay = 0) => { const file = sfx(path); if (file) seq.sound().file(file).volume(volume).delay(delay); return seq; };\nconst grey = {saturate: -1, brightness: 0.9};\nconst blood = {hue: 120, saturate: 0.4, brightness: 0.8};\nconst red = {hue: 80, saturate: 0.3};\nif (workflow.activity?.id !== 'bpMarionetta0001') return;\nconst me = workflow.token?.document ?? actorUtils.getFirstToken(workflow.actor);\nif (!me) return;\nconst seq = new Sequence();\nfor (const t of workflow.targets) seq.effect().file('jb2a.energy_strands.range.standard.purple.01').atLocation(me).stretchTo(t).filter('ColorMatrix', red);\naddSound(seq, 'psfx.incantations.masculine.001.demonic.harm.001', 0.5);\nseq.play();\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "AhTHH4Erc7Yq3WDS",
+  "folder": "xUbnl0QlvQ95YicY",
+  "sort": 0,
+  "_key": "!items!AhTHH4Erc7Yq3WDS"
+}

@@ -1,0 +1,153 @@
+{
+  "name": "Collegio della Tragedia",
+  "type": "subclass",
+  "img": "modules/taldorei-reborn-character-options/assets/subclasses/bardo-tragedia.webp",
+  "system": {
+    "advancement": {
+      "TGDfFc4PdZMSzoFM": {
+        "type": "ItemGrant",
+        "_id": "TGDfFc4PdZMSzoFM",
+        "configuration": {
+          "items": [
+            {
+              "optional": false,
+              "sort": 0,
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.Jyfyja6I6WUPCCuP"
+            },
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.6j4ZqlByAm3A8aaA",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 3,
+        "hint": "",
+        "name": "Subclass Features",
+        "flags": {}
+      },
+      "ABx09s1NL9J9LiXW": {
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "optional": false,
+              "sort": 0,
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.aYFyoF3v1GvDYxJq"
+            },
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.YmGH5lI7OdcwG369",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 6,
+        "hint": "",
+        "_id": "ABx09s1NL9J9LiXW",
+        "name": "Subclass Features",
+        "flags": {}
+      },
+      "qXzfoV9som5h1fm8": {
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "optional": false,
+              "sort": 0,
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.LAG1VL4HMyZUbfWS"
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 14,
+        "hint": "",
+        "_id": "qXzfoV9som5h1fm8",
+        "name": "Subclass Features",
+        "flags": {}
+      },
+      "thTaleOfHubris01": {
+        "_id": "thTaleOfHubris01",
+        "type": "ScaleValue",
+        "name": "Peccato di Arroganza",
+        "configuration": {
+          "identifier": "tale-of-hubris",
+          "type": "number",
+          "distance": {
+            "units": ""
+          },
+          "scale": {
+            "6": {
+              "value": 18
+            },
+            "14": {
+              "value": 17
+            }
+          }
+        },
+        "value": {},
+        "flags": {},
+        "hint": "Soglia di critico degli attacchi con arma contro il bersaglio di Peccato di Arroganza.",
+        "img": "icons/skills/social/intimidation-impressing.webp"
+      }
+    },
+    "description": {
+      "value": "<p>Non tutte le grandi storie finiscono con una vittoria trionfale. Molti racconti si chiudono nella morte e nella disperazione, e i bardi del Collegio della Tragedia sanno che il dolore e il pathos sono emozioni potenti quanto la gioia e la meraviglia. Questi bardi sono maestri della narrazione tragica e intrecciano parole e incantesimi con effetti drammatici e devastanti.</p><h3>Privilegi del collegio</h3><ul><li><strong>3° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.Jyfyja6I6WUPCCuP]{Poesia nella Miseria}, @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.6j4ZqlByAm3A8aaA]{Fato Sciagurato}</li><li><strong>6° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.aYFyoF3v1GvDYxJq]{Peccato di Arroganza}, @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.YmGH5lI7OdcwG369]{Sfortuna Incombente}</li><li><strong>14° livello:</strong> Peccato di Arroganza (critico con 17–20), @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.LAG1VL4HMyZUbfWS]{Nembo di Pathos}</li></ul>",
+      "chat": ""
+    },
+    "identifier": "tragedy",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "classIdentifier": "bard",
+    "spellcasting": {
+      "progression": "none",
+      "preparation": {
+        "formula": ""
+      },
+      "ability": ""
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "cat": {
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "sOAKVaLvs8LA1quR",
+  "folder": "kibTuZBHLM6DJvTQ",
+  "sort": 0,
+  "_key": "!items!sOAKVaLvs8LA1quR"
+}

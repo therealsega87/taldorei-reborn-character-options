@@ -1,0 +1,350 @@
+{
+  "name": "Estorcere la Verità",
+  "type": "feat",
+  "img": "icons/magic/control/hypnosis-mesmerism-eye.webp",
+  "system": {
+    "activities": {
+      "ct1d6aYvtpAxACpe": {
+        "type": "save",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "monks-focus",
+              "scaling": {}
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": "Un colpo preciso su un fascio di nervi nascosto.",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "OEJuaYFcrqfKBjhn",
+            "onSave": false,
+            "uuid": null,
+            "level": {}
+          }
+        ],
+        "range": {
+          "units": "any",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "1",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "damage": {
+          "onSave": "none",
+          "critical": {
+            "allow": false
+          },
+          "parts": []
+        },
+        "save": {
+          "ability": [
+            "cha"
+          ],
+          "dc": {
+            "calculation": "wis",
+            "formula": ""
+          },
+          "visible": true
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": true,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "name": "TS Carisma",
+        "_id": "ct1d6aYvtpAxACpe",
+        "img": null,
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Via dell'Animo di Cobalto, 6° livello</em></p><p>Puoi colpire con precisione un fascio nascosto di nervi di una creatura, impedendole per un po' di mascherare i suoi veri pensieri e intenzioni. Quando colpisci una creatura con un colpo senz'armi, puoi spendere 1 punto Focus per costringerla a un tiro salvezza su Carisma. Se lo fallisce, la creatura non può pronunciare una menzogna deliberata e tutte le prove di Carisma rivolte a lei hanno vantaggio per un massimo di 10 minuti. Sai se ha superato o fallito il tiro salvezza.</p><p>Una creatura affetta è consapevole dell'effetto e può quindi evitare di rispondere alle domande a cui normalmente risponderebbe con una menzogna, restando evasiva finché dura l'effetto.</p><p>Se vuoi imporre questo effetto senza ferire la creatura, puoi attaccarla solo per toccarla: se colpisci, non infliggi danni.</p><hr><p><strong>Automazione.</strong> Quando colpisci con un colpo senz'armi e hai almeno 1 punto Focus, puoi scegliere <em>Sì, con i danni</em>, <em>Sì, solo un tocco</em> (il colpo non infligge danni) o <em>No</em>. Se accetti, <em>TS Carisma</em> spende il punto Focus e fa tirare il bersaglio con la tua CD Focus (8 + BC + Saggezza); se fallisce riceve <em>Tutta la Verità!</em> per 10 minuti. In chat, solo a te e al GM, l'esito.</p><p><strong>Al tavolo.</strong> Il divieto di mentire e il vantaggio alle prove di Carisma rivolte alla creatura si gestiscono al tavolo.</p>",
+      "chat": ""
+    },
+    "identifier": "extort-truth",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 6
+    },
+    "properties": [],
+    "requirements": "Monk",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Tutta la Verità!",
+      "img": "icons/skills/social/trading-justice-scale-gold.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "OEJuaYFcrqfKBjhn",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "rider": {
+          "statuses": []
+        },
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": 600,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Non può pronunciare una menzogna deliberata; le prove di Carisma rivolte a questa creatura hanno vantaggio. Ne è consapevole e può restare evasiva.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "enableCondition": "",
+          "disableCondition": "",
+          "stackable": "noneName",
+          "showIcon": false,
+          "disableIncapacitated": false,
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        },
+        "world": {
+          "extortTruth": true
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!t7syfycDU9on8WXY.OEJuaYFcrqfKBjhn"
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Estorcere - Domanda",
+          "event": "roll",
+          "pass": "actorAttackRollComplete",
+          "macros": [
+            {
+              "macro": "// Estorcere la Verità (Extort Truth) — PROMPT when you hit with an unarmed strike\n// Event: roll | Pass: actorAttackRollComplete   (the attack hit, damage not rolled yet)\nconst isUnarmed = documentUtils.getIdentifier(workflow.item) === 'unarmed-strike' || workflow.item?.system?.type?.value === 'unarmed'\n    || /unarmed strike|colpo senz'armi/i.test(workflow.item?.name ?? '');\nif (!isUnarmed || !workflow.hitTargets.size) return;\nconst focus = actorUtils.getItemByIdentifier(actor, 'monks-focus');\nif (!(focus?.system.uses?.value > 0)) return;\nconst target = workflow.hitTargets.first()?.document ?? workflow.hitTargets.first();\nif (!target?.actor || target.actor.system.attributes.hp.value <= 0) return;\nif (target.actor.effects.some(e => e.flags?.world?.extortTruth && (e.origin ?? '').startsWith(actor.uuid))) return;   // already under the effect\nconst choice = await dialogUtils.buttonDialog(document.name,\n    `<p>Hai colpito ${dialogUtils.getTokenName(target)}. Spendi 1 punto Focus per costringerlo a un TS su Carisma (non può mentire per 10 minuti)?</p>`,\n    [['Sì, con i danni', 'damage'], ['Sì, solo un tocco (nessun danno)', 'touch'], ['No', 'no']],\n    {userId: queryUtils.firstOwner(actor, true)});\nif (!choice || choice === 'no') return;\nworkflowUtils.setWorkflowProperty(workflow, 'extortTruth', {targetUuid: target.uuid, touch: choice === 'touch'});\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Estorcere - Solo tocco",
+          "event": "roll",
+          "pass": "actorDamageComplete",
+          "macros": [
+            {
+              "macro": "// Estorcere la Verità (Extort Truth) — TOUCH ONLY: no damage\n// Event: roll | Pass: actorDamageComplete   (per target)\nconst data = workflowUtils.getWorkflowProperty(workflow, 'extortTruth');\nif (!data?.touch || !ditem || (targetToken?.uuid ?? targetToken?.document?.uuid) !== data.targetUuid) return;\nworkflowUtils.negateDamageItemDamage(ditem);\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Estorcere - TS Carisma",
+          "event": "roll",
+          "pass": "actorRollFinished",
+          "macros": [
+            {
+              "macro": "// Estorcere la Verità (Extort Truth) — CHARISMA SAVE\n// Event: roll | Pass: actorRollFinished\n// Animation + sound (chosen in preview). Only if Sequencer is active and CAT animations are not disabled.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Animo di Cobalto | animazione non riprodotta', error); }\n};\nconst data = workflowUtils.getWorkflowProperty(workflow, 'extortTruth');\nif (!data || data.done) return;\ndata.done = true;\nconst target = fromUuidSync(data.targetUuid);\nif (!target) return;\nconst activity = actor.items.get(document.id)?.system.activities.get('ct1d6aYvtpAxACpe');\nif (!activity) return;\nconst save = await workflowUtils.syntheticActivityRoll(activity, [target]);\nconst failed = !!save?.failedSaves?.size;\nif (failed) tdrFx(seq => seq.effect().file('jb2a.magic_signs.rune.enchantment.complete.pink').atLocation(target).scaleToObject(1.4).fadeOut(400), null);\nawait ChatMessage.create({speaker: ChatMessage.getSpeaker({actor}), whisper: game.users.filter(u => u.isGM || actor.testUserPermission(u, 'OWNER')).map(u => u.id),\n    content: `<p><strong>${document.name}:</strong> ${target.name} ${failed ? '<strong>ha fallito</strong> il TS: non può mentire deliberatamente per 10 minuti.' : 'ha superato il TS.'}</p>`});\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "t7syfycDU9on8WXY",
+  "folder": "TDBl7eLYf7Vm9sre",
+  "sort": 0,
+  "_key": "!items!t7syfycDU9on8WXY"
+}

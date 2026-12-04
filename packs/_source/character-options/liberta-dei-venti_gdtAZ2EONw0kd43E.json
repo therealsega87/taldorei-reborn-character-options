@@ -1,0 +1,376 @@
+{
+  "name": "Libertà dei Venti",
+  "type": "spell",
+  "img": "icons/magic/air/wind-weather-snow-gusts.webp",
+  "system": {
+    "activities": {
+      "ventiLancio00001": {
+        "type": "utility",
+        "name": "Libertà dei Venti",
+        "_id": "ventiLancio00001",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "I venti ti sollevano e ti avvolgono."
+        },
+        "duration": {
+          "units": "minute",
+          "value": "10",
+          "concentration": true,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "ventiEffetto0001",
+            "level": {},
+            "uuid": null
+          }
+        ],
+        "range": {
+          "units": "self",
+          "value": "",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "count": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 0,
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "liberta-dei-venti",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p><em>Abiurazione di 5° livello</em></p><p><strong>Tempo di lancio:</strong> 1 azione · <strong>Gittata:</strong> incantatore · <strong>Componenti:</strong> V, S, M (un pezzo della tela di una vela) · <strong>Durata:</strong> concentrazione, fino a 10 minuti</p><p>Ti avvolgi nei venti e ottieni una velocità di volare di 18 metri (60 piedi). Per la durata hai anche vantaggio alle prove effettuate per evitare di essere afferrato e ai tiri salvezza contro le condizioni trattenuto e paralizzato.</p><p>Quando sei bersaglio di un incantesimo o di un attacco, puoi usare la tua reazione per teletrasportarti fino a 18 metri (60 piedi) in uno spazio libero che puoi vedere. Se questo ti porta fuori dalla gittata dell'incantesimo o dell'attacco, non ne sei influenzato. L'incantesimo poi termina.</p><hr><p><strong>Automazione.</strong> L'effetto <em>Libertà dei Venti</em> (concentrazione) ti dà volare 18 m e il vantaggio ai TS contro afferrato, trattenuto e paralizzato (CAT; la presa del 2024 è un TS). Quando una creatura ti prende di mira con un attacco o un incantesimo e hai la reazione, ti chiede se usarla: il mirino arriva fino a 18 m. Se finisci oltre la gittata (o fuori dall'area di un incantesimo ad area) non sei più un bersaglio. In ogni caso la reazione risulta usata e la concentrazione finisce.</p>",
+      "chat": ""
+    },
+    "identifier": "freedom-of-the-winds",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "activation": {
+      "type": "action",
+      "condition": "",
+      "value": 1
+    },
+    "duration": {
+      "units": "minute",
+      "value": "10",
+      "expiry": null
+    },
+    "level": 5,
+    "materials": {
+      "value": "un pezzo della tela di una vela",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "method": "spell",
+    "prepared": 0,
+    "properties": [
+      "vocal",
+      "somatic",
+      "material",
+      "concentration"
+    ],
+    "range": {
+      "units": "self",
+      "value": "",
+      "special": ""
+    },
+    "school": "abj",
+    "target": {
+      "template": {
+        "contiguous": false,
+        "units": "ft",
+        "type": "",
+        "size": "",
+        "height": "",
+        "width": "",
+        "count": "",
+        "stationary": false
+      },
+      "affects": {
+        "choice": false,
+        "type": "self",
+        "count": "",
+        "special": ""
+      }
+    }
+  },
+  "effects": [
+    {
+      "_id": "ventiEffetto0001",
+      "name": "Libertà dei Venti",
+      "img": "icons/magic/air/wind-weather-snow-gusts.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "origin": null,
+      "system": {
+        "changes": [
+          {
+            "key": "system.attributes.movement.speeds.fly",
+            "type": "upgrade",
+            "value": "60",
+            "phase": "initial",
+            "priority": null,
+            "_id": "dEt2V1LPJLGpbr0o",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.cat.CR.grappled",
+            "type": "override",
+            "value": "1",
+            "phase": "initial",
+            "priority": null,
+            "_id": "4nArJKpArpkZldAh",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.cat.CR.restrained",
+            "type": "override",
+            "value": "1",
+            "phase": "initial",
+            "priority": null,
+            "_id": "GyvtsDZ89PWX88Ne",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.cat.CR.paralyzed",
+            "type": "override",
+            "value": "1",
+            "phase": "initial",
+            "priority": null,
+            "_id": "ROgJAyUwBqACRVBU",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "duration": {
+        "value": 600,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Velocità di volare 18 m (60 piedi); vantaggio alle prove per evitare di essere afferrato e ai tiri salvezza contro trattenuto e paralizzato. Reazione quando sei bersaglio di un attacco o di un incantesimo: teletrasporto fino a 18 m, poi l'incantesimo finisce.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "start": null,
+      "showIcon": 1,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "showIcon": false
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "embeddedMacros": [
+            {
+              "name": "Venti - Teletrasporto di reazione",
+              "event": "roll",
+              "pass": "targetTargeting",
+              "macros": [
+                {
+                  "macro": "// Libertà dei Venti (Freedom of the Winds) — REACTION: TELEPORT\n// Event: roll | Pass: targetTargeting   (\"workflow\" = the enemy attack or spell; document = the effect on the paladin)\n// When you're targeted by an attack or a spell: «Use your reaction?». If yes you teleport up to 18 m\n// in an unoccupied space you can see; if you end up out of range (or outside the area), the attack or spell no longer\n// targets you. Then the spell ends (concentration included).\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Mare Aperto | animazione non riprodotta', error); }\n};\nconst paladin = document.parent;\nif (!(paladin instanceof Actor)) return;\nconst me = actorUtils.getFirstToken(paladin);\nconst a = workflow.activity;\nif (!me || !a || !workflow.targets?.some(t => (t.document ?? t) === me)) return;\nconst isAttack = a.type === 'attack';\nconst isSpell = workflow.item?.type === 'spell';\nif (!isAttack && !isSpell) return;\nif (workflow.actor === paladin) return;\nif (MidiQOL.hasUsedReaction(paladin) || MidiQOL.checkIncapacitated?.(paladin, false, false)) return;\nconst userId = queryUtils.firstOwner(paladin, true);\nconst who = workflow.token ? dialogUtils.getTokenName(workflow.token.document ?? workflow.token) : workflow.actor?.name;\nconst yes = await dialogUtils.confirm('Libertà dei Venti', `<p>${who} ti prende di mira con <strong>${workflow.item.name}</strong>.</p><p>Usi la reazione per teletrasportarti fino a 18 m? L'incantesimo poi finisce.</p>`, {userId});\nif (!yes) return;\nawait MidiQOL.setReactionUsed(paladin);\nconst from = {x: me.x, y: me.y};\nawait tdrFx(seq => seq.effect().file('jb2a.misty_step.01.blue').atLocation(me).scaleToObject(1.5), 'psfx.2nd-level-spells.misty-step.v1.complete.generic');\nawait tokenUtils.teleportToken(me, {range: 60, requireSight: true, userId});\nconst moved = me.x !== from.x || me.y !== from.y;\nif (moved) tdrFx(seq => seq.effect().file('jb2a.misty_step.01.blue').atLocation(me).scaleToObject(1.5), null);\n// Still in reach?\nlet out = false;\nif (moved) {\n    const regions = (workflow.templateUuids ?? []).map(u => fromUuidSync(u, {strict: false})).filter(Boolean);\n    if (regions.length) out = !regions.some(r => me.testInsideRegion(r));\n    else if (workflow.token) {\n        const r = a.range ?? {}, ir = workflow.item?.system?.range ?? {};\n        const ft = (v, u) => Number(v) ? distanceUtils.lengthToFeet(Number(v), u || 'ft') : 0;\n        const melee = isAttack && (a.attack?.type?.value === 'melee' || ['mwak', 'msak'].includes(a.actionType));\n        let max;\n        if (r.units === 'touch' || ir.units === 'touch') max = Math.max(ft(r.reach, 'ft'), ft(ir.reach, 'ft'), 5);\n        else if (melee) max = Math.max(ft(r.reach, r.units), ft(ir.reach, ir.units), 5);   // weapon reach (1.5 m, 3 m with reach)\n        else max = Math.max(ft(r.long, r.units), ft(r.value, r.units), ft(ir.long, ir.units), ft(ir.value, ir.units));\n        if (max > 0) out = tokenUtils.getDistance(workflow.token.document ?? workflow.token, me) > max;\n    }\n}\nif (out) {\n    await workflowUtils.removeTargets(workflow, [...workflow.targets].filter(t => (t.document ?? t) === me));\n    ChatMessage.create({speaker: ChatMessage.getSpeaker({actor: paladin}), content: `<p><strong>Libertà dei Venti</strong>: ${paladin.name} si teletrasporta fuori portata, ${workflow.item.name} non lo riguarda.</p>`});\n} else if (moved) {\n    ChatMessage.create({speaker: ChatMessage.getSpeaker({actor: paladin}), content: `<p><strong>Libertà dei Venti</strong>: ${paladin.name} si teletrasporta, ma è ancora a portata di ${workflow.item.name}.</p>`});\n}\n// The spell ends: remove concentration (or the effect, if there is none)\nconst item = fromUuidSync(document.origin, {strict: false})?.item ?? paladin.items.find(i => i.system.identifier === 'freedom-of-the-winds');\nconst conc = paladin.effects.find(e => e.statuses.has('concentrating') && (e.flags?.dnd5e?.item?.id === item?.id || (e.origin ?? '').startsWith(item?.uuid ?? '#')));\nif (conc) await documentUtils.deleteDocument(conc);\nelse if (paladin.effects.get(document.id)) await documentUtils.deleteDocument(document);\n",
+                  "priority": 50
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!gdtAZ2EONw0kd43E.ventiEffetto0001"
+    }
+  ],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Venti - Lancio",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// Libertà dei Venti (Freedom of the Winds) — CAST (animation + sound)\n// Event: roll | Pass: itemRollFinished\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Mare Aperto | animazione non riprodotta', error); }\n};\nif (workflow.activity?.identifier !== 'liberta-dei-venti') return;\nconst me = workflow.token?.document ?? actorUtils.getFirstToken(actor);\nif (me) tdrFx(seq => seq.effect().file('jb2a.aura_themed.01.orbit.loop.cold.01.blue').atLocation(me).scaleToObject(2).duration(3000).fadeIn(300).fadeOut(600), 'psfx.creature.movement.flight.wings.small');\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "gdtAZ2EONw0kd43E",
+  "folder": "nfoRA3Cu4wWQGsyJ",
+  "sort": 0,
+  "_key": "!items!gdtAZ2EONw0kd43E"
+}

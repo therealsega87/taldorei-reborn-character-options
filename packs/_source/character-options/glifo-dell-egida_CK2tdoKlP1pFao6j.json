@@ -1,0 +1,338 @@
+{
+  "name": "Glifo dell'Egida",
+  "type": "feat",
+  "img": "icons/magic/symbols/runes-carved-stone-red.webp",
+  "system": {
+    "activities": {
+      "glifoTrasmission": {
+        "type": "utility",
+        "name": "Trasmissione",
+        "_id": "glifoTrasmission",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": true,
+            "max": "3"
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "@scaling",
+              "target": "essence-runes",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Le rune scivolano dalla tua pelle a quella della creatura."
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "glifoProtezEff01",
+            "level": {},
+            "uuid": null
+          }
+        ],
+        "range": {
+          "units": "touch",
+          "value": "",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "count": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "1",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 0,
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "glifo-trasmissione",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {
+            "min": 6,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Discendente delle Rune, 3° livello (migliora al 6° e al 14°)</em></p><p>Puoi liberare il potere arcano accumulato nelle tue rune per assorbire o deviare gli attacchi. Quando subisci danni, puoi spendere un qualsiasi numero di rune caricate come reazione. Tira un numero di d6 pari alle rune spese e riduci i danni del totale.</p><p><strong>6° livello.</strong> Puoi toccare una creatura come azione e spendere fino a 3 rune caricate per trasferirle la tua protezione per un massimo di 1 ora. La prossima volta che quella creatura subisce danni entro l'ora, tira 1d6 per runa spesa e riduce i danni del totale. Non puoi trasferire questo potere a una creatura che è già sotto l'effetto di Glifo dell'Egida.</p><p><strong>14° livello.</strong> Il dado di Glifo dell'Egida diventa un d8.</p><hr><p><strong>Automazione.</strong> <em>Difesa</em>: quando subisci danni in un workflow di Midi e hai la reazione e rune caricate, ti chiede con un cursore quante rune spendere (da 0 a quelle caricate). Si tirano i dadi e i danni calano; la reazione risulta usata. Il dado (d6, d8 dal 14°) viene dallo Scale Value della sottoclasse. <em>Trasmissione</em> (dal 6°): scegli quante rune spendere (1–3) nella finestra di consumo; la creatura riceve <em>Glifo dell'Egida (Nd6)</em> per 1 ora, che si consuma da solo al primo danno. Se ce l'ha già, l'uso viene annullato.</p><p><strong>Da sapere.</strong> I danni applicati a mano (senza workflow di Midi) non attivano il Glifo.</p>",
+      "chat": ""
+    },
+    "identifier": "glyph-of-aegis",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "level": 3,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Stregone (Discendente delle Rune)",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "glifoProtezEff01",
+      "name": "Glifo dell'Egida",
+      "img": "icons/magic/symbols/runes-carved-stone-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "origin": null,
+      "system": {
+        "changes": [],
+        "rider": {
+          "statuses": []
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>La prossima volta che subisci danni entro 1 ora, un dado per runa trasmessa riduce i danni. Poi l'effetto finisce.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "start": null,
+      "showIcon": 1,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "showIcon": false
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "embeddedMacros": [
+            {
+              "name": "Glifo - Protezione trasmessa",
+              "event": "roll",
+              "pass": "targetDamageFlatReductions",
+              "macros": [
+                {
+                  "macro": "// Glifo dell'Egida (Glyph of Aegis) — TRANSFERRED PROTECTION\n// Event: roll | Pass: targetDamageFlatReductions   (document = the effect on the protected creature)\n// The next time the creature takes damage: roll one die per rune, reduce the damage and the effect ends.\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Discendente delle Rune | animazione non riprodotta', error); }\n};\nif (!ditem || !(ditem.totalDamage > 0) || !targetToken?.actor || document.parent !== targetToken.actor) return;\nconst n = document.flags?.world?.glifoRune ?? 1, die = document.flags?.world?.glifoDado ?? 'd6';\nconst roll = await new Roll(`${n}${die}`).evaluate();\nawait roll.toMessage({speaker: ChatMessage.getSpeaker({actor: targetToken.actor}), flavor: `Glifo dell'Egida: la protezione assorbe i danni`});\nworkflowUtils.modifyDamageAppliedFlat(ditem, -roll.total);\nawait documentUtils.deleteDocument(document);\ntdrFx(seq => seq.effect().file('jb2a.shield.01.complete.01.blue').attachTo(targetToken).scaleToObject(1.6), 'psfx.1st-level-spells.shield-spell.intro.v1.003');\n",
+                  "priority": 50
+                }
+              ]
+            }
+          ]
+        },
+        "world": {
+          "glifoEgida": true
+        }
+      },
+      "_key": "!items.effects!CK2tdoKlP1pFao6j.glifoProtezEff01"
+    }
+  ],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Glifo - Difesa (reazione ai danni)",
+          "event": "roll",
+          "pass": "targetDamageFlatReductions",
+          "macros": [
+            {
+              "macro": "// Glifo dell'Egida (Glyph of Aegis) — DEFENSE (reaction when you take damage)\n// Event: roll | Pass: targetDamageFlatReductions   (document = «Glifo dell'Egida» of the sorcerer being hit; ditem = their damage)\n// If you have your reaction and charged runes: «How many runes do you spend?». Roll a die (d6, d8 from 14th) per rune and the damage drops.\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Discendente delle Rune | animazione non riprodotta', error); }\n};\n// --- Charged runes: uses of the «Rune dell'Essenza» item (identifier essence-runes). Remaining uses = charged runes. ---\nconst runeItem = a => a?.items.find(i => i.system.identifier === 'essence-runes');\nconst charged = a => runeItem(a)?.system.uses?.value ?? 0;\nconst spendRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.value); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent + k}); return k; };\nconst chargeRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.spent); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent - k}); return k; };\nconst a = document.actor;\nif (!ditem || !(ditem.totalDamage > 0) || !targetToken?.actor || targetToken.actor !== a) return;\nif (a.inCombat && MidiQOL.hasUsedReaction(a)) return;\nif (MidiQOL.checkIncapacitated?.(a, false, false)) return;\nconst c = charged(a);\nif (!c) return;\nconst die = a.getRollData().scale?.runechild?.['glifo-egida']?.die ?? 'd6';\n// Slider 0…charged runes. CAT's runDialog function is not public: same path CAT uses internally.\nconst userId = queryUtils.firstOwner(a, true);\nconst dlg = {title: document.name,\n    content: `<p>Stai per subire <strong>${ditem.totalDamage}</strong> danni.</p><p>Quante rune caricate spendi? Un ${die} ciascuna; con almeno una usi la reazione.</p>`,\n    inputs: [['slider', [{label: 'Rune', name: 'rune', value: 0, options: {min: 0, max: c, step: 1}}]]], buttons: 'okCancel'};\nconst res = userId === game.user.id\n    ? await cat.applications.DialogApp.dialog(dlg.title, dlg.content, dlg.inputs, dlg.buttons)\n    : await queryUtils.query('dialog', game.users.get(userId), dlg, 300000);\nconst ans = res?.buttons === false ? 0 : res?.rune;\nconst n = Math.max(0, Math.min(c, Math.floor(Number(ans) || 0)));\nif (!n) return;\nconst k = await spendRunes(a, n);\nif (!k) return;\nif (a.inCombat) await MidiQOL.setReactionUsed(a);\nconst roll = await new Roll(`${k}${die}`).evaluate();\nawait roll.toMessage({speaker: ChatMessage.getSpeaker({actor: a}), flavor: `${document.name}: ${k} ${k === 1 ? 'runa' : 'rune'}, danni ridotti`});\nworkflowUtils.modifyDamageAppliedFlat(ditem, -roll.total);\ntdrFx(seq => seq.effect().file('jb2a.icon.shield.green').attachTo(targetToken).scaleToObject(1.4).fadeOut(400), 'psfx.1st-level-spells.shield-spell.intro.v1.003');\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Glifo - Trasmissione (controllo e rune prima)",
+          "event": "roll",
+          "pass": "itemPreTargeting",
+          "macros": [
+            {
+              "macro": "// Glifo dell'Egida (Glyph of Aegis) — TRANSFER (6th)\n// Event: roll | Pass: itemPreTargeting (target already protected? cancel before spending; runes before consumption)\n//               and itemRollFinished (how many runes: written on the target's effect)\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Discendente delle Rune | animazione non riprodotta', error); }\n};\nconst id = (typeof workflow === 'undefined' || !workflow) ? activity?.identifier : workflow.activity?.identifier;\nif (id !== 'glifo-trasmissione') return;\nconst glifo = (document.actor ?? actor)?.items.get(document.id) ?? document;   // the real item, not the workflow copy\nconst a = glifo.actor;\nconst runeIt = a.items.find(i => i.system.identifier === 'essence-runes');\nif (typeof workflow === 'undefined' || !workflow) {\n    const t = workflowUtils.getPreTargetingTargets(config)[0];\n    if (t?.actor?.effects.some(e => e.flags?.world?.glifoEgida)) {\n        genericUtils.notify(`${glifo.name}: ${t.name} è già protetto da un Glifo dell'Egida.`, {type: 'warn', localize: false});\n        return true;\n    }\n    await glifo.setFlag('world', 'runePrima', runeIt?.system.uses.spent ?? 0);\n    return;\n}\nif (workflow.aborted) return;\nconst target = workflow.targets?.first()?.document;\nif (!target?.actor) return;\nconst n = Math.max(1, (runeIt?.system.uses.spent ?? 0) - (glifo.flags?.world?.runePrima ?? 0));\nconst die = a.getRollData().scale?.runechild?.['glifo-egida']?.die ?? 'd6';\nconst eff = target.actor.effects.filter(e => e.flags?.world?.glifoEgida && (e.origin ?? '').startsWith(glifo.uuid)).at(-1);\nif (eff) await documentUtils.update(eff, {name: `Glifo dell'Egida (${n}${die})`, 'flags.world.glifoRune': n, 'flags.world.glifoDado': die});\nconst me = workflow.token?.document;\nif (me) tdrFx(seq => seq.effect().file('jb2a.energy_strands.range.standard.purple.01').atLocation(me).stretchTo(target), 'psfx.1st-level-spells.magic-missile.v1');\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Glifo - Trasmissione (quante rune)",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// Glifo dell'Egida (Glyph of Aegis) — TRANSFER (6th)\n// Event: roll | Pass: itemPreTargeting (target already protected? cancel before spending; runes before consumption)\n//               and itemRollFinished (how many runes: written on the target's effect)\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Discendente delle Rune | animazione non riprodotta', error); }\n};\nconst id = (typeof workflow === 'undefined' || !workflow) ? activity?.identifier : workflow.activity?.identifier;\nif (id !== 'glifo-trasmissione') return;\nconst glifo = (document.actor ?? actor)?.items.get(document.id) ?? document;   // the real item, not the workflow copy\nconst a = glifo.actor;\nconst runeIt = a.items.find(i => i.system.identifier === 'essence-runes');\nif (typeof workflow === 'undefined' || !workflow) {\n    const t = workflowUtils.getPreTargetingTargets(config)[0];\n    if (t?.actor?.effects.some(e => e.flags?.world?.glifoEgida)) {\n        genericUtils.notify(`${glifo.name}: ${t.name} è già protetto da un Glifo dell'Egida.`, {type: 'warn', localize: false});\n        return true;\n    }\n    await glifo.setFlag('world', 'runePrima', runeIt?.system.uses.spent ?? 0);\n    return;\n}\nif (workflow.aborted) return;\nconst target = workflow.targets?.first()?.document;\nif (!target?.actor) return;\nconst n = Math.max(1, (runeIt?.system.uses.spent ?? 0) - (glifo.flags?.world?.runePrima ?? 0));\nconst die = a.getRollData().scale?.runechild?.['glifo-egida']?.die ?? 'd6';\nconst eff = target.actor.effects.filter(e => e.flags?.world?.glifoEgida && (e.origin ?? '').startsWith(glifo.uuid)).at(-1);\nif (eff) await documentUtils.update(eff, {name: `Glifo dell'Egida (${n}${die})`, 'flags.world.glifoRune': n, 'flags.world.glifoDado': die});\nconst me = workflow.token?.document;\nif (me) tdrFx(seq => seq.effect().file('jb2a.energy_strands.range.standard.purple.01').atLocation(me).stretchTo(target), 'psfx.1st-level-spells.magic-missile.v1');\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "CK2tdoKlP1pFao6j",
+  "folder": "9enfq5lUQJDpiVPt",
+  "sort": 0,
+  "_key": "!items!CK2tdoKlP1pFao6j"
+}

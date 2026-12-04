@@ -1,0 +1,182 @@
+{
+  "name": "Potenza Distruttiva",
+  "type": "feat",
+  "img": "icons/magic/earth/strike-fist-stone-gray.webp",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Cammino del Juggernaut, 6° livello</em></p><p>A partire dal 6° livello, i tuoi attacchi con arma da mischia infliggono 1d8 danni extra ai costrutti e danni doppi a oggetti e strutture.</p><hr><p><strong>Automazione.</strong> Il +1d8 si aggiunge da solo ai danni dei tuoi attacchi con arma da mischia quando il bersaglio è un costrutto, e raddoppia in caso di critico. I danni doppi a oggetti e strutture si gestiscono al tavolo.</p>",
+      "chat": ""
+    },
+    "identifier": "demolishing-might",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 6
+    },
+    "properties": [],
+    "requirements": "Barbarian",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Potenza Distruttiva",
+      "img": "icons/magic/earth/strike-fist-stone-gray.webp",
+      "origin": null,
+      "_id": "vqByPIa8P8ZOOJG5",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.optional.demolishing.label",
+            "type": "override",
+            "value": "Potenza Distruttiva",
+            "phase": "initial",
+            "_id": "Oj79kYF1lePwssbe",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "flags.midi-qol.optional.demolishing.damage.mwak",
+            "type": "override",
+            "value": "1d8",
+            "phase": "initial",
+            "_id": "3T2g7XzqS5EELiFi",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "flags.midi-qol.optional.demolishing.force",
+            "type": "override",
+            "value": "(target.typeOrRace ?? \"\").includes(\"construct\")",
+            "phase": "initial",
+            "_id": "dv1L3SLuaCoiUsUY",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "flags.midi-qol.optional.demolishing.criticalDamage",
+            "type": "override",
+            "value": true,
+            "phase": "initial",
+            "_id": "Cg3ijVLkM2UMPttj",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "flags.midi-qol.optional.demolishing.count",
+            "type": "override",
+            "value": "every",
+            "phase": "initial",
+            "_id": "pdCountEvery0001",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "disableCondition": "",
+          "stackable": "noneName",
+          "showIcon": false,
+          "disableIncapacitated": false,
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "specialDuration": [],
+          "expiryMode": "default"
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "start": {
+        "combat": null,
+        "round": null,
+        "time": 6,
+        "turn": null,
+        "combatant": null,
+        "initiative": null
+      },
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!FFVf1dIiikGJ2DTn.vqByPIa8P8ZOOJG5"
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "FFVf1dIiikGJ2DTn",
+  "folder": "fvaX0IWNozwqEOTP",
+  "sort": 0,
+  "_key": "!items!FFVf1dIiikGJ2DTn"
+}

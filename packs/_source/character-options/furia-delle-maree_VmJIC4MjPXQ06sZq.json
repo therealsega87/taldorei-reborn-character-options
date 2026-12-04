@@ -1,0 +1,498 @@
+{
+  "name": "Incanalare Divinità: Furia delle Maree",
+  "type": "feat",
+  "img": "icons/magic/water/wave-water-explosion.webp",
+  "system": {
+    "description": {
+      "value": "<p><em>Giuramento del Mare Aperto, 3° livello — Incanalare Divinità</em></p><p>Come azione bonus, incanali la potente forza delle onde per rafforzare i tuoi attacchi per 1 minuto. Una volta per turno, per la durata, quando colpisci una creatura con un attacco con arma, puoi scegliere di spingerla di 3 metri (10 piedi) lontano da te. Se viene spinta contro un ostacolo o un'altra creatura, il bersaglio subisce danni contundenti pari al tuo modificatore di Carisma.</p><hr><p><strong>Automazione.</strong> L'activity spende un uso di Incanalare Divinità e ti mette <em>Furia delle Maree</em> (1 minuto). Quando colpisci con un attacco con arma (mischia o distanza; non i colpi senz'armi né gli incantesimi) ti chiede «Spingi di 3 m?», una volta per turno in combattimento. La spinta va in linea retta lontano da te (sulla griglia, nella più vicina delle 8 direzioni) con un solo spostamento forzato. Se una delle due caselle è occupata da una creatura o c'è un muro, il bersaglio si ferma all'ultima casella libera (anche subito) e subisce <em>Urto contro un ostacolo</em> (contundenti pari al Carisma). Se un altro effetto annulla lo spostamento (per esempio Spirito della Montagna di un Juggernaut in Ira) non c'è urto.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "type": {
+      "value": "class",
+      "subtype": "channelDivinity"
+    },
+    "prerequisites": {
+      "level": 3,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Paladino (Giuramento del Mare Aperto)",
+    "activities": {
+      "furiaMareeAttiva": {
+        "type": "utility",
+        "name": "Furia delle Maree",
+        "_id": "furiaMareeAttiva",
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "channel-divinity",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "La forza delle onde scorre nelle tue armi."
+        },
+        "duration": {
+          "units": "minute",
+          "value": "1",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "furiaMareeEff001",
+            "level": {},
+            "uuid": null
+          }
+        ],
+        "range": {
+          "units": "self",
+          "value": "",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "count": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 0,
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "furia-delle-maree",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      },
+      "furiaMareeUrto01": {
+        "type": "damage",
+        "_id": "furiaMareeUrto01",
+        "name": "Urto contro un ostacolo",
+        "img": "icons/magic/water/wave-water-explosion.webp",
+        "sort": 1,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "La creatura spinta urta un ostacolo o un'altra creatura"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Le onde la schiantano contro l'ostacolo."
+        },
+        "duration": {
+          "units": "inst",
+          "value": "",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "range": {
+          "units": "any",
+          "value": "",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "count": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "1",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "damage": {
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "custom": {
+                "enabled": true,
+                "formula": "@abilities.cha.mod"
+              },
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "bludgeoning"
+              ],
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              },
+              "modifiers": []
+            }
+          ]
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": true,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "furia-urto",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        }
+      }
+    },
+    "enchant": {},
+    "identifier": "fury-of-the-tides",
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "furiaMareeEff001",
+      "name": "Furia delle Maree",
+      "img": "icons/magic/water/wave-water-explosion.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "origin": null,
+      "system": {
+        "changes": [],
+        "rider": {
+          "statuses": []
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Una volta per turno, quando colpisci una creatura con un attacco con arma, puoi spingerla di 3 m lontano da te. Se urta un ostacolo o un'altra creatura subisce danni contundenti pari al tuo modificatore di Carisma.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "start": null,
+      "showIcon": 1,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "showIcon": false
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "embeddedMacros": [
+            {
+              "name": "Furia - Spinta",
+              "event": "roll",
+              "pass": "actorRollFinished",
+              "macros": [
+                {
+                  "macro": "// Furia delle Maree (Fury of the Tides) — PUSH\n// Event: roll | Pass: actorRollFinished   (document = the «Furia delle Maree» effect on the paladin)\n// Once per turn, when you hit a creature with a weapon attack (melee or ranged): «Push 3 m?».\n// Before moving, check the two squares in a straight line away from you (creatures and walls): the target lands on the last\n// unoccupied square with a SINGLE forced movement (CAT displace, like Thunderous Blows: Spirit of the Mountain sees it\n// only once and can cancel it). If one of the two squares was blocked the target collides: bludgeoning damage equal to\n// your Charisma modifier (activity «Urto contro un ostacolo»), even if it didn't move at all.\n// If the movement is cancelled by another effect (e.g. Spirit of the Mountain) there is no collision.\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Mare Aperto | animazione non riprodotta', error); }\n};\nconst a = workflow.activity;\nif (a?.type !== 'attack' || a.attack?.type?.classification !== 'weapon') return;\nif (!workflow.hitTargets?.size) return;\nconst me = workflow.token?.document ?? actorUtils.getFirstToken(actor);\nconst target = [...workflow.hitTargets][0]?.document;\nif (!me || !target?.actor || target === me) return;\nconst combat = game.combat;\nconst stamp = combat?.started && paladinInCombat() ? `${combat.id}:${combat.round}:${combat.turn}` : null;\nfunction paladinInCombat() { return !!combat?.combatants.some(c => c.actorId === actor.id || c.tokenId === me.id); }\nif (stamp && document.flags?.world?.furiaTurno === stamp) return;            // already used this turn\nconst item = actorUtils.getItemByIdentifier(actor, 'fury-of-the-tides');\nconst impact = item?.system.activities.find(x => x.identifier === 'furia-urto');\nconst yes = await dialogUtils.confirm('Furia delle Maree', `<p>Spingi <strong>${dialogUtils.getTokenName(target)}</strong> di 3 m lontano da te?</p>`);\nif (!yes) return;\nif (stamp) await documentUtils.update(document, {'flags.world.furiaTurno': stamp});\n\n// --- Path: two squares in a straight line away from the paladin ---\nconst scene = target.parent, grid = scene.grid;\nconst level = scene.levels?.get(target.level);\nconst c0 = target.getCenterPoint(), cs = me.getCenterPoint();\nconst angle = Math.toDegrees(Math.atan2(c0.y - cs.y, c0.x - cs.x));\nconst oct = Math.toRadians(Math.round(angle / 45) * 45);              // nearest of the grid's 8 directions\nconst dir = {x: Math.round(Math.cos(oct)), y: Math.round(Math.sin(oct))};\nconst occupied = pos => {\n    const rect = new PIXI.Rectangle(pos.x, pos.y, target.width * grid.size, target.height * grid.size).pad(-1);\n    return scene.tokens.some(o => o !== target && !o.hidden && rect.intersects(new PIXI.Rectangle(o.x, o.y, o.width * grid.size, o.height * grid.size)));\n};\nlet last = {x: target.x, y: target.y}, free = 0, blockedBy = null;\nfor (let step = 1; step <= 2; step++) {\n    // Square grid: one square per step in the 8 directions (also diagonally 3 m = 2 squares); other grids: by distance\n    const pos = grid.isSquare\n        ? {x: target.x + step * dir.x * grid.size, y: target.y + step * dir.y * grid.size}\n        : target.getSnappedPosition(grid.getTranslatedPoint({x: target.x, y: target.y}, angle, step * grid.distance));\n    if (pos.x === last.x && pos.y === last.y) continue;\n    const from = target.getCenterPoint(last), to = target.getCenterPoint(pos);\n    if (CONFIG.Canvas.polygonBackends.move.testCollision(from, to, {type: 'move', mode: 'any', level})) { blockedBy = 'un muro'; break; }\n    if (occupied(pos)) { blockedBy = 'una creatura'; break; }\n    last = pos; free++;\n}\n\n// --- Single move, with the wave starting when the target moves ---\nconst sfx = path => ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => { try { return Sequencer.Database.entryExists(p); } catch { return false; } });\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();\nconst animation = fxOn ? {macros: {preAnimation: tok => {\n    const seq = new Sequence().effect().file('jb2a.liquid.splash_side.blue').atLocation(me).stretchTo(tok);\n    const f = sfx('psfx.weapon-swooshes.heavy.v1.group01'); if (f) seq.sound().file(f).volume(0.6);\n    seq.play();\n}}} : undefined;\nlet cancelled = false;\nif (free > 0) {\n    const start = {x: target.x, y: target.y};\n    await tokenUtils.displaceToken(target, {sourceToken: me, destination: {x: last.x, y: last.y, elevation: target.elevation}, range: 10, animation});\n    // If the GM is moving (target not yours) the position arrives a moment later: wait up to 1.5 s, then the end of the animation\n    for (let i = 0; i < 15 && target.x === start.x && target.y === start.y; i++) await genericUtils.sleep(100);\n    await target.object?.movementAnimationPromise;\n    cancelled = target.x === start.x && target.y === start.y;\n} else if (fxOn) {\n    animation.macros.preAnimation(target);\n}\nif (cancelled) return genericUtils.notify(`Furia delle Maree: ${dialogUtils.getTokenName(target)} non si è mosso (spinta annullata da un altro effetto).`, {type: 'info', localize: false});\nif (!blockedBy) return;\n\n// --- Collision: one of the two squares was blocked ---\nawait tdrFx(seq => seq.effect().file('jb2a.impact.water.02.blue').atLocation(target).scaleToObject(1.5), 'psfx.impacts.bludgeoning.v1');\nif (impact) await workflowUtils.syntheticActivityRoll(impact, [target]);\n",
+                  "priority": 50
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!VmJIC4MjPXQ06sZq.furiaMareeEff001"
+    }
+  ],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Furia - Attivazione",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// Furia delle Maree (Fury of the Tides) — ACTIVATION (animation + sound)\n// Event: roll | Pass: itemRollFinished\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Mare Aperto | animazione non riprodotta', error); }\n};\nif (workflow.activity?.identifier !== 'furia-delle-maree') return;\nconst me = workflow.token?.document ?? actorUtils.getFirstToken(actor);\nif (me) tdrFx(seq => seq.effect().file('jb2a.aura_themed.01.outward.complete.cold.01.blue').atLocation(me).scaleToObject(2.2).fadeOut(400), 'psfx.conditions.boon.002.01');\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "VmJIC4MjPXQ06sZq",
+  "folder": "nfoRA3Cu4wWQGsyJ",
+  "sort": 0,
+  "_key": "!items!VmJIC4MjPXQ06sZq"
+}

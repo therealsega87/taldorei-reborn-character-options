@@ -1,0 +1,490 @@
+{
+  "name": "Contaminare la Terra",
+  "type": "feat",
+  "img": "icons/magic/nature/plant-vines-skull-green.webp",
+  "system": {
+    "activities": {
+      "aM4a6NicLuTRhl8M": {
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "La terra annerisce e marcisce sotto i piedi dei nemici."
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "units": "ft",
+          "value": "60",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "circle",
+            "size": "@scale.circle-of-the-blighted.defile-radius",
+            "count": "",
+            "width": "",
+            "height": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "enemy",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "none",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "contaminare-la-terra",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Contaminare la Terra",
+        "_id": "aM4a6NicLuTRhl8M",
+        "img": null,
+        "behaviors": [
+          {
+            "_id": "dgTerrenoDiffic1",
+            "type": "difficultTerrain",
+            "name": "Terreno difficile per i nemici",
+            "config": {
+              "types": []
+            },
+            "level": {
+              "min": null,
+              "max": null
+            }
+          }
+        ],
+        "flags": {
+          "cat": {
+            "placed": {
+              "region": {
+                "embeddedMacros": [
+                  {
+                    "name": "Contaminare - Danno extra",
+                    "event": "roll",
+                    "pass": "targetDamageBonuses",
+                    "macros": [
+                      {
+                        "macro": "// Contaminare la Terra (Contaminate the Land) — EXTRA NECROTIC DAMAGE\n// Event: roll | Pass: targetDamageBonuses   (REGION macro: CAT copies it from the activity when the area is placed;\n// fires for each creature inside the region about to take damage)\n// The first time in a turn that a creature in the area takes damage from an attack or a spell,\n// also takes the Contaminare la Terra die as necrotic damage (resistances and immunities applied).\n// Flying creatures (elevation > 0) are not affected.\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (!ditem || !targetToken || !(ditem.totalDamage > 0)) return;\nconst isAttack = workflow.activity?.type === 'attack';\nconst isSpell = workflow.item?.type === 'spell';\nif (!isAttack && !isSpell) return;\nif ((targetToken.elevation ?? 0) > 0) return;\n// A missed attack doesn't count, even if damage was rolled anyway\nif (workflow.activity?.hasAttack && ![...(workflow.hitTargets ?? [])].some(t => (t.document ?? t) === targetToken)) return;\nconst source = regionUtils.getActivity(document);\nconst druid = source?.actor;\nif (!druid) return;\nconst combatData = tokenUtils.getCombatData(targetToken);\nconst stamps = document.flags.cat?.defileStamps ?? [];\nif (combatData.inCombat && combatUtils.isStampedThisTurn(stamps, targetToken.id, combatData)) return;\nconst die = druid.system.scale?.['circle-of-the-blighted']?.['defile-die'];\nconst formula = die?.formula ?? (die ? String(die) : '1d4');\nconst roll = await new Roll(`${formula}[necrotic]`).evaluate();\nawait roll.toMessage({speaker: ChatMessage.getSpeaker({actor: druid}), flavor: `${source.item.name}: ${targetToken.name} subisce danni necrotici extra`});\nworkflowUtils.modifyDamageAppliedFlat(ditem, roll.total, {type: 'necrotic', multiplier: 'auto'});\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();   // animations: Sequencer + JB2A, not disabled in CAT\ntdrSfx('psfx.cantrips.poison-spray.v1');\nif (fxOn) new Sequence().effect().file('jb2a.markers.poison.dark_green.01').atLocation(targetToken).scaleToObject(1.2).duration(2200).fadeOut(500).play();\nif (combatData.inCombat) await documentUtils.update(document, {'flags.cat.defileStamps': combatUtils.addTurnStamp(stamps, targetToken.id, combatData)});\n",
+                        "priority": 50
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Contaminare - Semi d'Ombra",
+                    "event": "roll",
+                    "pass": "targetOnHit",
+                    "macros": [
+                      {
+                        "macro": "// Richiamo dei Semi d'Ombra (Call of Shadowseeds) — TRIGGER (macro of the Contaminare la Terra region)\n// Event: roll | Pass: targetOnHit   (end of the roll, damage already applied; once per creature inside the area)\n// \"document\" = the Contaminare la Terra region; \"workflow\" = the roll that dealt damage.\n// Asks the druid's player (6th level or higher) whether to use the reaction; if accepted, starts the activity\n// \"Richiamo dei Semi d'Ombra\" (Call of Shadowseeds) on their client, with the damaged creature as target.\nif (typeof workflow === 'undefined' || !workflow?.damageList?.length) return;\nconst source = regionUtils.getActivity(document);\nconst druid = source?.actor;\nif (!druid) return;\nconst item = druid.items.find(i => i.system.identifier === 'call-of-the-shadowseeds');\nif (!item || !(item.system.uses?.value > 0)) return;\n\n// A single prompt per roll, even if several creatures in the area take damage\nconst key = `shadowseeds-${druid.id}`;\nif (workflowUtils.getWorkflowProperty(workflow, key)) return;\nworkflowUtils.setWorkflowProperty(workflow, key, true);\n\nif (druid.inCombat && MidiQOL.hasUsedReaction(druid)) return;\nif (MidiQOL.checkIncapacitated?.(druid, false, false)) return;\nconst activity = item.system.activities.find(a => a.identifier === 'richiamo-semi-ombra');\nif (!activity) return;\n\n// Creatures inside THIS area that actually lost hit points (not undead or constructs, not flying)\nconst scene = document.parent;\nconst targetDocs = [...workflow.targets].map(t => t.document ?? t);\nconst hitDocs = [...(workflow.hitTargets ?? [])].map(t => t.document ?? t);\nconst candidates = [];\nfor (const d of workflow.damageList) {\n    const dealt = Math.max((d.hpDamage ?? 0) + (d.tempDamage ?? 0),\n        ((d.oldHP ?? 0) - (d.newHP ?? 0)) + ((d.oldTempHP ?? 0) - (d.newTempHP ?? 0)), 0);\n    if (!(dealt > 0)) continue;\n    const tok = (d.tokenUuid && fromUuidSync(d.tokenUuid))\n        || targetDocs.find(t => t.actor?.uuid === d.actorUuid || t.actor?.id === d.actorId);\n    if (!tok?.actor || tok.parent !== scene || candidates.includes(tok)) continue;\n    if (!tok.regions?.has(document)) continue;\n    if ((tok.elevation ?? 0) > 0) continue;\n    if (workflow.activity?.hasAttack && !hitDocs.includes(tok)) continue;     // missed attack: nothing\n    if (['undead', 'construct'].includes(tok.actor.system.details?.type?.value)) continue;\n    candidates.push(tok);\n}\nif (!candidates.length) return;\n\nconst userId = queryUtils.firstOwner(druid, true);\nconst uses = item.system.uses.value;\n// Doesn't block the roll: the prompt to the druid runs in parallel\n(async () => {\n    try {\n        const buttons = [...candidates.map(t => [`Vicino a ${dialogUtils.getTokenName(t)}`, t.uuid]), ['No', 'none']];\n        const choice = await dialogUtils.buttonDialog(item.name,\n            `<p>Una creatura ha subito danni nella tua area di Contaminare la Terra.</p><p>Usi la reazione per evocare un virgulto della rovina? (usi rimasti: ${uses})</p>`,\n            buttons, {userId});\n        if (!choice || choice === 'none') return;\n        const chosen = fromUuidSync(choice);\n        if (!chosen) return;\n        await workflowUtils.completeActivityUse(activity, [chosen], {userId});\n    } catch (error) {\n        console.error('Richiamo dei Semi d\\'Ombra |', error);\n    }\n})();\n",
+                        "priority": 50
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Contaminare - Zona (comparsa)",
+                    "event": "region",
+                    "pass": "created",
+                    "macros": [
+                      {
+                        "macro": "// Contaminare la Terra (Contaminate the Land) — VISIBLE AREA (blackened brambles and roots)\n// Region macro: Event: region | Pass: created / moved / deleted\n// The animation follows the region: appears when placed, moves with it, disappears when it ends.\n// Size = actual diameter of the region (3 m, 6 m from 10th level).\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (!animationUtils.sequencerCheck()) return;\nconst name = `rovina-zona-${document.id}`;\nconst deleted = typeof document.parent?.regions?.get === 'function' && !document.parent.regions.get(document.id);\nif (Sequencer.EffectManager.getEffects({name}).length) await Sequencer.EffectManager.endEffects({name});\nif (deleted || !animationUtils.jb2aCheck()) return;\nconst shape = document.shapes?.[0];\nif (!shape) return;\nconst grid = document.parent.grid;\nconst center = ('x' in shape && shape.type !== 'polygon') ? {x: shape.x, y: shape.y} : regionUtils.getArea(document);\nconst radiusPx = shape.radius ?? Math.max(shape.radiusX ?? 0, shape.radiusY ?? 0, (shape.width ?? 0) / 2);\nif (!radiusPx) return;\n// Sequencer: with gridUnits the size is in SQUARES (1 = one square), not in feet\nconst radiusSq = radiusPx / grid.size;\ntdrSfx('psfx.casting.earth.001');\nconst fx = new Sequence().effect().file('jb2a.entangle.02.loop.02.green').atLocation(center)\n    .size(2 * radiusSq, {gridUnits: true}).belowTokens().opacity(0.85)\n    .filter('ColorMatrix', {saturate: -0.6, brightness: 0.55});\n// Circular mask as large as the region: the animation stays inside the area\nif (shape.type === 'circle' || shape.radius) fx.shape('circle', {radius: radiusSq, gridUnits: true, isMask: true});\n// Bound to the region: if the region is deleted (duration over, by hand), the animation ends anyway\nfx.tieToDocuments(document).persist().name(name);\nawait fx.play();\n",
+                        "priority": 50
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Contaminare - Zona (spostamento)",
+                    "event": "region",
+                    "pass": "moved",
+                    "macros": [
+                      {
+                        "macro": "// Contaminare la Terra (Contaminate the Land) — VISIBLE AREA (blackened brambles and roots)\n// Region macro: Event: region | Pass: created / moved / deleted\n// The animation follows the region: appears when placed, moves with it, disappears when it ends.\n// Size = actual diameter of the region (3 m, 6 m from 10th level).\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (!animationUtils.sequencerCheck()) return;\nconst name = `rovina-zona-${document.id}`;\nconst deleted = typeof document.parent?.regions?.get === 'function' && !document.parent.regions.get(document.id);\nif (Sequencer.EffectManager.getEffects({name}).length) await Sequencer.EffectManager.endEffects({name});\nif (deleted || !animationUtils.jb2aCheck()) return;\nconst shape = document.shapes?.[0];\nif (!shape) return;\nconst grid = document.parent.grid;\nconst center = ('x' in shape && shape.type !== 'polygon') ? {x: shape.x, y: shape.y} : regionUtils.getArea(document);\nconst radiusPx = shape.radius ?? Math.max(shape.radiusX ?? 0, shape.radiusY ?? 0, (shape.width ?? 0) / 2);\nif (!radiusPx) return;\n// Sequencer: with gridUnits the size is in SQUARES (1 = one square), not in feet\nconst radiusSq = radiusPx / grid.size;\ntdrSfx('psfx.casting.earth.001');\nconst fx = new Sequence().effect().file('jb2a.entangle.02.loop.02.green').atLocation(center)\n    .size(2 * radiusSq, {gridUnits: true}).belowTokens().opacity(0.85)\n    .filter('ColorMatrix', {saturate: -0.6, brightness: 0.55});\n// Circular mask as large as the region: the animation stays inside the area\nif (shape.type === 'circle' || shape.radius) fx.shape('circle', {radius: radiusSq, gridUnits: true, isMask: true});\n// Bound to the region: if the region is deleted (duration over, by hand), the animation ends anyway\nfx.tieToDocuments(document).persist().name(name);\nawait fx.play();\n",
+                        "priority": 50
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Contaminare - Zona (fine)",
+                    "event": "region",
+                    "pass": "deleted",
+                    "macros": [
+                      {
+                        "macro": "// Contaminare la Terra (Contaminate the Land) — VISIBLE AREA (blackened brambles and roots)\n// Region macro: Event: region | Pass: created / moved / deleted\n// The animation follows the region: appears when placed, moves with it, disappears when it ends.\n// Size = actual diameter of the region (3 m, 6 m from 10th level).\nif (!animationUtils.sequencerCheck()) return;\nconst name = `rovina-zona-${document.id}`;\nconst deleted = typeof document.parent?.regions?.get === 'function' && !document.parent.regions.get(document.id);\nif (Sequencer.EffectManager.getEffects({name}).length) await Sequencer.EffectManager.endEffects({name});\nif (deleted || !animationUtils.jb2aCheck()) return;\nconst shape = document.shapes?.[0];\nif (!shape) return;\nconst grid = document.parent.grid;\nconst center = ('x' in shape && shape.type !== 'polygon') ? {x: shape.x, y: shape.y} : regionUtils.getArea(document);\nconst radiusPx = shape.radius ?? Math.max(shape.radiusX ?? 0, shape.radiusY ?? 0, (shape.width ?? 0) / 2);\nif (!radiusPx) return;\n// Sequencer: with gridUnits the size is in SQUARES (1 = one square), not in feet\nconst radiusSq = radiusPx / grid.size;\nconst fx = new Sequence().effect().file('jb2a.entangle.02.loop.02.green').atLocation(center)\n    .size(2 * radiusSq, {gridUnits: true}).belowTokens().opacity(0.85)\n    .filter('ColorMatrix', {saturate: -0.6, brightness: 0.55});\n// Circular mask as large as the region: the animation stays inside the area\nif (shape.type === 'circle' || shape.radius) fx.shape('circle', {radius: radiusSq, gridUnits: true, isMask: true});\n// Bound to the region: if the region is deleted (duration over, by hand), the animation ends anyway\nfx.tieToDocuments(document).persist().name(name);\nawait fx.play();\n",
+                        "priority": 50
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      },
+      "dgSpostaCorruz01": {
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "La corruzione striscia verso un nuovo punto."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "units": "spec",
+          "special": "Nuovo centro entro 9 m dal centro attuale",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "count": "",
+            "width": "",
+            "height": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "none",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "sposta-corruzione",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Sposta la corruzione",
+        "_id": "dgSpostaCorruz01",
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Circolo della Rovina, 3° livello</em></p><p>Come azione bonus corrompi una porzione di terreno o una distesa d'acqua in un raggio di 3 metri (10 piedi) centrato su un punto entro 18 metri (60 piedi) da te. La corruzione dura 1 minuto. L'area corrotta è terreno difficile per le creature ostili a te. Inoltre, quando una creatura nell'area subisce danni da un attacco o da un incantesimo per la prima volta in un turno, subisce 1d4 danni necrotici extra. Come azione bonus puoi spostare la corruzione fino a 9 metri (30 piedi). Le creature in volo non sono influenzate dalla corruzione.</p><p>Il raggio diventa 6 metri (20 piedi) al 10° livello; il danno extra diventa 1d6 al 10° livello e 1d8 al 14°.</p><p>Una volta usato questo privilegio, non puoi usarlo di nuovo finché non completi un riposo breve o lungo.</p><hr><p><strong>Automazione.</strong> <em>Contaminare la Terra</em> piazza l'area: è terreno difficile solo per i nemici (nativo di dnd5e). Quando una creatura dentro l'area (alleati compresi) subisce danni da un attacco o da un incantesimo, la prima volta nel turno subisce il dado extra in danni necrotici, con il tiro in chat; chi ha elevazione maggiore di 0 è in volo e non ne risente. <em>Sposta la corruzione</em> mostra un mirino grande quanto l'area e il cerchio dei 9 m attorno al centro attuale: verde se la posizione è valida, rosso se è troppo lontana (il clic viene rifiutato). Clic sinistro per spostare, destro per annullare.</p>",
+      "chat": ""
+    },
+    "identifier": "defile-ground",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 3
+    },
+    "properties": [],
+    "requirements": "Druid",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Contaminare - Sposta la corruzione",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// Contaminare la Terra (Contaminate the Land) — MOVE THE CORRUPTION\n// Event: roll | Pass: itemRollFinished\n// Shows a crosshair as large as the area, with the 9 m (30 ft) circle around the current center:\n// green = valid position, red = too far (the click is refused). Left click confirms, right click cancels.\nif (workflow.activity?.identifier !== 'sposta-corruzione') return;\nconst scene = workflow.token?.document?.parent ?? canvas.scene;\nconst defile = scene.regions.find(r => {\n    const source = regionUtils.getActivity(r);\n    return source?.identifier === 'contaminare-la-terra' && source.item?.uuid === workflow.item.uuid;\n});\nconst warn = text => genericUtils.notify(`${workflow.item.name}: ${text}`, {type: 'warn', localize: false});\nif (!defile) return warn('non c\\'è un\\'area contaminata da spostare.');\nconst token = workflow.token?.document ?? actorUtils.getFirstToken(actor);\nif (!token) return warn('serve il token del druido sulla scena.');\nconst shape = defile.shapes[0];\n// Exact center of the shape (getArea uses the polygon edges and introduces accumulating decimals)\nconst from = (shape && 'x' in shape && shape.type !== 'polygon') ? {x: shape.x, y: shape.y} : regionUtils.getArea(defile);\nconst radiusFt = shape?.radius ? shape.radius / scene.grid.size * scene.grid.distance : 10;\n// Same grid as the current center: square center (1) or vertex (-1)\nconst snapped = canvas.grid.getSnappedPoint(from, {mode: CONST.GRID_SNAPPING_MODES.CENTER});\nconst resolution = Math.hypot(snapped.x - from.x, snapped.y - from.y) < 1 ? 1 : -1;\nconst result = await crosshairUtils.aimCrosshair({\n    token,\n    centerpoint: {x: from.x, y: from.y},\n    maxRange: 30,\n    checkOverlap: false,\n    ignoreWalls: true,\n    crosshairsConfig: {size: radiusFt, icon: workflow.item.img, resolution, anchorTopLeft: false, fillAlpha: 0.2, drawOutline: true}\n});\nif (!result || result.cancelled) return;\nconst to = {x: result.x, y: result.y};\nconst distance = canvas.grid.measurePath([from, to]).distance;\nif (distance > 30) return warn(`il nuovo punto è a ${Math.round(distance)} ft: puoi spostare l'area al massimo di 30 ft.`);\nconst dx = to.x - from.x, dy = to.y - from.y;\nif (!dx && !dy) return;\nconst shapes = defile.toObject().shapes.map(s => {\n    const moved = {...s};\n    if ('x' in moved) moved.x += dx;\n    if ('y' in moved) moved.y += dy;\n    if (Array.isArray(moved.points)) moved.points = moved.points.map((value, i) => value + (i % 2 ? dy : dx));\n    return moved;\n});\nawait documentUtils.update(defile, {shapes});\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "eh2qBrumSTR6BYKx",
+  "folder": "XJSn9hWohhAeuF3S",
+  "sort": 0,
+  "_key": "!items!eh2qBrumSTR6BYKx"
+}

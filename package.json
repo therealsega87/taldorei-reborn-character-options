@@ -1,0 +1,13 @@
+{
+  "name": "taldorei-reborn-character-options",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pack": "node tools/pack.mjs",
+    "bump": "node tools/bump.mjs",
+    "unpack": "node tools/unpack.mjs"
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "^1.1.0"
+  }
+}

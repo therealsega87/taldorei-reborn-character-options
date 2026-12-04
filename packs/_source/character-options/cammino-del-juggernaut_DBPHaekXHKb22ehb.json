@@ -1,0 +1,174 @@
+{
+  "name": "Cammino del Juggernaut",
+  "type": "subclass",
+  "img": "modules/taldorei-reborn-character-options/assets/subclasses/barbaro-juggernaut.webp",
+  "system": {
+    "advancement": {
+      "QFBt9zfaMufzvL3a": {
+        "type": "ItemGrant",
+        "_id": "QFBt9zfaMufzvL3a",
+        "configuration": {
+          "items": [
+            {
+              "optional": false,
+              "sort": 0,
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.c70hnMfVD9T1XWms"
+            },
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.ieY1cCauSLEvdwqo",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 3,
+        "hint": "",
+        "name": "Subclass Features",
+        "flags": {}
+      },
+      "8cV3PvzHoi6ncCIA": {
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "optional": false,
+              "sort": 0,
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.y6lc4PgizjvdE8xc"
+            },
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.FFVf1dIiikGJ2DTn",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 6,
+        "hint": "",
+        "_id": "8cV3PvzHoi6ncCIA",
+        "name": "Subclass Features",
+        "flags": {}
+      },
+      "fTAKoJjkVSH5wnZd": {
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.PHb5HmPPc5NIpzz0",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 10,
+        "hint": "",
+        "_id": "fTAKoJjkVSH5wnZd",
+        "name": "Subclass Features",
+        "flags": {}
+      },
+      "0q5eYpwwkq5BggbE": {
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "optional": false,
+              "sort": 0,
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.U4SuSOIagSp6BMV0"
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 14,
+        "hint": "",
+        "_id": "0q5eYpwwkq5BggbE",
+        "name": "Subclass Features",
+        "flags": {}
+      },
+      "eM6pmipKvoFL8bhw": {
+        "name": "Thunderous Blows",
+        "type": "ScaleValue",
+        "_id": "eM6pmipKvoFL8bhw",
+        "configuration": {
+          "identifier": "thunderous-blows",
+          "type": "distance",
+          "distance": {
+            "units": ""
+          },
+          "scale": {
+            "3": {
+              "value": 5
+            },
+            "10": {
+              "value": 10
+            }
+          }
+        },
+        "flags": {},
+        "value": {},
+        "hint": "",
+        "img": "icons/magic/sonic/explosion-shock-sound-wave.webp"
+      }
+    },
+    "description": {
+      "value": "<p>I barbari che seguono il Cammino del Juggernaut sono così risoluti che nessuno può fermarli, e brandiscono le armi con tale forza che chiunque si opponga a loro viene scagliato via. Nella potenza come nello spirito, i juggernaut sono al tempo stesso oggetto inamovibile e forza inarrestabile.</p><p>I barbari juggernaut si trovano in tutto il Tal'Dorei e sono comuni tra i guerrieri goliath della mandria di <em>Rivermaw</em>, che vaga per le <em>Dividing Plains</em>. Alcuni nani e sopravvissuti delle <em>Cliffkeep Mountains</em> adottano questo stile di combattimento come naturale estensione della loro tenacia. E non pochi saldi juggernaut provengono dalle giungle della <em>Rifenmist Peninsula</em>, dopo essersi scrollati di dosso il giogo oppressivo dell'<em>Iron Authority</em>.</p><h3>Privilegi del cammino</h3><ul><li><strong>3° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.ieY1cCauSLEvdwqo]{Colpi Tonanti}, @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.c70hnMfVD9T1XWms]{Spirito della Montagna}</li><li><strong>6° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.FFVf1dIiikGJ2DTn]{Potenza Distruttiva}, @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.y6lc4PgizjvdE8xc]{Postura Risoluta}</li><li><strong>10° livello:</strong> Colpi Tonanti (spinta fino a 3 metri), @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.PHb5HmPPc5NIpzz0]{Colpo dell'Uragano}</li><li><strong>14° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.U4SuSOIagSp6BMV0]{Inarrestabile}</li></ul>",
+      "chat": ""
+    },
+    "identifier": "juggernaut-path",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "classIdentifier": "barbarian",
+    "spellcasting": {
+      "progression": "none",
+      "preparation": {
+        "formula": ""
+      },
+      "ability": ""
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "cat": {
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "DBPHaekXHKb22ehb",
+  "folder": "CKPcnyPooXWc53hW",
+  "sort": 0,
+  "_key": "!items!DBPHaekXHKb22ehb"
+}

@@ -1,0 +1,257 @@
+{
+  "name": "Colpi Tonanti",
+  "type": "feat",
+  "img": "icons/magic/sonic/explosion-shock-sound-wave.webp",
+  "system": {
+    "activities": {
+      "XtxUVeOafbBehjAp": {
+        "type": "save",
+        "name": "Resistere alla Spinta",
+        "_id": "XtxUVeOafbBehjAp",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": false,
+          "condition": ""
+        },
+        "behaviors": [],
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "expiry": null,
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {
+          "dnd5e": {
+            "riders": {
+              "activity": false
+            }
+          },
+          "cat": {
+            "hidden": true
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "stationary": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "1",
+            "special": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "damage": {
+          "onSave": "half",
+          "critical": {
+            "allow": false
+          },
+          "parts": []
+        },
+        "save": {
+          "ability": [
+            "str"
+          ],
+          "dc": {
+            "calculation": "str",
+            "formula": ""
+          },
+          "visible": true,
+          "bonus": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "thunderous-blows-save",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "targetMustBeSeen": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true,
+        "friendlySave": "default"
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Cammino del Juggernaut, 3° livello</em></p><p>Quando scegli questo cammino al 3° livello, la tua ira ti infonde la forza di farti strada tra i nemici a spallate e colpi devastanti, facendo di ogni campo di battaglia il tuo dominio. Quando colpisci una creatura con un attacco in mischia mentre sei in ira, puoi spingerla fino a 1,5 metri (5 piedi) lontano da te, in una direzione a tua scelta. Una creatura di taglia Enorme o superiore effettua un tiro salvezza su Forza con CD pari a 8 + il tuo bonus di competenza + il tuo modificatore di Forza; se lo supera, non viene spinta.</p><p>Dal 10° livello puoi spingere la creatura fino a 3 metri (10 piedi).</p><p><strong>Movimento forzato.</strong> Il movimento forzato, come la spinta di Colpi Tonanti, non provoca attacchi di opportunità.</p><hr><p><strong>Automazione.</strong> Dopo ogni attacco in mischia che colpisce mentre sei in Ira, ti viene chiesto se spingere il bersaglio. Scegli la casella sulla mappa: sono valide solo caselle libere, entro la distanza, più lontane da te e senza muri in mezzo (tasto destro o Esc per annullare). Contro creature Enormi o più grandi parte prima <em>Resistere alla Spinta</em>. La distanza (1,5 m o 3 m) viene dallo Scale Value della sottoclasse. Una spinta effettiva di almeno 1,5 m attiva Colpo dell'Uragano dal 10° livello.</p>",
+      "chat": ""
+    },
+    "identifier": "thunderous-blows",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 3
+    },
+    "properties": [],
+    "requirements": "Barbarian",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "dae": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Thunderous Blows",
+          "event": "roll",
+          "pass": "actorRollFinished",
+          "macros": [
+            {
+              "macro": "// Colpi Tonanti (Thunderous Blows) — Path of the Juggernaut (lvl 3 / 10)\n// Event: roll | Pass: actorRollFinished\n// NB: \"document\" = this item; \"item\" = the weapon used in the attack.\n// After each push of at least 5 ft fires the CAT event \"thunderousPush\" (used by Hurricane Strike).\n\nif (!workflow.hitTargets.size) return;\nif (!workflowUtils.isAttackType(workflow, 'meleeAttack')) return;\n\n// Must be raging\nconst rage = actorUtils.getEffects(actor).find(e => e.active\n    && (documentUtils.getIdentifier(e) === 'rage' || e.parent?.system?.identifier === 'rage'));\nif (!rage) return;\n\nconst sourceToken = workflow.token?.document;\nif (!sourceToken) return;\n\n// Maximum distance from the \"thunderous-blows\" Scale Value (5 ft, 10 ft from lvl 10)\nconst scales = actor.getRollData().scale ?? {};\nconst scale = Object.values(scales).find(s => s?.['thunderous-blows'])?.['thunderous-blows'];\nconst maxDistance = Number(scale?.value) || 5;\n\nconst saveActivity = itemUtils.getActivityByIdentifier(document, 'thunderous-blows-save')\n    ?? document.system.activities.find(a => a.type === 'save');\nconst hugeSize = CONFIG.DND5E.actorSizes.huge.numerical;\n\n// --- Animations and sounds (JB2A + PSFX via Sequencer) ---\n// They run only if Sequencer and JB2A are active and CAT animations are not disabled.\n// The sound is looked up in the Sequencer database (free \"psfx\" or Patreon version): skipped if missing.\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();\nconst sfxSpaces = fxOn ? [...new Set(['psfx', 'psfx-patreon',\n    ...game.modules.filter(m => m.active && /psfx/i.test(m.id)).map(m => m.id),\n    ...Object.keys(Sequencer.Database.entries ?? {}).filter(k => /psfx/i.test(k))])] : [];\nconst sfx = path => sfxSpaces.map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\nconst addSound = (seq, path, volume, delay = 0) => { const file = sfx(path); if (file) seq.sound().file(file).volume(volume).delay(delay); return seq; };\nconst grey = {saturate: -1, brightness: 0.9};\n\n// Push: shockwave and dust in the push direction; on arrival, dust at the feet\nconst pushAnimation = fxOn ? {macros: {\n    preAnimation: (tok, {destination: dest}) => {\n        const to = tok.getCenterPoint({x: dest.x, y: dest.y});\n        const seq = new Sequence()\n            .effect().file('jb2a.side_impact.part.shockwave.blue').atLocation(tok).rotateTowards(to).scaleToObject(2).filter('ColorMatrix', grey)\n            .effect().file('jb2a.smoke.puff.side.grey').atLocation(tok).rotateTowards(to).scaleToObject(1.4).delay(150);\n        addSound(seq, 'psfx.impacts.bludgeoning.v1', 0.7);\n        addSound(seq, 'psfx.cantrips.thunderclap.v1', 0.45, 80);\n        seq.play();\n    },\n    postAnimation: tok => {\n        const seq = new Sequence().effect().file('jb2a.smoke.puff.centered.grey').atLocation(tok).scaleToObject(1.3).belowTokens();\n        addSound(seq, 'psfx.creature.movement.footsteps.outdoors.001.single', 0.6);\n        seq.play();\n    }\n}} : undefined;\n\n// Square occupied by another visible token (same internal logic as CAT)\nfunction isOccupied(target, {x, y}) {\n    const size = target.parent.grid.size;\n    const rect = new PIXI.Rectangle(x, y, target.width * size, target.height * size).pad(-1);\n    return target.parent.tokens.some(other => other !== target && !other.hidden\n        && rect.intersects(new PIXI.Rectangle(other.x, other.y, other.width * size, other.height * size)));\n}\n\n// Valid squares: within range, farther from the attacker, unoccupied, no walls in between\nfunction getPushPoints(target) {\n    const scene = target.parent;\n    const grid = scene.grid;\n    const reach = Math.max(1, Math.round(maxDistance / grid.distance));\n    const level = scene.levels?.get(target.level);\n    const targetCenter = target.getCenterPoint();\n    const sourceCenter = sourceToken.getCenterPoint();\n    const startDistance = grid.measurePath([sourceCenter, targetCenter]).distance;\n    const points = [];\n    for (let dx = -reach; dx <= reach; dx++) {\n        for (let dy = -reach; dy <= reach; dy++) {\n            if (!dx && !dy) continue;\n            const pos = {x: target.x + dx * grid.size, y: target.y + dy * grid.size};\n            const center = target.getCenterPoint(pos);\n            if (grid.measurePath([targetCenter, center]).distance > maxDistance) continue;\n            if (grid.measurePath([sourceCenter, center]).distance <= startDistance) continue;\n            if (isOccupied(target, pos)) continue;\n            if (CONFIG.Canvas.polygonBackends.move.testCollision(targetCenter, center, {type: 'move', mode: 'any', level})) continue;\n            points.push(center);\n        }\n    }\n    return points;\n}\n\nfor (const target of workflow.hitTargets) {\n    const targetDoc = target.document;\n    if (!target.actor || targetDoc.uuid === sourceToken.uuid) continue;\n    const name = dialogUtils.getTokenName(targetDoc);\n\n    const push = await dialogUtils.confirm(document.name, `Spingere ${name} fino a ${maxDistance} ft?`);\n    if (!push) continue;\n\n    const allowedPoints = getPushPoints(targetDoc);\n    if (!allowedPoints.length) {\n        genericUtils.notify(`${document.name}: nessuno spazio libero per spingere ${name}.`, {type: 'warn', localize: false});\n        continue;\n    }\n\n    // Huge or larger: Strength save, on a success it isn't pushed\n    if (actorUtils.getSize(target.actor) >= hugeSize) {\n        if (!saveActivity) {\n            genericUtils.notify(`${document.name}: activity di tiro salvezza non trovata.`, {type: 'warn', localize: false});\n            continue;\n        }\n        const saveWorkflow = await workflowUtils.syntheticActivityRoll(\n            saveActivity, [targetDoc], {consumeUsage: false, consumeResources: false});\n        if (!saveWorkflow?.failedSaves?.size) continue;\n    }\n\n    // The player picks the square (right click / Esc = cancel)\n    const destination = await tokenUtils.aimDestination(targetDoc, {range: maxDistance, allowedPoints, requireSight: false});\n    if (!destination || destination.cancelled) continue;\n\n    const startPos = {x: targetDoc.x, y: targetDoc.y};\n    const startCenter = targetDoc.getCenterPoint();\n    await tokenUtils.displaceToken(targetDoc, {sourceToken, destination, range: maxDistance, animation: pushAnimation});\n\n    // Waits for Foundry to register the new position (max 1.5 s) and for the animation to end\n    for (let i = 0; i < 15 && targetDoc.x === startPos.x && targetDoc.y === startPos.y; i++) await genericUtils.sleep(100);\n    await targetDoc.object?.movementAnimationPromise;\n\n    // Actual push (0 if blocked, e.g. Spirit of the Mountain)\n    const moved = targetDoc.parent.grid.measurePath([startCenter, targetDoc.getCenterPoint()]).distance;\n    if (moved >= 5) {\n        await automationUtils.calledEvent('thunderousPush', actor, {data: {targetToken: targetDoc, sourceToken, distance: moved, workflow}});\n    }\n}",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "ieY1cCauSLEvdwqo",
+  "folder": "fvaX0IWNozwqEOTP",
+  "sort": 0,
+  "_key": "!items!ieY1cCauSLEvdwqo"
+}

@@ -1,0 +1,263 @@
+{
+  "name": "Recupero Sanguinoso",
+  "type": "feat",
+  "img": "icons/skills/wounds/anatomy-organ-heart-red.webp",
+  "system": {
+    "activities": {
+      "srRecupero000001": {
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": true,
+            "max": "4"
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            },
+            {
+              "type": "attribute",
+              "value": "1d8",
+              "target": "attributes.hp.value",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            },
+            {
+              "type": "spellSlots",
+              "value": "-1",
+              "target": "1",
+              "scaling": {
+                "mode": "level",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Il tuo sangue paga il prezzo della magia ritrovata."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "recupero-sanguinoso",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Recupero Sanguinoso",
+        "_id": "srRecupero000001",
+        "img": "",
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "ceil(@classes.cleric.levels / 2)",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Dominio del Sangue, 6° livello</em></p><p>Puoi sacrificare una parte della tua vitalità per recuperare slot incantesimo spesi, come azione. Gli slot possono avere un livello complessivo pari o inferiore alla metà del tuo livello da chierico (arrotondato per eccesso), e nessuno può essere di 6° livello o superiore. Subisci 1d8 danni necrotici per ogni livello di slot recuperato, che non possono essere ridotti in alcun modo. Una volta usato questo privilegio, non puoi usarlo di nuovo finché non completi un riposo lungo.</p><p>Per esempio, un chierico di 8° livello può recuperare fino a quattro livelli di slot: un singolo slot di 4° livello, due slot di 2°, uno slot di 3° e uno di 1°, oppure quattro slot di 1°. Subisce poi 4d8 danni necrotici.</p><hr><p><strong>Automazione (solo nativa, nessuna macro).</strong> Gli usi dell'item sono il <em>budget</em> di livelli: metà del livello da chierico arrotondata per eccesso, recuperati con il riposo lungo. Ogni uso recupera <strong>uno</strong> slot del livello che scegli nella finestra (dal 1° al 5°), spende tanti usi quanti sono i livelli dello slot e toglie direttamente dai punti ferita (non dai temporanei, senza resistenze) 1d8 per livello. Per recuperare più slot usa l'item più volte, finché il budget lo permette.</p><p><strong>Al tavolo.</strong> Per il testo è un'unica azione: gli usi successivi fanno parte della stessa azione. Il danno è applicato come perdita di punti ferita, quindi richiede comunque la prova di concentrazione se ti stai concentrando.</p>",
+      "chat": ""
+    },
+    "identifier": "sanguine-recall",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 6
+    },
+    "properties": [],
+    "requirements": "Cleric",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Recupero - Animazione",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// --- Animations and sounds (JB2A + PSFX via Sequencer) ---\n// They run only if Sequencer and JB2A are active and CAT animations are not disabled.\n// The sound is looked up in the Sequencer database (free \"psfx\" or Patreon version): skipped if missing.\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();\nif (!fxOn) return;\nconst sfxSpaces = fxOn ? [...new Set(['psfx', 'psfx-patreon',\n    ...game.modules.filter(m => m.active && /psfx/i.test(m.id)).map(m => m.id),\n    ...Object.keys(Sequencer.Database.entries ?? {}).filter(k => /psfx/i.test(k))])] : [];\nconst sfx = path => sfxSpaces.map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\nconst addSound = (seq, path, volume, delay = 0) => { const file = sfx(path); if (file) seq.sound().file(file).volume(volume).delay(delay); return seq; };\nconst grey = {saturate: -1, brightness: 0.9};\nconst blood = {hue: 120, saturate: 0.4, brightness: 0.8};\nconst red = {hue: 80, saturate: 0.3};\nif (workflow.activity?.id !== 'srRecupero000001') return;\nconst me = workflow.token?.document ?? actorUtils.getFirstToken(workflow.actor);\nif (!me) return;\nconst seq = new Sequence()\n    .effect().file('jb2a.markers.drop.red.01').atLocation(me).scaleToObject(1.1).duration(2000).fadeOut(500)\n    .effect().file('jb2a.energy_strands.in.green.01').atLocation(me).scaleToObject(1.8).filter('ColorMatrix', {hue: -120, saturate: 0.3}).delay(500);\naddSound(seq, 'psfx.consumables.potions-vials.drink-liquid.002', 0.5);\naddSound(seq, 'psfx.impacts.magicaleffects.necrotic', 0.5, 400);\nseq.play();\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "PVnFVLyp9EJOS3KJ",
+  "folder": "xUbnl0QlvQ95YicY",
+  "sort": 0,
+  "_key": "!items!PVnFVLyp9EJOS3KJ"
+}

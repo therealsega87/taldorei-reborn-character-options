@@ -1,0 +1,200 @@
+{
+  "name": "Sanguinamento Copioso",
+  "type": "feat",
+  "img": "icons/skills/melee/blood-slash-foam-red.webp",
+  "system": {
+    "activities": {
+      "bfEmorragia00001": {
+        "type": "damage",
+        "_id": "bfEmorragia00001",
+        "name": "Emorragia",
+        "img": "icons/skills/melee/blood-slash-foam-red.webp",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "Un tuo incantesimo istantaneo di 1° livello o superiore infligge danni a una creatura con sangue"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Il sangue sgorga dalle ferite magiche."
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "range": {
+          "units": "any",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "creature",
+            "choice": false,
+            "special": "Creature con sangue danneggiate dall'incantesimo"
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "damage": {
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "custom": {
+                "enabled": true,
+                "formula": "3"
+              },
+              "number": null,
+              "denomination": null,
+              "bonus": "",
+              "types": [
+                "necrotic"
+              ],
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              },
+              "modifiers": []
+            }
+          ]
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "midiProperties": {
+          "identifier": "emorragia",
+          "automationOnly": false,
+          "confirmTargets": "default",
+          "noConcentrationCheck": true
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Dominio del Sangue, 3° livello</em></p><p>La tua magia divina richiama il sangue dalle ferite inflitte con la magia, peggiorando l'agonia dei tuoi nemici. Quando lanci un incantesimo di 1° livello o superiore con durata istantanea che infligge danni, ogni creatura dotata di sangue che subisce danni da quell'incantesimo subisce danni necrotici extra pari a 2 + il livello dell'incantesimo.</p><hr><p><strong>Automazione.</strong> Dopo ogni tuo incantesimo di 1° livello o superiore, istantaneo, che infligge danni, <em>Emorragia</em> colpisce da sola le creature con sangue che hanno subito danni: necrotici pari a 2 + il livello a cui hai lanciato l'incantesimo, con le resistenze di ciascun bersaglio. Vale per qualsiasi incantesimo tu lanci. Questo secondo danno non richiede un'altra prova di concentrazione.</p><p><strong>Creature senza sangue.</strong> Costrutti, elementali, melme, piante e non morti. Le eccezioni (per esempio un vampiro) si gestiscono al tavolo.</p>",
+      "chat": ""
+    },
+    "identifier": "bloodletting-focus",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 3
+    },
+    "properties": [],
+    "requirements": "Cleric",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Sanguinamento - Danni",
+          "event": "roll",
+          "pass": "actorRollFinished",
+          "macros": [
+            {
+              "macro": "// Sanguinamento Copioso (Bloodletting Focus) — Blood Domain (lvl 3)\n// Event: roll | Pass: actorRollFinished\n// \"document\" = this item; \"workflow\" = the use the cleric just completed.\n// If it's an instantaneous spell of 1st level or higher that dealt damage, starts the \"Emorragia\" activity\n// on the creatures with blood that took damage only, with damage = 2 + the level it was cast at.\n\nif (typeof workflow === 'undefined' || !workflow) return;\nconst spell = workflow.item;\nif (spell?.type !== 'spell') return;\n\nconst savedLevel = Number(workflowUtils.getCastLevel(workflow));\nconst castLevel = savedLevel > 0 ? savedLevel : (Number(spell.system.level) || 0);\nif (castLevel < 1) return;\n\nconst durationUnits = workflow.activity?.duration?.units ?? spell.system.duration?.units;\nif (durationUnits !== 'inst') return;\n\n// Creatures with blood: excludes constructs, elementals, oozes, plants and undead\nconst BLOODLESS = ['construct', 'elemental', 'ooze', 'plant', 'undead'];\nconst creatureType = a => a?.system.details?.type?.value ?? a?.system.details?.race?.system?.type?.value ?? 'humanoid';\nconst hasBlood = a => !!a && !BLOODLESS.includes(creatureType(a));\n\n// Targets that actually took damage (not healing) from this spell\nconst damaged = [...(workflow.targets ?? [])]\n    .map(t => t.document ?? t)\n    .filter(t => t?.actor && hasBlood(t.actor) && workflowUtils.getDamageDealt(workflow, t) > 0);\nif (!damaged.length) return;\n\nconst activity = document.system.activities.find(a => a.identifier === 'emorragia')\n    ?? document.system.activities.find(a => a.type === 'damage');\nif (!activity) return;\n\n// Copy of the item's activity with damage computed on the spell level\nconst data = activity.toObject();\ndata.damage.parts = data.damage.parts.map(part => ({\n    ...part,\n    custom: {enabled: true, formula: String(2 + castLevel)}\n}));\n\nawait workflowUtils.syntheticActivityDataRoll(data, document, damaged, {consumeUsage: false, consumeResources: false});\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Sanguinamento - Animazione",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// --- Animations and sounds (JB2A + PSFX via Sequencer) ---\n// They run only if Sequencer and JB2A are active and CAT animations are not disabled.\n// The sound is looked up in the Sequencer database (free \"psfx\" or Patreon version): skipped if missing.\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();\nif (!fxOn) return;\nconst sfxSpaces = fxOn ? [...new Set(['psfx', 'psfx-patreon',\n    ...game.modules.filter(m => m.active && /psfx/i.test(m.id)).map(m => m.id),\n    ...Object.keys(Sequencer.Database.entries ?? {}).filter(k => /psfx/i.test(k))])] : [];\nconst sfx = path => sfxSpaces.map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\nconst addSound = (seq, path, volume, delay = 0) => { const file = sfx(path); if (file) seq.sound().file(file).volume(volume).delay(delay); return seq; };\nconst grey = {saturate: -1, brightness: 0.9};\nconst blood = {hue: 120, saturate: 0.4, brightness: 0.8};\nconst red = {hue: 80, saturate: 0.3};\nif (workflow.activity?.id !== 'bfEmorragia00001') return;\nconst me = workflow.token?.document ?? actorUtils.getFirstToken(workflow.actor);\nfor (const t of workflow.targets) {\n    const seq = new Sequence()\n        .effect().file('jb2a.liquid.splash.blue').atLocation(t).scaleToObject(1.6).filter('ColorMatrix', blood)\n        .effect().file('jb2a.markers.drop.red.01').atLocation(t).scaleToObject(1.1).delay(200).duration(2000).fadeOut(500);\n    addSound(seq, 'psfx.impacts.magicaleffects.necrotic', 0.7);\n    seq.play();\n}\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "sYpPFm0trOA3JQqJ",
+  "folder": "xUbnl0QlvQ95YicY",
+  "sort": 0,
+  "_key": "!items!sYpPFm0trOA3JQqJ"
+}

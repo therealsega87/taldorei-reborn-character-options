@@ -1,0 +1,287 @@
+{
+  "name": "Torrente Runico",
+  "type": "feat",
+  "img": "icons/magic/symbols/runes-star-blue.webp",
+  "system": {
+    "activities": {
+      "torrenteTsForza1": {
+        "type": "save",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "Lanci un incantesimo e spendi 2 rune caricate"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "L'energia runica travolge le creature."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "units": "any",
+          "value": "",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "count": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "damage": {
+          "onSave": "none",
+          "critical": {
+            "allow": false
+          },
+          "parts": []
+        },
+        "save": {
+          "ability": [
+            "str"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          },
+          "visible": true
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": true,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "torrente-ts",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "name": "TS su Forza",
+        "_id": "torrenteTsForza1",
+        "img": null,
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll",
+          "formula": ""
+        },
+        {
+          "period": "lr",
+          "type": "recoverAll",
+          "formula": ""
+        }
+      ]
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Discendente delle Rune, 14° livello</em></p><p>Puoi incanalare l'energia runica per sopraffare anche le difese più solide. Quando lanci un incantesimo, puoi spendere 2 rune caricate perché l'incantesimo infligga danni da forza invece dei suoi tipi di danno abituali. Inoltre, tutte le creature bersaglio dell'incantesimo o nella sua area devono superare un tiro salvezza su Forza contro la CD dei tuoi incantesimi, altrimenti cadono prone o vengono spinte fino a 4,5 metri (15 piedi) lontano dal punto d'origine dell'incantesimo (a tua scelta).</p><p>Una volta usato questo privilegio, non puoi farlo di nuovo finché non completi un riposo breve o lungo.</p><hr><p><strong>Automazione.</strong> Quando lanci un incantesimo con bersagli o con un'area, hai 2 rune caricate e l'uso è libero, ti chiede se usare Torrente Runico. Se sì: danni da forza; a fine incantesimo ogni creatura bersaglio o nell'area (tranne te) fa un TS su Forza. Una sola finestra elenca chi l'ha fallito: chi spunti viene spinto di 4,5 m in linea retta lontano dal punto d'origine (centro dell'area, o te), fermandosi a muri e creature; gli altri cadono proni.</p>",
+      "chat": ""
+    },
+    "identifier": "runic-torrent",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "level": 14,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Stregone (Discendente delle Rune)",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Torrente - Domanda al lancio",
+          "event": "roll",
+          "pass": "actorPreambleComplete",
+          "macros": [
+            {
+              "macro": "// Torrente Runico (Runic Torrent) — PROMPT ON CAST\n// Event: roll | Pass: actorPreambleComplete   (document = «Torrente Runico»; workflow = the sorcerer's spell)\n// Spell with targets or an area, 2 charged runes and a use available: «Use Runic Torrent?».\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Discendente delle Rune | animazione non riprodotta', error); }\n};\n// --- Charged runes: uses of the «Rune dell'Essenza» item (identifier essence-runes). Remaining uses = charged runes. ---\nconst runeItem = a => a?.items.find(i => i.system.identifier === 'essence-runes');\nconst charged = a => runeItem(a)?.system.uses?.value ?? 0;\nconst spendRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.value); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent + k}); return k; };\nconst chargeRunes = async (a, n) => { const it = runeItem(a); if (!it || n <= 0) return 0; const k = Math.min(n, it.system.uses.spent); if (k) await documentUtils.update(it, {'system.uses.spent': it.system.uses.spent - k}); return k; };\nconst it = document;\nif (workflow.item === it || workflow.item?.type !== 'spell' || !workflow.targets?.size) return;\nif (!(it.system.uses?.value > 0) || charged(actor) < 2) return;\nconst yes = await dialogUtils.confirm(it.name, `<p>Lanci <strong>${workflow.item.name}</strong>.</p><p>Spendi 2 rune caricate per Torrente Runico? I danni diventano da forza e ogni creatura colpita o nell'area fa un TS su Forza: chi lo fallisce viene spinto o cade prono.</p>`);\nif (!yes) return;\nif ((await spendRunes(actor, 2)) < 2) return;\nawait documentUtils.update(it, {'system.uses.spent': (it.system.uses.spent ?? 0) + 1});\nworkflowUtils.setWorkflowProperty(workflow, 'runicTorrent', true);\nconst me = workflow.token?.document;\nif (me) tdrFx(seq => seq.effect().file('jb2a.energy_strands.overlay.blue.01').attachTo(me).scaleToObject(2).fadeOut(400), 'psfx.cantrips.thunderclap.v1');\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Torrente - Danni da forza",
+          "event": "roll",
+          "pass": "actorDamageRoll",
+          "macros": [
+            {
+              "macro": "// Torrente Runico (Runic Torrent) — FORCE DAMAGE\n// Event: roll | Pass: actorDamageRoll\nif (!workflowUtils.getWorkflowProperty(workflow, 'runicTorrent')) return;\n// workflow.damageRolls returns a copy: modify the rolls and write them back with setDamageRolls\nconst rolls = workflow.damageRolls ?? [];\nfor (const r of rolls) { r.options.type = 'force'; r.options.types = ['force']; for (const t of r.terms ?? []) if (t.options?.flavor) t.options.flavor = 'force'; }\nawait workflow.setDamageRolls(rolls);\nworkflow.defaultDamageType = 'force';\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Torrente - TS, spinta o prono",
+          "event": "roll",
+          "pass": "actorRollFinished",
+          "macros": [
+            {
+              "macro": "// Torrente Runico (Runic Torrent) — STRENGTH SAVE, PUSH OR PRONE\n// Event: roll | Pass: actorRollFinished\n// Every targeted creature or one in the area (except the sorcerer) makes a Strength save against the spell save DC.\n// A single dialog: tick who to push 4.5 m away from the point of origin; the others fall prone.\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Discendente delle Rune | animazione non riprodotta', error); }\n};\nif (!workflowUtils.getWorkflowProperty(workflow, 'runicTorrent')) return;\nconst it = actorUtils.getItemByIdentifier(actor, 'runic-torrent');\nif (workflow.item?.system?.identifier === 'runic-torrent') return;\nconst ts = it?.system.activities.find(x => x.identifier === 'torrente-ts');\nconst me = workflow.token?.document;\nconst targets = [...workflow.targets].map(t => t.document ?? t).filter(t => t.actor && t !== me);\nif (!ts || !targets.length) return;\nconst w = await workflowUtils.syntheticActivityRoll(ts, targets);\nconst failed = [...(w?.failedSaves ?? [])].map(t => t.document ?? t).filter(t => t.actor);\nif (!failed.length) return;\n// Point of origin: center of the area, if any, otherwise the sorcerer\nconst region = (workflow.templateUuids ?? []).map(u => fromUuidSync(u, {strict: false})).find(Boolean);\nconst shape = region?.shapes?.[0];\nconst origin = shape && 'x' in shape && shape.type !== 'emanation' ? {x: shape.x, y: shape.y} : (me?.getCenterPoint() ?? targets[0].getCenterPoint());\nconst res = await dialogUtils.selectTargetDialog(it.name, `<p>Hanno fallito il TS su Forza. <strong>Spunta chi spingere di 4,5 m</strong> lontano dal punto d'origine; gli altri cadono proni.</p>`, failed,\n    {type: 'multiple', maxAmount: failed.length, skipDeadAndUnconscious: false, displayDistance: false, preselected: Object.fromEntries(failed.map(t => [t.id, false]))});\nconst push = new Set((res?.result ?? []).map(t => t.id));\nconst scene = failed[0].parent, grid = scene.grid;\nconst occupied = (t, pos) => { const r = new PIXI.Rectangle(pos.x, pos.y, t.width * grid.size, t.height * grid.size).pad(-1);\n    return scene.tokens.some(o => o !== t && !o.hidden && r.intersects(new PIXI.Rectangle(o.x, o.y, o.width * grid.size, o.height * grid.size))); };\nfor (const t of failed) {\n    tdrFx(seq => seq.effect().file('jb2a.impact.012.blue').attachTo(t).scaleToObject(1.5), 'psfx.impacts.magicaleffects.generic.002.001');\n    if (!push.has(t.id)) {\n        await effectUtils.createEffects(t.actor, [{name: 'Prono (Torrente Runico)', img: 'icons/magic/control/silhouette-fall-slip-prone.webp', statuses: ['prone'], origin: it.uuid}]);\n        continue;\n    }\n    // Straight-line push (the nearest of the 8 directions), one square at a time: stops at walls and creatures\n    let c0 = t.getCenterPoint();\n    let from = Math.hypot(c0.x - origin.x, c0.y - origin.y) < 1 && me ? me.getCenterPoint() : origin;\n    const oct = Math.toRadians(Math.round(Math.toDegrees(Math.atan2(c0.y - from.y, c0.x - from.x)) / 45) * 45);\n    const dir = {x: Math.round(Math.cos(oct)), y: Math.round(Math.sin(oct))};\n    let last = {x: t.x, y: t.y};\n    for (let s = 1; s <= 3; s++) {\n        const pos = {x: t.x + s * dir.x * grid.size, y: t.y + s * dir.y * grid.size};\n        if (CONFIG.Canvas.polygonBackends.move.testCollision(t.getCenterPoint(last), t.getCenterPoint(pos), {type: 'move', mode: 'any', level: scene.levels?.get(t.level)})) break;\n        if (occupied(t, pos)) break;\n        last = pos;\n    }\n    if (last.x !== t.x || last.y !== t.y) await tokenUtils.displaceToken(t, {sourceToken: me, destination: {x: last.x, y: last.y, elevation: t.elevation}, range: 15});\n}\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "HZOQbDZ6CfLoHOHw",
+  "folder": "9enfq5lUQJDpiVPt",
+  "sort": 0,
+  "_key": "!items!HZOQbDZ6CfLoHOHw"
+}

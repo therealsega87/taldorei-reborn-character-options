@@ -1,0 +1,274 @@
+{
+  "name": "Dominio della Luna",
+  "type": "subclass",
+  "img": "modules/taldorei-reborn-character-options/assets/subclasses/chierico-dominio-luna.webp",
+  "system": {
+    "advancement": {
+      "TGDfFc4PdZMSzoFM": {
+        "type": "ItemGrant",
+        "_id": "TGDfFc4PdZMSzoFM",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.kviDo3bY4b07oIKP",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.xwApOnMK2EQieEQu",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 3,
+        "hint": "",
+        "name": "Privilegi del Dominio",
+        "flags": {}
+      },
+      "ABx09s1NL9J9LiXW": {
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.bhiB2lmQZMe2eMWI",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 6,
+        "hint": "",
+        "_id": "ABx09s1NL9J9LiXW",
+        "name": "Privilegi del Dominio",
+        "flags": {}
+      },
+      "mBMmgYRRY7Dgqj5U": {
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.ozrB1GD82RlYyDOL",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 17,
+        "hint": "",
+        "_id": "mBMmgYRRY7Dgqj5U",
+        "name": "Privilegi del Dominio",
+        "flags": {}
+      },
+      "m7KtqOWyWp09C3g1": {
+        "type": "ItemGrant",
+        "_id": "m7KtqOWyWp09C3g1",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplFaerieFire",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplSilentImag",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplInvisibili",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplMoonbeam00",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": {
+            "ability": [],
+            "method": "spell",
+            "prepared": 2,
+            "uses": {
+              "max": "",
+              "per": "",
+              "requireSlot": false
+            }
+          },
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 3,
+        "hint": "",
+        "name": "Incantesimi del Dominio",
+        "flags": {}
+      },
+      "4JbgkWZMwG3doWRT": {
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplHypnoticPa",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplMajorImage",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": {
+            "ability": [],
+            "method": "spell",
+            "prepared": 2,
+            "uses": {
+              "max": "",
+              "per": "",
+              "requireSlot": false
+            }
+          },
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 5,
+        "hint": "",
+        "_id": "4JbgkWZMwG3doWRT",
+        "name": "Incantesimi del Dominio",
+        "flags": {}
+      },
+      "v1zlPlDpQh4IphUt": {
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplGreaterInv",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplHallucinat",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": {
+            "ability": [],
+            "method": "spell",
+            "prepared": 2,
+            "uses": {
+              "max": "",
+              "per": "",
+              "requireSlot": false
+            }
+          },
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 7,
+        "hint": "",
+        "_id": "v1zlPlDpQh4IphUt",
+        "name": "Incantesimi del Dominio",
+        "flags": {}
+      },
+      "C8gPczPiCNqJUly7": {
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplDream00000",
+              "optional": false,
+              "sort": 0
+            },
+            {
+              "uuid": "Compendium.dnd5e.spells24.Item.phbsplPasswall00",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": {
+            "ability": [],
+            "method": "spell",
+            "prepared": 2,
+            "uses": {
+              "max": "",
+              "per": "",
+              "requireSlot": false
+            }
+          },
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 9,
+        "hint": "",
+        "_id": "C8gPczPiCNqJUly7",
+        "name": "Incantesimi del Dominio",
+        "flags": {}
+      }
+    },
+    "description": {
+      "value": "<p>Fin dalla Fondazione, tutte le creature mortali hanno alzato gli occhi al cielo avvertendo il potere e il mistero di <em>Catha</em> e <em>Ruidus</em>, le due lune di Exandria. Si dice che la stessa <strong>Tessitrice della Luna</strong> guidi i suoi fedeli dal pallido bagliore di Catha, rivelando sentieri nascosti e concedendo sogni ispirati a chi prega quella luna. La lontana e oscura Ruidus è invece guardata con timore reverenziale, presagio di misfatti e sventura.</p><p>I chierici del Dominio della Luna attingono al legame divino con le lune per governare luce e ombra, invocare buona sorte e malasorte, rivelare o celare a loro piacimento. Molti venerano la Tessitrice della Luna, ma i suoi seguaci sono vari come le stelle del cielo: alcuni proteggono i deboli, altri manipolano la verità per il proprio tornaconto. Altri ancora non venerano gli dèi ma le lune stesse, soprattutto chi ha un legame innato con i cicli lunari tramite la licantropia.</p><h3>Privilegi del dominio</h3><ul><li><strong>3° livello:</strong> incantesimi del dominio, @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.kviDo3bY4b07oIKP]{Nitidezza di Catha}, @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.xwApOnMK2EQieEQu]{Benedizione della Luna Piena}</li><li><strong>6° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.bhiB2lmQZMe2eMWI]{Mente delle Due Lune}</li><li><strong>17° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.ozrB1GD82RlYyDOL]{Eclissi Infausta}</li></ul><h3>Incantesimi del dominio</h3><table><tr><th>Livello da chierico</th><th>Incantesimi (sempre preparati)</th></tr><tr><td>3°</td><td>@UUID[Compendium.dnd5e.spells24.Item.phbsplFaerieFire]{Faerie Fire}, @UUID[Compendium.dnd5e.spells24.Item.phbsplSilentImag]{Silent Image}, @UUID[Compendium.dnd5e.spells24.Item.phbsplInvisibili]{Invisibility}, @UUID[Compendium.dnd5e.spells24.Item.phbsplMoonbeam00]{Moonbeam}</td></tr><tr><td>5°</td><td>@UUID[Compendium.dnd5e.spells24.Item.phbsplHypnoticPa]{Hypnotic Pattern}, @UUID[Compendium.dnd5e.spells24.Item.phbsplMajorImage]{Major Image}</td></tr><tr><td>7°</td><td>@UUID[Compendium.dnd5e.spells24.Item.phbsplGreaterInv]{Greater Invisibility}, @UUID[Compendium.dnd5e.spells24.Item.phbsplHallucinat]{Hallucinatory Terrain}</td></tr><tr><td>9°</td><td>@UUID[Compendium.dnd5e.spells24.Item.phbsplDream00000]{Dream}, @UUID[Compendium.dnd5e.spells24.Item.phbsplPasswall00]{Passwall}</td></tr></table><p><em>Adattamento 2024:</em> il dominio si sceglie al 3° livello; i Trucchetti Potenziati dell'8° livello sono coperti da Incantesimo Potente, una delle scelte dei Colpi Benedetti del chierico (7° livello).</p>",
+      "chat": ""
+    },
+    "identifier": "moon-domain",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "classIdentifier": "cleric",
+    "spellcasting": {
+      "progression": "none",
+      "preparation": {
+        "formula": ""
+      },
+      "ability": ""
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "cat": {
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "MtBlqWlHITmmU6tn",
+  "folder": "eCHK8Pnjc6WtzYJA",
+  "sort": 0,
+  "_key": "!items!MtBlqWlHITmmU6tn"
+}

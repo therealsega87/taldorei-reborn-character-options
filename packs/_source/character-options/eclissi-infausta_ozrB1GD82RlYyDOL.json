@@ -1,0 +1,839 @@
+{
+  "name": "Eclissi Infausta",
+  "type": "feat",
+  "img": "icons/magic/nature/moon-crescent.webp",
+  "system": {
+    "activities": {
+      "dAbbhKSZMgVpx2d0": {
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Ruidus divampa vermiglia e oscura ogni altra luce."
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "concentration": true,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "zI6hJTuqFJjUvS95",
+            "uuid": null,
+            "level": {
+              "min": null,
+              "max": null
+            }
+          }
+        ],
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "count": "",
+            "width": "",
+            "height": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "eclissi-infausta",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Eclissi Infausta",
+        "_id": "dAbbhKSZMgVpx2d0",
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      },
+      "vleEsAMhXE2SxN9Z": {
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "Una volta per turno, quando infliggi danni radianti a una creatura nell'eclissi"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Il presagio di Ruidus si posa sulla creatura."
+        },
+        "duration": {
+          "units": "special",
+          "value": "",
+          "special": "Finché dura l'eclissi",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "8gqRwnoUThCVXXrB",
+            "uuid": null,
+            "level": {}
+          }
+        ],
+        "range": {
+          "units": "any",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "count": "",
+            "width": "",
+            "height": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "1",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "",
+          "name": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "maledizione-eclissi",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Maledizione dell'Eclissi Infausta",
+        "_id": "vleEsAMhXE2SxN9Z",
+        "img": null,
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Dominio della Luna, 17° livello</em></p><p>Puoi invocare la luna vermiglia Ruidus perché divampi nel cielo sopra di te, eclissando ogni altra luce. Il suo potere ti circonda anche dove il cielo non si vede, persino su altri piani. Come azione bonus manifesti un'area di luce fioca rossastra in un raggio di 18 metri (60 piedi) attorno a te. Oltre ai normali effetti della luce fioca, le creature nell'area effettuano i tiri salvezza con svantaggio. Quando crei l'eclissi puoi scegliere un numero qualsiasi di creature che non ne sono influenzate.</p><p>L'eclissi dura finché mantieni la concentrazione (come per un incantesimo), fino a 1 minuto. Concentrarsi su questo privilegio conta come concentrarsi su un incantesimo del Dominio della Luna ai fini di Mente delle Due Lune.</p><p>Inoltre, una volta per turno, quando infliggi danni radianti a creature in quest'area di luce fioca, puoi maledire una di esse finché l'eclissi non termina (nessuna azione richiesta). Una creatura maledetta ha la velocità dimezzata e non può recuperare punti ferita.</p><p>Una volta usato questo privilegio, non puoi usarlo di nuovo finché non completi un riposo lungo.</p><hr><p><strong>Automazione.</strong> All'evocazione compare l'elenco delle creature entro 18 m (te compreso): spunta quelle da escludere. L'eclissi è un'aura di CAT di 18 m che ti segue: chi è dentro e non è escluso riceve <em>Sotto l'Eclissi Infausta</em> (svantaggio ai TS); chi arriva dopo è colpito. Luce rossa fioca di 18 m sul tuo token. Quando infliggi danni radianti a creature sotto l'eclissi ti viene chiesto chi maledire (o nessuno), una volta per turno. Tutto finisce con la concentrazione. Come le altre aure, funziona solo in combattimento.</p>",
+      "chat": ""
+    },
+    "identifier": "eclipse-of-ill-omen",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 17
+    },
+    "properties": [],
+    "requirements": "Cleric",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Eclissi Infausta",
+      "img": "icons/magic/nature/moon-crescent.webp",
+      "transfer": false,
+      "_id": "zI6hJTuqFJjUvS95",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "ATL.light.color",
+            "value": "#ea0b0b",
+            "priority": 20,
+            "type": "override",
+            "phase": "initial",
+            "_id": "O7WoqOOc9vaV9Jsw",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "ATL.light.dim",
+            "value": 60,
+            "priority": 20,
+            "type": "upgrade",
+            "phase": "initial",
+            "_id": "IRElbp7HIMHFb9FD",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Emani una luce rossa fioca di 18 m. Le creature sotto l'eclissi (tranne quelle che hai escluso) effettuano i tiri salvezza con svantaggio.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "enableCondition": "",
+          "disableCondition": "",
+          "stackable": "noneName",
+          "showIcon": false,
+          "disableIncapacitated": false,
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "macros": {
+            "aura": [
+              {
+                "source": "cat",
+                "rules": "all",
+                "identifier": "aura"
+              }
+            ]
+          },
+          "genericConfig": {
+            "cat": {
+              "aura": {
+                "radius": "60",
+                "dispositions": [
+                  "ally",
+                  "enemy"
+                ],
+                "includeSelf": true,
+                "walls": false,
+                "effect": "06MDLfQHCC0n8wxZ",
+                "enterOnCreate": false,
+                "filter": "embedded|Eclissi - Creature escluse"
+              }
+            }
+          },
+          "embeddedMacros": [
+            {
+              "name": "Eclissi - Creature escluse",
+              "event": "aura",
+              "pass": "filter",
+              "macros": [
+                {
+                  "macro": "// Eclissi Infausta (Ominous Eclipse) — WHO IS UNDER THE ECLIPSE\n// Event: aura | Pass: filter   (synchronous; true = the creature is affected by the eclipse)\n// Excludes the creatures chosen by the cleric at summoning.\nconst excluded = sourceToken?.actor?.flags?.world?.eclissiInfausta?.esclusi ?? [];\nreturn !excluded.includes(targetToken.uuid);\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Eclissi - Maledizione",
+              "event": "roll",
+              "pass": "actorRollFinished",
+              "macros": [
+                {
+                  "macro": "// Eclissi Infausta (Ominous Eclipse) — CURSE\n// Event: roll | Pass: actorRollFinished   (on the cleric's eclipse effect)\n// Once per turn, when the cleric deals radiant damage to creatures in the eclipse, asks which one to curse\n// (or none). The hidden activity applies the curse: halved speed, no HP recovery.\n// The curse depends on concentration: it ends with the eclipse.\nif (!game.combat?.started || !workflow?.damageRolls?.length) return;\nconst turnKey = `${game.combat.id}.${game.combat.round}.${game.combat.turn}`;\nif (document.getFlag('world', 'eclissiMaledizione') === turnKey) return;\nconst isRadiant = r => r.options?.type === 'radiant' || r.terms?.some(t => /radiant/i.test(t.flavor ?? ''));\nif (!workflow.damageRolls.some(isRadiant)) return;\nconst item = fromUuidSync(document.system?.origin?.activity ?? '')?.item;\nif (!item) return;\nconst auraName = item.effects.get('06MDLfQHCC0n8wxZ')?.name;\nconst curse = item.system.activities.find(a => a.identifier === 'maledizione-eclissi');\nconst curseName = item.effects.get('8gqRwnoUThCVXXrB')?.name;\nconst candidates = Array.from(workflow.hitTargets ?? workflow.targets ?? []).map(t => t.document ?? t).filter(t =>\n    t.actor?.effects.some(e => e.name === auraName) &&\n    !t.actor.effects.some(e => e.name === curseName) &&\n    workflowUtils.getDamageDealt(workflow, t) > 0);\nif (!candidates.length || !curse) return;\n// Only the creatures hit by this radiant damage (RAW: \"one of those creatures\").\n// The button shows name and distance: two creatures with the same name stay distinguishable.\nconst casterToken = workflow.token?.document ?? workflow.token;\nconst label = t => {\n    const meters = casterToken ? Math.round(tokenUtils.getDistance(casterToken, t) * 0.3 * 10) / 10 : null;\n    return `${t.name}${meters !== null ? ` — a ${meters} m` : ''}`;\n};\nconst choice = await foundry.applications.api.DialogV2.wait({\n    window: {title: curse.name},\n    content: `<p>Hai inflitto danni radianti sotto l'eclissi a: <strong>${candidates.map(t => t.name).join(', ')}</strong>.</p><p>Quale creatura maledici?</p><p><em>Velocità dimezzata e niente recupero di punti ferita finché dura l'eclissi.</em></p>`,\n    buttons: [...candidates.map(t => ({action: t.id, label: label(t)})), {action: 'none', label: 'Nessuna', default: true}],\n    rejectClose: false\n});\nconst target = candidates.find(t => t.id === choice);\nif (!target) return;\nawait document.setFlag('world', 'eclissiMaledizione', turnKey);\nawait workflowUtils.syntheticActivityRoll(curse, [target]);\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Eclissi - Animazione attiva",
+              "event": "effect",
+              "pass": "created",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\n// --- Animations (JB2A via Sequencer): only if Sequencer and JB2A are active and CAT animations are not disabled ---\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (!animationUtils.sequencerCheck() || !animationUtils.jb2aCheck()) return;\nconst silver = {saturate: -0.6, brightness: 1.2};   // Catha, silver\nconst ruidus = {hue: 150, saturate: 0.4};            // Ruidus, crimson\nconst fxEffect = typeof effect !== 'undefined' ? effect : document;\nif (!(fxEffect.parent instanceof Actor)) return;   // effect still on the item (template), not on a creature: no animation\nconst fxToken = (typeof token !== 'undefined' && token) || actorUtils.getFirstToken(fxEffect.parent);\nif (!fxToken) return;\nconst name = `luna-${fxEffect.id}`;\nif (Sequencer.EffectManager.getEffects({name}).length) return;\ntdrSfx('psfx.2nd-level-spells.moonbeam.intro_no_pulse.v1.003');\nnew Sequence().effect().file('jb2a.moonbeam.01.loop.blue').attachTo(fxToken).scaleToObject(1.8).opacity(0.75)\n    .filter('ColorMatrix', ruidus).belowTokens().persist().name(name).play();\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Eclissi - Animazione fine",
+              "event": "effect",
+              "pass": "deleted",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\nif (!animationUtils.sequencerCheck()) return;\nconst fxEffect = typeof effect !== 'undefined' ? effect : document;\nif (!(fxEffect.parent instanceof Actor)) return;   // effect still on the item (template), not on a creature: no animation\nconst fxToken = (typeof token !== 'undefined' && token) || actorUtils.getFirstToken(fxEffect.parent);\nconst name = `luna-${fxEffect.id}`;\nif (Sequencer.EffectManager.getEffects({name}).length) await Sequencer.EffectManager.endEffects({name});\n",
+                  "priority": 50
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "origin": null,
+      "_key": "!items.effects!ozrB1GD82RlYyDOL.zI6hJTuqFJjUvS95"
+    },
+    {
+      "name": "Sotto l'Eclissi Infausta",
+      "img": "icons/magic/nature/moon-crescent.webp",
+      "transfer": false,
+      "_id": "06MDLfQHCC0n8wxZ",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.abilities.str.save.roll.mode",
+            "type": "add",
+            "value": "-1",
+            "phase": "initial",
+            "priority": 20,
+            "_id": "eiSvantaggiostr0",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.abilities.dex.save.roll.mode",
+            "type": "add",
+            "value": "-1",
+            "phase": "initial",
+            "priority": 20,
+            "_id": "eiSvantaggiodex0",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.abilities.con.save.roll.mode",
+            "type": "add",
+            "value": "-1",
+            "phase": "initial",
+            "priority": 20,
+            "_id": "eiSvantaggiocon0",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.abilities.int.save.roll.mode",
+            "type": "add",
+            "value": "-1",
+            "phase": "initial",
+            "priority": 20,
+            "_id": "eiSvantaggioint0",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.abilities.wis.save.roll.mode",
+            "type": "add",
+            "value": "-1",
+            "phase": "initial",
+            "priority": 20,
+            "_id": "eiSvantaggiowis0",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.abilities.cha.save.roll.mode",
+            "type": "add",
+            "value": "-1",
+            "phase": "initial",
+            "priority": 20,
+            "_id": "eiSvantaggiocha0",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Sotto la luce vermiglia di Ruidus: svantaggio ai tiri salvezza.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "enableCondition": "",
+          "disableCondition": "",
+          "stackable": "noneName",
+          "showIcon": false,
+          "disableIncapacitated": false,
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "origin": null,
+      "_key": "!items.effects!ozrB1GD82RlYyDOL.06MDLfQHCC0n8wxZ"
+    },
+    {
+      "name": "Maledizione dell'Eclissi Infausta",
+      "img": "icons/magic/perception/eye-slit-red-orange.webp",
+      "transfer": false,
+      "_id": "8gqRwnoUThCVXXrB",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.attributes.movement.multiplier",
+            "type": "multiply",
+            "value": "0.5",
+            "phase": "initial",
+            "priority": 20,
+            "_id": "EWuyQaFuNSIJd8wv",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.di.value",
+            "type": "add",
+            "value": "healing",
+            "phase": "initial",
+            "priority": 20,
+            "_id": "E4ZpVeISJTZot1cg",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Maledetta dall'eclissi: velocità dimezzata e non può recuperare punti ferita finché l'eclissi dura.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "enableCondition": "",
+          "disableCondition": "",
+          "stackable": "noneName",
+          "showIcon": false,
+          "disableIncapacitated": false,
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "embeddedMacros": [
+            {
+              "name": "Maledizione - Animazione attiva",
+              "event": "effect",
+              "pass": "created",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\n// --- Animations (JB2A via Sequencer): only if Sequencer and JB2A are active and CAT animations are not disabled ---\nif (!animationUtils.sequencerCheck() || !animationUtils.jb2aCheck()) return;\nconst silver = {saturate: -0.6, brightness: 1.2};   // Catha, silver\nconst ruidus = {hue: 150, saturate: 0.4};            // Ruidus, crimson\nconst fxEffect = typeof effect !== 'undefined' ? effect : document;\nif (!(fxEffect.parent instanceof Actor)) return;   // effect still on the item (template), not on a creature: no animation\nconst fxToken = (typeof token !== 'undefined' && token) || actorUtils.getFirstToken(fxEffect.parent);\nif (!fxToken) return;\nconst name = `luna-${fxEffect.id}`;\nif (Sequencer.EffectManager.getEffects({name}).length) return;\nnew Sequence().effect().file('jb2a.eyes.01.dark_green.single').attachTo(fxToken).scaleToObject(0.9).opacity(0.7)\n    .filter('ColorMatrix', {hue: -110}).persist().name(name).play();\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Maledizione - Animazione fine",
+              "event": "effect",
+              "pass": "deleted",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\nif (!animationUtils.sequencerCheck()) return;\nconst fxEffect = typeof effect !== 'undefined' ? effect : document;\nif (!(fxEffect.parent instanceof Actor)) return;   // effect still on the item (template), not on a creature: no animation\nconst fxToken = (typeof token !== 'undefined' && token) || actorUtils.getFirstToken(fxEffect.parent);\nconst name = `luna-${fxEffect.id}`;\nif (Sequencer.EffectManager.getEffects({name}).length) await Sequencer.EffectManager.endEffects({name});\n",
+                  "priority": 50
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "start": null,
+      "showIcon": 2,
+      "folder": null,
+      "origin": null,
+      "_key": "!items.effects!ozrB1GD82RlYyDOL.8gqRwnoUThCVXXrB"
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Eclissi - Creature escluse",
+          "event": "roll",
+          "pass": "itemPreTargeting",
+          "macros": [
+            {
+              "macro": "// Eclissi Infausta (Ominous Eclipse) — CHOICE OF EXCLUDED CREATURES\n// Event: roll | Pass: itemPreTargeting   (before any consumption: cancelling the dialog cancels the use)\n// Lists every creature within 18 m of the cleric (including the cleric, regardless of disposition).\n// The cleric ticks those the eclipse doesn't affect; the choice is stored on the actor and read by the aura filter.\nif (typeof activity === 'undefined' || activity?.identifier !== 'eclissi-infausta') return;\nconst caster = activity.actor;\nconst casterToken = caster.token ?? caster.getActiveTokens(false, true)[0];\nif (!casterToken) return;\nconst inRange = casterToken.parent.tokens.filter(t => t.actor && (t.id === casterToken.id || tokenUtils.getDistance(casterToken, t) <= 60));\nconst rows = inRange.map(t => `<label style=\"display:flex;gap:.5em;align-items:center;margin:.2em 0\"><input type=\"checkbox\" name=\"${t.id}\"> <img src=\"${t.texture.src}\" width=\"28\" height=\"28\" style=\"border:none\"> ${t.name}${t.id === casterToken.id ? ' (tu)' : ''}</label>`).join('');\nconst choice = await foundry.applications.api.DialogV2.wait({\n    window: {title: document.name},\n    content: `<p>Scegli le creature che l'eclissi <strong>non</strong> colpisce:</p><div>${rows}</div>`,\n    buttons: [\n        {action: 'ok', label: 'Evoca l\\'eclissi', default: true, callback: (event, button) => inRange.filter(t => button.form.elements[t.id]?.checked).map(t => t.uuid)},\n        {action: 'cancel', label: 'Annulla'}],\n    rejectClose: false\n});\nif (!Array.isArray(choice)) return true;\nawait caster.setFlag('world', 'eclissiInfausta', {esclusi: choice});\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Maledizione - Animazione",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// --- Animations (JB2A via Sequencer): only if Sequencer and JB2A are active and CAT animations are not disabled ---\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (!animationUtils.sequencerCheck() || !animationUtils.jb2aCheck()) return;\nconst silver = {saturate: -0.6, brightness: 1.2};   // Catha, silver\nconst ruidus = {hue: 150, saturate: 0.4};            // Ruidus, crimson\nif (workflow.activity?.id !== 'vleEsAMhXE2SxN9Z') return;\nconst me = workflow.token?.document ?? actorUtils.getFirstToken(workflow.actor);\ntdrSfx('psfx.conditions.generic-layer.002');\nfor (const t of workflow.targets) new Sequence().effect().file('jb2a.condition.curse.01.001.red').atLocation(t).scaleToObject(1.4).play();\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "ozrB1GD82RlYyDOL",
+  "folder": "x9a7RqkI8MKFzotw",
+  "sort": 0,
+  "_key": "!items!ozrB1GD82RlYyDOL"
+}

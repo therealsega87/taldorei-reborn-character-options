@@ -1,0 +1,501 @@
+{
+  "name": "Estrapolare Informazioni",
+  "type": "feat",
+  "img": "icons/magic/perception/third-eye-blue-red.webp",
+  "system": {
+    "activities": {
+      "oxPbTkzyD7ffj8sl": {
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "uz5rXkbCBAY8riiv",
+            "uuid": null,
+            "level": {}
+          }
+        ],
+        "range": {
+          "units": "any",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "count": "1",
+            "type": "creature",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "",
+          "name": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": true,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Analizzare",
+        "_id": "oxPbTkzyD7ffj8sl",
+        "img": null,
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      },
+      "eaColpoReazion01": {
+        "type": "utility",
+        "sort": 1,
+        "activation": {
+          "type": "reaction",
+          "value": 1,
+          "override": false,
+          "condition": "Una creatura che hai analizzato ti manca con un attacco ed è entro la tua portata"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "units": "ft",
+          "value": "5",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "1",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "",
+          "name": ""
+        },
+        "useConditionText": "reaction === \"isMissed\" && (workflow?.actor?.effects ?? []).some(e => e.flags?.world?.cobaltAnalysis && (e.origin ?? \"\").startsWith(targetActorUuid)) && getDistance(workflow.token, fromUuidSync(targetUuid)) <= 5",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Colpo di reazione",
+        "_id": "eaColpoReazion01",
+        "img": null,
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Via dell'Animo di Cobalto, 3° livello</em></p><p>Puoi colpire i punti di pressione per intuire informazioni cruciali su un nemico. Quando colpisci una creatura con uno degli attacchi concessi da Raffica di Colpi, puoi analizzarla. Ogni volta che una creatura analizzata ti manca con un attacco, puoi usare immediatamente la tua reazione per effettuare un colpo senz'armi contro di essa, se si trova entro la tua portata. Questo beneficio dura finché non completi un riposo breve o lungo.</p><p>Inoltre, quando analizzi una creatura, apprendi tutte le sue vulnerabilità, resistenze e immunità ai danni e le sue immunità alle condizioni.</p><hr><p><strong>Automazione.</strong> Dopo che usi Raffica di Colpi, i colpi senz'armi successivi del turno (2, o 3 con Concentrazione Superiore) sono quelli della Raffica: se colpiscono, il bersaglio riceve <em>Analizzato!</em> e in chat, solo a te e al GM, compaiono vulnerabilità, resistenze e immunità. Quando una creatura <em>Analizzata!</em> ti manca ed è entro 1,5 m, Midi ti propone la reazione <em>Colpo di reazione</em> (solo se hai la reazione libera): se la scegli parte il tuo Colpo senz'armi contro di lei. Se hai già usato la reazione, ti viene proposta Mente Mercuriale, se l'hai. Le analisi spariscono quando completi un riposo breve o lungo.</p>",
+      "chat": ""
+    },
+    "identifier": "extract-aspects",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 3
+    },
+    "properties": [],
+    "requirements": "Monk",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Analizzato!",
+      "img": "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "uz5rXkbCBAY8riiv",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "rider": {
+          "statuses": []
+        },
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Analizzato da un monaco dell'Animo di Cobalto: se manca il monaco con un attacco, il monaco può reagire con un colpo senz'armi. Dura fino al riposo breve o lungo del monaco.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "enableCondition": "",
+          "disableCondition": "",
+          "stackable": "noneName",
+          "showIcon": false,
+          "disableIncapacitated": false,
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        },
+        "world": {
+          "cobaltAnalysis": true
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!a7P0BIGSjGK8RupL.uz5rXkbCBAY8riiv"
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Estrapolare - Inizio Raffica di Colpi",
+          "event": "roll",
+          "pass": "actorPreambleComplete",
+          "macros": [
+            {
+              "macro": "// Estrapolare Informazioni (Extract Aspects) — START OF FLURRY OF BLOWS\n// Event: roll | Pass: actorPreambleComplete\nconst id = documentUtils.getIdentifier(workflow.activity) ?? '';\nif (id !== 'flurry-of-blows' && !/flurry of blows|raffica di colpi/i.test(workflow.activity?.name ?? '')) return;\nconst extra = actorUtils.getItemByIdentifier(actor, 'heightened-focus') ? 1 : 0;    // Superior Concentration (10th lvl, 2024)\nconst c = game.combat;\nconst turnKey = c?.started ? `${c.id}-${c.round}-${c.turn}` : null;\nawait documentUtils.update(document, {'flags.world.cobaltFlurry': {remaining: 2 + extra, turnKey, time: Date.now()}});\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Estrapolare - Analisi",
+          "event": "roll",
+          "pass": "actorRollFinished",
+          "macros": [
+            {
+              "macro": "// Estrapolare Informazioni (Extract Aspects) — ANALYSIS with Flurry of Blows strikes\n// Event: roll | Pass: actorRollFinished\n// Every Flurry unarmed strike (same turn, within the granted strikes) that hits analyzes the target:\n// \"Analizzato!\" effect (until your short or long rest) + in chat, to you and the GM only, vulnerabilities, resistances and immunities.\n// Animation + sound (chosen in preview). Only if Sequencer is active and CAT animations are not disabled.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Animo di Cobalto | animazione non riprodotta', error); }\n};\nconst isUnarmed = documentUtils.getIdentifier(workflow.item) === 'unarmed-strike' || workflow.item?.system?.type?.value === 'unarmed'\n    || /unarmed strike|colpo senz'armi/i.test(workflow.item?.name ?? '');\nif (!isUnarmed || workflow.activity?.type !== 'attack') return;\nconst state = document.flags?.world?.cobaltFlurry;\nif (!state?.remaining) return;\nconst c = game.combat;\nconst turnKey = c?.started ? `${c.id}-${c.round}-${c.turn}` : null;\nconst valid = turnKey ? state.turnKey === turnKey : (Date.now() - (state.time ?? 0) < 60000);\nif (!valid) return;\nawait documentUtils.update(document, {'flags.world.cobaltFlurry.remaining': state.remaining - 1});\nconst analyze = document.system.activities.get('oxPbTkzyD7ffj8sl');\nif (!analyze) return;\nconst label = (set, cfg) => [...(set ?? [])].map(k => cfg?.[k]?.label ?? k).join(', ') || 'nessuna';\nfor (const t of workflow.hitTargets) {\n    const target = t.document ?? t;\n    const a = target.actor;\n    if (!a) continue;\n    const already = a.effects.some(e => e.flags?.world?.cobaltAnalysis && (e.origin ?? '').startsWith(actor.uuid));\n    if (already) continue;                                   // already analyzed by you: nothing new to learn\n    await workflowUtils.syntheticActivityRoll(analyze, [target], {consumeUsage: false, consumeResources: false});\n    tdrFx(seq => seq.effect().file('jb2a.detect_magic.circle.blue').atLocation(target).scaleToObject(1.6).fadeOut(400), 'psfx.1st-level-spells.detect-magic.v1.001');\n    const tr = a.system.traits;\n    const owners = game.users.filter(u => u.isGM || actor.testUserPermission(u, 'OWNER')).map(u => u.id);\n    await ChatMessage.create({speaker: ChatMessage.getSpeaker({actor}), whisper: owners,\n        content: `<p><strong>${document.name}:</strong> ${a.name} è analizzato.</p><ul>`\n            + `<li><em>Vulnerabilità:</em> ${label(tr.dv?.value, CONFIG.DND5E.damageTypes)}</li>`\n            + `<li><em>Resistenze:</em> ${label(tr.dr?.value, CONFIG.DND5E.damageTypes)}</li>`\n            + `<li><em>Immunità ai danni:</em> ${label(tr.di?.value, CONFIG.DND5E.damageTypes)}</li>`\n            + `<li><em>Immunità alle condizioni:</em> ${label(tr.ci?.value, CONFIG.DND5E.conditionTypes)}</li></ul>`});\n}\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Estrapolare - Colpo di reazione",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// Estrapolare Informazioni (Extract Aspects) — REACTION STRIKE (native reaction activity)\n// Event: roll | Pass: itemRollFinished\n// Midi offers \"Colpo di reazione\" when a creature you analyzed misses you (activity condition),\n// consumes the reaction and sets the attacker as target. Here your actual Unarmed Strike against them starts.\n// Animation + sound (chosen in preview). Only if Sequencer is active and CAT animations are not disabled.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Animo di Cobalto | animazione non riprodotta', error); }\n};\nif (workflow.activity?.id !== 'eaColpoReazion01') return;\nconst target = workflow.targets.first();\nif (!target) return;\nconst strike = actorUtils.getItemByIdentifier(actor, 'unarmed-strike')\n    ?? actor.items.find(i => i.type === 'weapon' && (i.system.type?.value === 'unarmed' || /unarmed strike|colpo senz'armi/i.test(i.name)));\nconst attack = strike?.system.activities.find(a => a.type === 'attack');\nif (!attack) return genericUtils.notify(`${document.name}: non trovo il Colpo senz'armi.`, {type: 'warn', localize: false});\n// The strike is part of the reaction already spent: notReaction keeps Midi from counting it as an opportunity attack\n// (second reaction, or the \"reaction already used\" prompt if reaction enforcement is on)\nconst me = workflow.token ?? actorUtils.getFirstToken(actor);\nif (me) tdrFx(seq => seq.effect().file('jb2a.unarmed_strike.physical.01.blue').atLocation(me).stretchTo(target), 'psfx.impacts.bludgeoning.v1');\nawait workflowUtils.syntheticActivityRoll(attack, [target.document ?? target], {options: {workflowOptions: {notReaction: true}}});\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Estrapolare - Fine al riposo",
+          "event": "rest",
+          "pass": "actorShort",
+          "macros": [
+            {
+              "macro": "// Estrapolare Informazioni (Extract Aspects) — END ON REST\n// Event: rest | Pass: actorShort   (after each short or long rest of the monk)\nconst effects = [];\nconst seen = new Set();\nconst actors = [...game.actors, ...game.scenes.contents.flatMap(s => s.tokens.contents.filter(t => !t.actorLink).map(t => t.actor))].filter(Boolean);\nfor (const a of actors) {\n    if (seen.has(a.uuid)) continue;\n    seen.add(a.uuid);\n    for (const e of a.effects) if (e.flags?.world?.cobaltAnalysis && (e.origin ?? '').startsWith(actor.uuid)) effects.push(e);\n}\nfor (const e of effects) await documentUtils.deleteDocument(e).catch(() => null);\nif (effects.length) await ChatMessage.create({speaker: ChatMessage.getSpeaker({actor}),\n    content: `<p><strong>${document.name}:</strong> le analisi del monaco svaniscono con il riposo (${effects.length}).</p>`});\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "a7P0BIGSjGK8RupL",
+  "folder": "TDBl7eLYf7Vm9sre",
+  "sort": 0,
+  "_key": "!items!a7P0BIGSjGK8RupL"
+}

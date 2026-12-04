@@ -1,0 +1,135 @@
+{
+  "id": "taldorei-reborn-character-options",
+  "title": "Tal'Dorei Reborn Campaign Settings - Character Options",
+  "description": "Automated subclasses from Tal'Dorei Campaign Setting Reborn for dnd5e 2024 rules (Italian content): Path of the Juggernaut, College of Tragedy, Blood Domain, Moon Domain, Circle of Blight, Way of the Cobalt Soul, Oath of the Open Sea, Runechild, Blood Magic. Automation by Midi-QOL, DAE and Coven's Automation Toolkit.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "therealsega87",
+      "url": "https://github.com/therealsega87"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.369"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "6.0.0",
+          "verified": "6.0.6"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "dnd-players-handbook",
+        "type": "module"
+      },
+      {
+        "id": "midi-qol",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.6.15"
+        }
+      },
+      {
+        "id": "dae",
+        "type": "module",
+        "compatibility": {
+          "minimum": "14.6.10"
+        }
+      },
+      {
+        "id": "cat",
+        "type": "module",
+        "compatibility": {
+          "minimum": "0.1.8"
+        }
+      }
+    ],
+    "recommends": [
+      {
+        "id": "sequencer",
+        "type": "module",
+        "reason": "Animations and sounds of the features."
+      },
+      {
+        "id": "JB2A_DnD5e",
+        "type": "module",
+        "reason": "Animations (the Patreon version, jb2a_patreon, works too)."
+      },
+      {
+        "id": "psfx",
+        "type": "module",
+        "reason": "Sound effects."
+      }
+    ]
+  },
+  "packs": [
+    {
+      "name": "character-options",
+      "label": "Character Options",
+      "path": "packs/character-options",
+      "type": "Item",
+      "system": "dnd5e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "dnd5e": {
+          "types": [
+            "subclass",
+            "feat",
+            "spell"
+          ]
+        }
+      }
+    },
+    {
+      "name": "actors",
+      "label": "Actors",
+      "path": "packs/actors",
+      "type": "Actor",
+      "system": "dnd5e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "dnd5e": {
+          "sorting": "m"
+        }
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Tal'Dorei Reborn Campaign Settings",
+      "color": "#7a1f1f",
+      "sorting": "m",
+      "packs": [
+        "character-options",
+        "actors"
+      ]
+    }
+  ],
+  "languages": [],
+  "flags": {
+    "dnd5e": {
+      "sourceBooks": {
+        "TDCSR": "Tal'Dorei Campaign Setting Reborn"
+      }
+    }
+  },
+  "url": "https://github.com/therealsega87/taldorei-reborn-character-options",
+  "manifest": "https://github.com/therealsega87/taldorei-reborn-character-options/releases/latest/download/module.json",
+  "download": "https://github.com/therealsega87/taldorei-reborn-character-options/releases/download/v1.0.0/module.zip",
+  "esmodules": [
+    "scripts/module.mjs"
+  ]
+}

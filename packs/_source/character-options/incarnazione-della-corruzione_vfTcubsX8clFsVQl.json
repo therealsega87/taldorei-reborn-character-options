@@ -1,0 +1,332 @@
+{
+  "name": "Incarnazione della Corruzione",
+  "type": "feat",
+  "img": "icons/magic/death/hand-withered-gray.webp",
+  "system": {
+    "activities": {
+      "icPFTemporanei01": {
+        "type": "heal",
+        "_id": "icPFTemporanei01",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": false,
+          "condition": "Inizi il turno nella tua area di Contaminare la Terra"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "self",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "healing": {
+          "types": [
+            "temphp"
+          ],
+          "custom": {
+            "enabled": false
+          },
+          "scaling": {
+            "number": 1
+          },
+          "number": null,
+          "denomination": null,
+          "bonus": "@attributes.prof",
+          "modifiers": []
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "incarnazione-pf",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "name": "Incarnazione della Corruzione",
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "otherActivityId": null,
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Circolo della Rovina, 14° livello</em></p><p>Dal 14° livello la tua forma fisica assume i tratti contaminati della terra a cui sei legato. La pelle diventa cinerea e gli occhi si scuriscono o diventano completamente bianchi. Spine e speroni frastagliati spuntano dal tuo corpo, conferendoti resistenza ai danni necrotici e un bonus di +2 alla CA.</p><p>Inoltre, ogni volta che inizi il tuo turno all'interno del raggio della corruzione creata dal tuo privilegio Contaminare la Terra, puoi usare un'azione bonus per ottenere punti ferita temporanei pari al tuo bonus di competenza.</p><hr><p><strong>Automazione.</strong> +2 alla CA e resistenza al necrotico sono in scheda (effetto passivo). In combattimento, a inizio turno, se sei a terra dentro la tua area, non sei incapacitato e non hai già usato l'azione bonus, ti viene chiesto se usarla: se accetti, l'activity consuma l'azione bonus e ti dà i PF temporanei. Fuori dal combattimento usa l'activity dalla scheda.</p>",
+      "chat": ""
+    },
+    "identifier": "incarnation-of-corruption",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 14
+    },
+    "properties": [],
+    "requirements": "Druid",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Incarnazione della Corruzione",
+      "img": "icons/magic/death/hand-withered-gray.webp",
+      "origin": null,
+      "_id": "icIncarnazione01",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "_id": "icCABonus0000001",
+            "key": "system.attributes.ac.bonus",
+            "value": "2",
+            "type": "add",
+            "phase": "initial",
+            "priority": 20,
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "_id": "icResNecrotica01",
+            "key": "system.traits.dr.value",
+            "value": "necrotic",
+            "type": "add",
+            "phase": "initial",
+            "priority": 20,
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "disableCondition": "",
+          "stackable": "noneName",
+          "showIcon": false,
+          "disableIncapacitated": false,
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!vfTcubsX8clFsVQl.icIncarnazione01"
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Incarnazione - Inizio turno nell'area",
+          "event": "combat",
+          "pass": "actorTurnStart",
+          "macros": [
+            {
+              "macro": "// Incarnazione della Corruzione (Incarnation of Corruption) — TEMPORARY HP AT START OF TURN IN THE AREA\n// Event: combat | Pass: actorTurnStart   (\"token\" = the druid's token)\nif (!token || (token.elevation ?? 0) > 0) return;                            // flying is not \"in the area\"\nif (MidiQOL.checkIncapacitated?.(actor, false, false)) return;\nif (MidiQOL.hasUsedBonusAction?.(actor)) return;\nconst inside = [...(token.regions ?? [])].some(r => {\n    const source = regionUtils.getActivity(r);\n    return source?.identifier === 'contaminare-la-terra' && source.actor === actor;\n});\nif (!inside) return;\nconst activity = document.system.activities.find(a => a.identifier === 'incarnazione-pf');\nif (!activity) return;\nconst prof = actor.system.attributes.prof;\nconst userId = queryUtils.firstOwner(actor, true);\nconst accept = await dialogUtils.confirm(document.name,\n    `<p>Inizi il turno nella tua area di Contaminare la Terra.</p><p>Usi l'azione bonus per ottenere ${prof} punti ferita temporanei?</p>`, {userId});\nif (!accept) return;\nawait workflowUtils.completeActivityUse(activity, [token], {userId});\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Incarnazione - Animazione",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// Incarnazione della Corruzione (Incarnation of Corruption) — temporary HP ANIMATION\n// Event: roll | Pass: itemRollFinished\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (workflow.activity?.identifier !== 'incarnazione-pf') return;\nif (!animationUtils.sequencerCheck() || !animationUtils.jb2aCheck()) return;\nconst me = workflow.token?.document ?? actorUtils.getFirstToken(actor);\nif (!me) return;\ntdrSfx('psfx.conditions.boon.005.01');\nnew Sequence().effect().file('jb2a.energy_strands.in.green.01').atLocation(me).scaleToObject(1.8)\n    .filter('ColorMatrix', {saturate: -0.4, brightness: 0.7}).play();\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "vfTcubsX8clFsVQl",
+  "folder": "XJSn9hWohhAeuF3S",
+  "sort": 0,
+  "_key": "!items!vfTcubsX8clFsVQl"
+}

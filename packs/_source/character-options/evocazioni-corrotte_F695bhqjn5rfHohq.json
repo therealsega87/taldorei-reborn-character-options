@@ -1,0 +1,537 @@
+{
+  "name": "Evocazioni Corrotte",
+  "type": "feat",
+  "img": "icons/magic/unholy/hand-grasping-green.webp",
+  "system": {
+    "activities": {
+      "fcMorteTossica01": {
+        "type": "save",
+        "_id": "fcMorteTossica01",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": false,
+          "condition": "Una tua evocazione con Evocazioni Corrotte scende a 0 PF"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "L'evocazione esplode in una poltiglia tossica."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "units": "spec",
+          "override": false,
+          "special": "1,5 m dall'evocazione"
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "",
+            "special": "Ogni creatura entro 1,5 m dall'evocazione"
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "damage": {
+          "onSave": "none",
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 4,
+              "bonus": "",
+              "types": [
+                "necrotic"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          },
+          "visible": true
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": true,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "morte-tossica",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "name": "Morte Tossica",
+        "img": null,
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      },
+      "fcFarEsplodere01": {
+        "type": "utility",
+        "_id": "fcFarEsplodere01",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Un tuo comando fa esplodere l'evocazione."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "units": "any",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "1",
+            "special": "Una tua evocazione con Evocazioni Corrotte"
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "far-esplodere",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "name": "Far Esplodere",
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Circolo della Rovina, 10° livello</em></p><p>Dal 10° livello le creature che evochi sono deformi e gonfie di tossine. Le bestie, i folletti e i vegetali che evochi o crei con i tuoi incantesimi o privilegi di classe (compreso il virgulto della rovina) ottengono i seguenti tratti.</p><p><strong>Resilienza della Rovina.</strong> La creatura è immune ai danni necrotici e da veleno e alla condizione avvelenato.</p><p><strong>Morte Tossica.</strong> Quando la creatura scende a 0 punti ferita, esplode in una poltiglia tossica o in viscere fetide. Ogni creatura entro 1,5 metri (5 piedi) deve superare un tiro salvezza su Costituzione contro la CD dei tuoi incantesimi, altrimenti subisce danni necrotici in base al grado di sfida della creatura: GS 1/4 o inferiore 1d4; GS 1/2 1d6; GS 1 o superiore 1d8 per ogni punto di GS; nessun GS: un numero di d6 pari al tuo bonus di competenza.</p><p>Come azione puoi anche far esplodere una creatura evocata, uccidendola all'istante.</p><hr><p><strong>Automazione.</strong> Le bestie, i folletti e i vegetali che evochi ricevono l'effetto <em>Evocazioni Corrotte</em> (immunità in scheda): quelli evocati tramite CAT (il virgulto e le evocazioni di CPR/CAT) prima di comparire, quelli evocati con l'attività nativa \"Evoca\" di dnd5e subito dopo il piazzamento. A 0 PF esplodono da soli: l'activity <em>Morte Tossica</em> fa fare il TS su Costituzione con la tua CD a tutte le creature entro 1,5 m (alleati compresi), con i dadi calcolati dal GS. <em>Far Esplodere</em> (azione, bersaglio la tua evocazione) la fa esplodere e la uccide.</p><p><strong>Al tavolo.</strong> L'esplosione automatica scatta con i danni dei tiri gestiti da Midi: se azzeri i PF a mano, usa <em>Far Esplodere</em>. Gli incantesimi che creano creature senza evocarle (per esempio Animare Morti) si gestiscono al tavolo.</p>",
+      "chat": ""
+    },
+    "identifier": "foul-conjuration",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 10
+    },
+    "properties": [],
+    "requirements": "Druid",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "fcTrattiEvocaz01",
+      "name": "Evocazioni Corrotte",
+      "img": "icons/magic/unholy/hand-grasping-green.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "_id": "fcImmNecrotico01",
+            "key": "system.traits.di.value",
+            "value": "necrotic",
+            "type": "add",
+            "phase": "initial",
+            "priority": 20,
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "_id": "fcImmVeleno00001",
+            "key": "system.traits.di.value",
+            "value": "poison",
+            "type": "add",
+            "phase": "initial",
+            "priority": 20,
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "_id": "fcImmAvvelenato1",
+            "key": "system.traits.ci.value",
+            "value": "poisoned",
+            "type": "add",
+            "phase": "initial",
+            "priority": 20,
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        },
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        }
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p><strong>Resilienza della Rovina.</strong> Immune ai danni necrotici e da veleno e alla condizione avvelenato.</p><p><strong>Morte Tossica.</strong> A 0 punti ferita esplode: chi è entro 1,5 m fa un TS su Costituzione contro la CD degli incantesimi del druido o subisce danni necrotici in base al GS.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "showIcon": 1,
+      "start": null,
+      "folder": null,
+      "flags": {
+        "dae": {
+          "specialDuration": []
+        },
+        "world": {
+          "foulConjurationTemplate": true
+        },
+        "cat": {
+          "embeddedMacros": [
+            {
+              "name": "Evocazioni Corrotte - Morte Tossica",
+              "event": "roll",
+              "pass": "targetOnHit",
+              "macros": [
+                {
+                  "macro": "// Evocazioni Corrotte (Corrupted Summons) — TOXIC DEATH at 0 HP\n// Macro on the \"Evocazioni Corrotte\" effect the druid puts on their summons\n// Event: roll | Pass: targetOnHit   (after damage; priority 25: before the sapling crumbles)\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nconst creatureActor = document.parent;\nif (!creatureActor || creatureActor.system.attributes.hp.value > 0) return;\nconst data = document.flags?.world?.foulConjuration;\nif (!data || data.exploded) return;\nconst item = await fromUuid(data.itemUuid);\nconst druid = item?.actor;\nconst creature = actorUtils.getFirstToken(creatureActor);\nif (!item || !druid || !creature) return console.warn('Morte Tossica | dati mancanti', {item: !!item, druid: !!druid, creature: !!creature});\nawait documentUtils.update(document, {'flags.world.foulConjuration.exploded': true});\n\n// Dice by CR: ≤1/4 1d4, 1/2 1d6, ≥1 as many d8 as the CR, without CR as many d6 as your PB\nconst cr = creatureActor.type === 'npc' ? creatureActor.system.details?.cr : null;\nconst prof = druid.system.attributes.prof;\nconst formula = (cr === null || cr === undefined) ? `${prof}d6` : cr <= 0.25 ? '1d4' : cr <= 0.5 ? '1d6' : `${Math.floor(cr)}d8`;\n\nconst burst = item.system.activities.find(a => a.identifier === 'morte-tossica');\nif (!burst) return console.warn('Morte Tossica | activity \"morte-tossica\" non trovata');\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();   // animations: Sequencer + JB2A, not disabled in CAT\ntdrSfx('psfx.cantrips.thunderclap.v1');\nif (fxOn) new Sequence()\n    .effect().file('jb2a.liquid.splash.blue').atLocation(creature).scaleToObject(2).filter('ColorMatrix', {hue: -110, saturate: 0.3, brightness: 0.7})\n    .effect().file('jb2a.template_circle.smoke.001.complete.400px.001.greenpurple').atLocation(creature)\n        .size(creature.width + 2, {gridUnits: true}).delay(150)   // in SQUARES: the creature + 1.5 m per side\n    .play();\nconst targets = tokenUtils.findNearby(creature, 5).filter(t => t.actor && t.id !== creature.id);\nawait ChatMessage.create({speaker: ChatMessage.getSpeaker({actor: creatureActor}),\n    content: `<p><strong>Morte Tossica:</strong> ${creatureActor.name} esplode in una poltiglia tossica (${formula} necrotici, TS Costituzione).</p>`});\nif (!targets.length) return;\nconst activityData = burst.toObject();\nactivityData.damage.parts[0].custom = {enabled: true, formula};\nconst result = await workflowUtils.syntheticActivityDataRoll(activityData, item, targets, {consumeUsage: false, consumeResources: false});\n",
+                  "priority": 25,
+                  "canOverlap": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "origin": null,
+      "_key": "!items.effects!F695bhqjn5rfHohq.fcTrattiEvocaz01"
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Evocazioni Corrotte - Evocazioni CAT",
+          "event": "summon",
+          "pass": "actorPreCreate",
+          "macros": [
+            {
+              "macro": "// Evocazioni Corrotte (Corrupted Summons) — TRAITS FOR CAT SUMMONS (sapling, CPR/CAT summons)\n// Event: summon | Pass: actorPreCreate   (\"summon\" = the incoming summon, \"updates\" = its data, editable)\nconst source = await summon.getSourceActor?.();\nconst type = foundry.utils.getProperty(updates, 'system.details.type.value') ?? source?.system.details?.type?.value;\nif (!['beast', 'fey', 'plant'].includes(type)) return;\nconst effect = document.effects.find(e => e.flags?.world?.foulConjurationTemplate);\nif (!effect) return;\nconst effectData = effect.toObject();\ndelete effectData._id;\neffectData.transfer = false;\neffectData.origin = document.uuid;\nfoundry.utils.setProperty(effectData, 'flags.world', {foulConjuration: {itemUuid: document.uuid, druidUuid: actor.uuid}});\nupdates.effects = [...(updates.effects ?? source?.toObject().effects ?? []), effectData];\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Evocazioni Corrotte - Evocazioni native",
+          "event": "roll",
+          "pass": "actorRollFinished",
+          "macros": [
+            {
+              "macro": "// Evocazioni Corrotte (Corrupted Summons) — TRAITS FOR NATIVE DND5E SUMMONS\n// Event: roll | Pass: actorRollFinished   (after a summoning activity of the druid)\nif (workflow.activity?.type !== 'summon') return;\nconst effect = document.effects.find(e => e.flags?.world?.foulConjurationTemplate);\nif (!effect) return;\nconst originUuid = workflow.item?.uuid;\nconst scene = workflow.token?.document?.parent ?? canvas.scene;\nconst pending = t => t.actor && t.actor.flags?.dnd5e?.summon?.origin === originUuid\n    && ['beast', 'fey', 'plant'].includes(t.actor.system.details?.type?.value)\n    && !t.actor.effects.some(e => e.flags?.world?.foulConjuration);\n// Native placement can finish after the roll: check for a few seconds, without blocking\n(async () => {\n    for (let i = 0; i < 30; i++) {\n        for (const t of scene.tokens.filter(pending)) {\n            const effectData = effect.toObject();\n            delete effectData._id;\n            effectData.transfer = false;\n            effectData.origin = document.uuid;\n            foundry.utils.setProperty(effectData, 'flags.world', {foulConjuration: {itemUuid: document.uuid, druidUuid: actor.uuid}});\n            await documentUtils.createEmbeddedDocuments(t.actor, 'ActiveEffect', [effectData]);\n        }\n        await new Promise(r => setTimeout(r, 1000));\n    }\n})();\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Evocazioni Corrotte - Far Esplodere",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// Evocazioni Corrotte (Corrupted Summons) — DETONATE (action)\n// Event: roll | Pass: itemRollFinished\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (workflow.activity?.identifier !== 'far-esplodere') return;\nconst warn = text => genericUtils.notify(`${document.name}: ${text}`, {type: 'warn', localize: false});\nconst creature = workflow.targets.first()?.document;\nconst creatureActor = creature?.actor;\nconst effect = creatureActor?.effects.find(e => e.flags?.world?.foulConjuration?.itemUuid === document.uuid);\nif (!effect) return warn('il bersaglio deve essere una tua evocazione con Evocazioni Corrotte.');\nconst data = effect.flags.world.foulConjuration;\nif (data.exploded) return;\nawait documentUtils.update(effect, {'flags.world.foulConjuration.exploded': true});\n\nconst cr = creatureActor.type === 'npc' ? creatureActor.system.details?.cr : null;\nconst prof = actor.system.attributes.prof;\nconst formula = (cr === null || cr === undefined) ? `${prof}d6` : cr <= 0.25 ? '1d4' : cr <= 0.5 ? '1d6' : `${Math.floor(cr)}d8`;\nconst burst = document.system.activities.find(a => a.identifier === 'morte-tossica');\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();   // animations: Sequencer + JB2A, not disabled in CAT\ntdrSfx('psfx.cantrips.thunderclap.v1');\nif (fxOn) new Sequence()\n    .effect().file('jb2a.liquid.splash.blue').atLocation(creature).scaleToObject(2).filter('ColorMatrix', {hue: -110, saturate: 0.3, brightness: 0.7})\n    .effect().file('jb2a.template_circle.smoke.001.complete.400px.001.greenpurple').atLocation(creature)\n        .size(creature.width + 2, {gridUnits: true}).delay(150)   // in SQUARES: the creature + 1.5 m per side\n    .play();\nconst targets = tokenUtils.findNearby(creature, 5).filter(t => t.actor && t.id !== creature.id);\nawait ChatMessage.create({speaker: ChatMessage.getSpeaker({actor: creatureActor}),\n    content: `<p><strong>Morte Tossica:</strong> ${creatureActor.name} esplode su tuo comando (${formula} necrotici, TS Costituzione).</p>`});\nif (burst && targets.length) {\n    const activityData = burst.toObject();\n    activityData.damage.parts[0].custom = {enabled: true, formula};\n    await workflowUtils.syntheticActivityDataRoll(activityData, document, targets, {consumeUsage: false, consumeResources: false});\n}\n// The creature dies: CAT summons vanish, others stay at 0 HP (dead)\nconst summon = summonUtils.getSummonData(creatureActor);\nif (summon) await summonUtils.deleteSummon(summon);\nelse {\n    await documentUtils.update(creatureActor, {'system.attributes.hp.value': 0});\n    if (!creatureActor.statuses.has('dead')) await creatureActor.toggleStatusEffect('dead', {active: true, overlay: true});\n}\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "F695bhqjn5rfHohq",
+  "folder": "XJSn9hWohhAeuF3S",
+  "sort": 0,
+  "_key": "!items!F695bhqjn5rfHohq"
+}

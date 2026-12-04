@@ -1,0 +1,132 @@
+{
+  "name": "Forma della Rovina",
+  "type": "feat",
+  "img": "icons/creatures/abilities/stinger-spine-horn-blood.webp",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Circolo della Rovina, 3° livello</em></p><p>La tua forma fisica inizia a mostrare gli effetti della corruzione che brandisci: vene annerite sulla pelle, protuberanze ossee nodose o altri fenomeni inquietanti. Ottieni competenza nell'abilità Intimidire (Carisma).</p><p>Inoltre, mentre sei trasformato dalla tua Forma Selvatica, ottieni un bonus di +2 alla CA, perché spine nodose sporgono dal tuo corpo. La tua forma bestiale ottiene anche scurovisione con raggio di 18 metri (60 piedi), o 18 metri aggiuntivi se ha già quel senso.</p><hr><p><strong>Automazione.</strong> La competenza in Intimidire la dà la sottoclasse. L'effetto <em>Forma della Rovina</em> segue la Forma Selvatica (dnd5e la conserva perché è un privilegio) ed è attivo solo mentre sei trasformato: è una condizione nativa dell'effetto di dnd5e 6.</p>",
+      "chat": ""
+    },
+    "identifier": "blighted-shape",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 3
+    },
+    "properties": [],
+    "requirements": "Druid",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "frFormaRovina001",
+      "name": "Forma della Rovina",
+      "img": "icons/creatures/abilities/stinger-spine-horn-blood.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "_id": "frCA000000000000",
+            "key": "system.attributes.ac.bonus",
+            "type": "add",
+            "value": "2",
+            "phase": "initial",
+            "priority": 20,
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "_id": "frScurovisione01",
+            "key": "system.attributes.senses.ranges.darkvision",
+            "type": "add",
+            "value": "60",
+            "phase": "initial",
+            "priority": 20,
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "conditions": "{\"k\": \"flags.dnd5e.isPolymorphed\", \"v\": true}",
+        "rider": {
+          "statuses": []
+        },
+        "magical": false,
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        }
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>In Forma Selvatica: CA +2 e scurovisione 18 m (o +18 m se la forma ne ha già).</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "showIcon": 1,
+      "start": null,
+      "folder": null,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "stackable": "noneName",
+          "showIcon": false,
+          "specialDuration": []
+        }
+      },
+      "origin": null,
+      "_key": "!items.effects!UUgSvTWr6NGXHy3Y.frFormaRovina001"
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "UUgSvTWr6NGXHy3Y",
+  "folder": "XJSn9hWohhAeuF3S",
+  "sort": 0,
+  "_key": "!items!UUgSvTWr6NGXHy3Y"
+}

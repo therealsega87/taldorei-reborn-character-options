@@ -1,0 +1,422 @@
+{
+  "name": "Sfortuna Incombente",
+  "type": "feat",
+  "img": "icons/magic/control/fear-fright-monster-grin-green.webp",
+  "system": {
+    "activities": {
+      "siSfidareFato001": {
+        "type": "utility",
+        "_id": "siSfidareFato001",
+        "name": "Sfidare il Fato",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "Dopo un tuo tiro per colpire o tiro salvezza (+10)"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Strappa il trionfo al destino: +10 al tiro, ma la sventura incombe."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "siSventuraEff001",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "uuid": null
+          }
+        ],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "midiProperties": {
+          "identifier": "sfidare-il-fato",
+          "automationOnly": false,
+          "confirmTargets": "default"
+        }
+      },
+      "siRitornoSorte01": {
+        "type": "utility",
+        "_id": "siRitornoSorte01",
+        "name": "Ritorno della Sorte",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "Scendi a 0 punti ferita"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "-1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Precipitando nel baratro, il fato torna a sorridere: Sfortuna Incombente è di nuovo disponibile."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "midiProperties": {
+          "identifier": "ritorno-della-sorte",
+          "automationOnly": false,
+          "confirmTargets": "default"
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "max": "1",
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Collegio della Tragedia, 6° livello</em></p><p>Dal 6° livello le tue parole possono piegare il fato, strappando un trionfo alla promessa di una futura disperazione. Quando effettui un tiro per colpire o un tiro salvezza, puoi ottenere un bonus di +10 al tiro, ma il successivo tiro per colpire o tiro salvezza che effettui subisce una penalità di −10. Se non viene applicata, questa penalità svanisce quando completi un riposo breve o lungo.</p><p>Non puoi usare di nuovo questo privilegio finché non completi un riposo breve o lungo, o finché non scendi a 0 punti ferita.</p><hr><p><strong>Automazione.</strong> Dopo un tuo tiro per colpire o tiro salvezza, la finestra dei bonus offre il +10 (come la Bardic Inspiration). Se lo scegli, <em>Sfidare il Fato</em> consuma l'utilizzo e ti applica <em>Sventura Imminente</em>: −10 automatico al prossimo tiro per colpire o tiro salvezza, poi l'effetto si rimuove da solo (o al riposo). Quando scendi a 0 PF per danni, <em>Ritorno della Sorte</em> ricarica l'utilizzo. I TS contro la morte non offrono il +10; i danni applicati a mano non ricaricano l'utilizzo.</p>",
+      "chat": ""
+    },
+    "identifier": "impending-misfortune",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 6
+    },
+    "properties": [],
+    "requirements": "Collegio della Tragedia 6",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "siSventuraEff001",
+      "name": "Sventura Imminente",
+      "img": "systems/dnd5e/icons/svg/statuses/cursed.svg",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.optional.sventuraImminente.label",
+            "type": "override",
+            "value": "Sventura Imminente (−10)",
+            "phase": "initial",
+            "priority": 20,
+            "_id": "siChgLabel000001",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.midi-qol.optional.sventuraImminente.attack.all",
+            "type": "override",
+            "value": "-10",
+            "phase": "initial",
+            "priority": 20,
+            "_id": "siChgAttack00001",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.midi-qol.optional.sventuraImminente.save.all",
+            "type": "override",
+            "value": "-10",
+            "phase": "initial",
+            "priority": 20,
+            "_id": "siChgSave0000001",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.midi-qol.optional.sventuraImminente.force",
+            "type": "override",
+            "value": "true",
+            "phase": "initial",
+            "priority": 20,
+            "_id": "siChgForce000001",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "transfer": false,
+      "statuses": [],
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Il prossimo tiro per colpire o tiro salvezza subisce −10, poi l'effetto termina. Svanisce con un riposo breve o lungo.</p>",
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "sort": 0,
+      "origin": null,
+      "flags": {
+        "dae": {
+          "specialDuration": [
+            "shortRest"
+          ],
+          "stackable": "noneName"
+        },
+        "cat": {
+          "embeddedMacros": [
+            {
+              "name": "Sventura - Animazione attiva",
+              "event": "effect",
+              "pass": "created",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\n// --- Animations (JB2A via Sequencer): only if Sequencer and JB2A are active and CAT animations are not disabled ---\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (!animationUtils.sequencerCheck() || !animationUtils.jb2aCheck()) return;\nconst fxEffect = typeof effect !== 'undefined' ? effect : document;\nif (!(fxEffect.parent instanceof Actor)) return;   // effect still on the item (template), not on a creature: no animation\nconst fxToken = (typeof token !== 'undefined' && token) || actorUtils.getFirstToken(fxEffect.parent);\nif (!fxToken) return;\nconst name = `tragedia-${fxEffect.id}`;\nif (Sequencer.EffectManager.getEffects({name}).length) return;\ntdrSfx('psfx.conditions.generic-layer.002');\nnew Sequence().effect().file('jb2a.markers.horror.purple.02').attachTo(fxToken).scaleToObject(1.2).opacity(0.5).persist().name(name).play();\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Sventura - Animazione fine",
+              "event": "effect",
+              "pass": "deleted",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (!animationUtils.sequencerCheck()) return;\nconst fxEffect = typeof effect !== 'undefined' ? effect : document;\nif (!(fxEffect.parent instanceof Actor)) return;   // effect still on the item (template), not on a creature: no animation\nconst fxToken = (typeof token !== 'undefined' && token) || actorUtils.getFirstToken(fxEffect.parent);\nconst name = `tragedia-${fxEffect.id}`;\nif (Sequencer.EffectManager.getEffects({name}).length) await Sequencer.EffectManager.endEffects({name});\n// The curse is shown only in combat (at rest the penalty fades without a scene)\nif (!animationUtils.jb2aCheck() || !game.combat?.started || !fxToken) return;\ntdrSfx('psfx.conditions.generic-layer.002');\nnew Sequence().effect().file('jb2a.condition.curse.01.001.red').atLocation(fxToken).scaleToObject(1.4).play();\n",
+                  "priority": 50
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_key": "!items.effects!YmGH5lI7OdcwG369.siSventuraEff001"
+    }
+  ],
+  "flags": {
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Sfortuna - Bonus attacco",
+          "event": "roll",
+          "pass": "actorOptionalBonusAttack",
+          "macros": [
+            {
+              "macro": "// Sfortuna Incombente (Impending Misfortune) — College of Tragedy (lvl 6) — +10 OFFER\n// Event: roll | Pass: actorOptionalBonusAttack   (attack rolls)\n// Event: save | Pass: actorOptionalBonus         (saving throws)\n// Offers a +10 tied to the \"Sfidare il Fato\" activity in CAT's bonus dialog.\n// If the player chooses it, CAT starts the activity: use consumption + \"Sventura Imminente\" effect (−10 to the next roll).\n// \"postResult\" phase: like the 2024 Bardic Inspiration, the bard decides after seeing the roll's outcome.\n\nif (!document.system.uses?.value) return;                      // already used\nconst activity = document.system.activities.find(a => a.identifier === 'sfidare-il-fato')\n    ?? document.system.activities.find(a => a.type === 'utility' && !a.flags.cat?.hidden);\nif (!activity) return;\n\nreturn new D20Bonus(activity, {formula: '10', phase: constants.bonusPhases.postResult}).withDefaultOnUse();\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Sfortuna - Bonus TS",
+          "event": "save",
+          "pass": "actorOptionalBonus",
+          "macros": [
+            {
+              "macro": "// Sfortuna Incombente (Impending Misfortune) — College of Tragedy (lvl 6) — +10 OFFER\n// Event: roll | Pass: actorOptionalBonusAttack   (attack rolls)\n// Event: save | Pass: actorOptionalBonus         (saving throws)\n// Offers a +10 tied to the \"Sfidare il Fato\" activity in CAT's bonus dialog.\n// If the player chooses it, CAT starts the activity: use consumption + \"Sventura Imminente\" effect (−10 to the next roll).\n// \"postResult\" phase: like the 2024 Bardic Inspiration, the bard decides after seeing the roll's outcome.\n\nif (!document.system.uses?.value) return;                      // already used\nconst activity = document.system.activities.find(a => a.identifier === 'sfidare-il-fato')\n    ?? document.system.activities.find(a => a.type === 'utility' && !a.flags.cat?.hidden);\nif (!activity) return;\n\nreturn new D20Bonus(activity, {formula: '10', phase: constants.bonusPhases.postResult}).withDefaultOnUse();\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Sfortuna - Ricarica a 0 PF",
+          "event": "roll",
+          "pass": "targetDamageComplete",
+          "macros": [
+            {
+              "macro": "// Sfortuna Incombente (Impending Misfortune) — RECHARGE AT 0 HP\n// Event: roll | Pass: targetDamageComplete\n// When the bard drops from above 0 to 0 HP with the use spent, starts the \"Ritorno della Sorte\" activity (consumption −1 = recharge).\n\nif (typeof ditem === 'undefined' || typeof targetToken === 'undefined') return;\nconst bard = document.actor;\nif (!bard || targetToken?.actor !== bard) return;               // the damage concerns another creature\nif (!(ditem.oldHP > 0) || ditem.newHP > 0) return;              // didn't just drop to 0 HP\nif (!document.system.uses?.spent) return;                       // nothing to recharge\n\nconst recharge = document.system.activities.find(a => a.identifier === 'ritorno-della-sorte')\n    ?? document.system.activities.find(a => a.flags.cat?.hidden);\nif (!recharge) return;\n\nawait workflowUtils.completeActivityUse(recharge);\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Sfortuna - Animazione +10",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// --- Animations (JB2A via Sequencer): only if Sequencer and JB2A are active and CAT animations are not disabled ---\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (!animationUtils.sequencerCheck() || !animationUtils.jb2aCheck()) return;\nif (workflow.activity?.id !== 'siSfidareFato001') return;\nconst at = workflow.token ?? actorUtils.getFirstToken(workflow.actor);\nif (!at) return;\ntdrSfx('psfx.conditions.boon.003.01');\nnew Sequence().effect().file('jb2a.condition.boon.01.001.green').atLocation(at).scaleToObject(1.4).filter('ColorMatrix', {hue: -60}).play();\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "YmGH5lI7OdcwG369",
+  "folder": "ijctHUSbDo5ours6",
+  "sort": 0,
+  "_key": "!items!YmGH5lI7OdcwG369"
+}

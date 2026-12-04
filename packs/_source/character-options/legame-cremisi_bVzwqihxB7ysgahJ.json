@@ -1,0 +1,973 @@
+{
+  "name": "Legame Cremisi",
+  "type": "feat",
+  "img": "icons/magic/life/heart-shadow-red.webp",
+  "system": {
+    "description": {
+      "value": "<p><em>Dominio del Sangue, 3° livello — Channel Divinity</em></p><p>Puoi usare il tuo Channel Divinity per creare un legame soprannaturale con una creatura che puoi vedere, o con una creatura di cui possiedi un campione di sangue. Il legame dura 1 ora o finché la tua concentrazione non si interrompe (come se ti concentrassi su un incantesimo).</p><p>Finché il legame è attivo, puoi usare un'azione per conoscere la distanza e la direzione approssimative della creatura rispetto a te, oltre ai suoi punti ferita attuali e alle condizioni che la affliggono, purché si trovi entro 10 miglia da te. In alternativa, puoi usare la tua azione per tentare di connetterti ai sensi della creatura. Subisci 2d6 danni necrotici e la creatura effettua un tiro salvezza su Costituzione contro la CD dei tuoi incantesimi. Se lo supera, il legame termina. Se lo fallisce, puoi scegliere di vedere oppure di sentire attraverso i sensi della creatura per un numero di minuti pari al tuo modificatore di Saggezza (minimo 1 minuto). Durante questo tempo sei accecato o assordato (rispettivamente) rispetto ai tuoi sensi. Quando la connessione termina, il legame si perde.</p><p>Qualunque sia l'esito, la creatura avverte un'ondata di inquietudine quando effettua questo tiro salvezza.</p><hr><p><strong>Automazione.</strong> <em>Legame Cremisi</em> consuma 1 uso del Channel Divinity, ti fa concentrare per 1 ora e applica il legame alla creatura (se la concentrazione si rompe, il legame sparisce). <em>Percepire il Legame</em> sussurra a te e al GM distanza, direzione, PF e condizioni della creatura. <em>Connessione dei Sensi</em> (bersaglia la creatura legata) ti infligge 2d6 necrotici e chiede il suo TS: se lo supera il legame si spezza; se lo fallisce scegli vista o udito e diventi accecato o assordato per max(1, mod. Saggezza) minuti, poi il legame si perde. La creatura riceve un messaggio di inquietudine.</p><p><strong>Al tavolo.</strong> Ciò che vedi o senti attraverso la creatura lo descrive il GM. Il legame tramite campione di sangue e le distanze fuori dalla scena si gestiscono a voce.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "type": {
+      "value": "class",
+      "subtype": "channelDivinity"
+    },
+    "prerequisites": {
+      "level": 3,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Cleric",
+    "activities": {
+      "cbLegameCremisi1": {
+        "type": "utility",
+        "_id": "cbLegameCremisi1",
+        "name": "Legame Cremisi",
+        "img": "icons/magic/life/heart-shadow-red.webp",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "channel-divinity",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Un filo cremisi lega il tuo sangue a quello della creatura."
+        },
+        "duration": {
+          "value": "1",
+          "units": "hour",
+          "concentration": true,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "cbEffLegame00001",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "uuid": null
+          }
+        ],
+        "flags": {},
+        "range": {
+          "units": "any",
+          "special": "Una creatura che vedi o di cui possiedi un campione di sangue",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "midiProperties": {
+          "identifier": "legame-cremisi",
+          "automationOnly": false,
+          "confirmTargets": "default"
+        }
+      },
+      "cbPercepire00001": {
+        "type": "utility",
+        "_id": "cbPercepire00001",
+        "name": "Percepire il Legame",
+        "img": "icons/magic/perception/eye-slit-red-orange.webp",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": false,
+          "condition": "Mentre il legame è attivo"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Senti il battito della creatura legata."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "midiProperties": {
+          "identifier": "percepire-il-legame",
+          "automationOnly": false,
+          "confirmTargets": "default"
+        }
+      },
+      "cbConnessione001": {
+        "type": "save",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": false,
+          "condition": "Mentre il legame è attivo"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Ti protendi attraverso il legame verso i sensi della creatura."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "units": "any",
+          "special": "Entro 10 miglia",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "damage": {
+          "onSave": "none",
+          "critical": {
+            "allow": false
+          },
+          "parts": []
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          },
+          "visible": true
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "connessione-dei-sensi",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "name": "Connessione dei Sensi",
+        "_id": "cbConnessione001",
+        "img": "icons/magic/perception/eye-slit-red-orange.webp",
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
+      },
+      "cbTributoSangue1": {
+        "type": "damage",
+        "_id": "cbTributoSangue1",
+        "name": "Tributo di Sangue",
+        "img": "icons/skills/wounds/blood-cells-vessel-red-orange.webp",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "Usando Connessione dei Sensi"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Il legame esige il suo prezzo."
+        },
+        "duration": {
+          "value": "1",
+          "units": "minute",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "damage": {
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "number": 2,
+              "denomination": 6,
+              "bonus": "",
+              "types": [
+                "necrotic"
+              ],
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              },
+              "modifiers": []
+            }
+          ]
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "midiProperties": {
+          "identifier": "tributo-di-sangue",
+          "automationOnly": false,
+          "confirmTargets": "default"
+        }
+      },
+      "cbVistaCondivis1": {
+        "type": "utility",
+        "_id": "cbVistaCondivis1",
+        "name": "Vista Condivisa",
+        "img": "systems/dnd5e/icons/svg/statuses/blinded.svg",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "Connessione dei Sensi riuscita"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "max(1, @abilities.wis.mod)",
+          "units": "minute",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "cbEffVista000001",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "uuid": null
+          }
+        ],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "midiProperties": {
+          "identifier": "vista-condivisa",
+          "automationOnly": false,
+          "confirmTargets": "default"
+        }
+      },
+      "cbUditoCondivis1": {
+        "type": "utility",
+        "_id": "cbUditoCondivis1",
+        "name": "Udito Condiviso",
+        "img": "systems/dnd5e/icons/svg/statuses/deafened.svg",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": false,
+          "condition": "Connessione dei Sensi riuscita"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "max(1, @abilities.wis.mod)",
+          "units": "minute",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "cbEffUdito000001",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "uuid": null
+          }
+        ],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "self",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "midiProperties": {
+          "identifier": "udito-condiviso",
+          "automationOnly": false,
+          "confirmTargets": "default"
+        }
+      }
+    },
+    "enchant": {},
+    "identifier": "crimson-bond",
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "cbEffLegame00001",
+      "name": "Legame Cremisi",
+      "img": "icons/magic/life/heart-shadow-red.webp",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "transfer": false,
+      "statuses": [],
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Un legame di sangue unisce questa creatura a un chierico del Dominio del Sangue.</p>",
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "durationExpression": "",
+          "showIcon": true
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_stats": {},
+      "origin": null,
+      "_key": "!items.effects!bVzwqihxB7ysgahJ.cbEffLegame00001"
+    },
+    {
+      "_id": "cbEffVista000001",
+      "name": "Vista Condivisa",
+      "img": "systems/dnd5e/icons/svg/statuses/blinded.svg",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "transfer": false,
+      "statuses": [
+        "blinded"
+      ],
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Vedi attraverso gli occhi della creatura legata: rispetto ai tuoi sensi sei accecato. Quando finisce, il legame si perde.</p>",
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "durationExpression": "max(1, @abilities.wis.mod) * 60",
+          "showIcon": true
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "embeddedMacros": [
+            {
+              "name": "Legame - Fine Connessione",
+              "event": "effect",
+              "pass": "deleted",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\n// Legame Cremisi (Crimson Bond) — END OF THE CONNECTION\n// Event: effect | Pass: deleted   (macro on the \"Vista Condivisa\" and \"Udito Condiviso\" effects)\n// When the senses connection ends, the bond is lost: ends the cleric's concentration.\n\nif (!actor) return;\nconst bond = actorUtils.getItemByIdentifier(actor, 'crimson-bond');\nif (!bond) return;\nawait effectUtils.endConcentration(actor, bond);\n",
+                  "priority": 50
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_stats": {},
+      "origin": null,
+      "_key": "!items.effects!bVzwqihxB7ysgahJ.cbEffVista000001"
+    },
+    {
+      "_id": "cbEffUdito000001",
+      "name": "Udito Condiviso",
+      "img": "systems/dnd5e/icons/svg/statuses/deafened.svg",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "disabled": false,
+      "transfer": false,
+      "statuses": [
+        "deafened"
+      ],
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Senti attraverso le orecchie della creatura legata: rispetto ai tuoi sensi sei assordato. Quando finisce, il legame si perde.</p>",
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "durationExpression": "max(1, @abilities.wis.mod) * 60",
+          "showIcon": true
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "embeddedMacros": [
+            {
+              "name": "Legame - Fine Connessione",
+              "event": "effect",
+              "pass": "deleted",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\n// Legame Cremisi (Crimson Bond) — END OF THE CONNECTION\n// Event: effect | Pass: deleted   (macro on the \"Vista Condivisa\" and \"Udito Condiviso\" effects)\n// When the senses connection ends, the bond is lost: ends the cleric's concentration.\n\nif (!actor) return;\nconst bond = actorUtils.getItemByIdentifier(actor, 'crimson-bond');\nif (!bond) return;\nawait effectUtils.endConcentration(actor, bond);\n",
+                  "priority": 50
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_stats": {},
+      "origin": null,
+      "_key": "!items.effects!bVzwqihxB7ysgahJ.cbEffUdito000001"
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Legame - Percepire",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// Legame Cremisi (Crimson Bond) — SENSE THE BOND\n// Event: roll | Pass: itemRollFinished   (use of this same item: CAT uses the \"item\" passes, not \"actor\")\n// After the \"Percepire il Legame\" activity: whispers to the cleric and the GM distance, direction, HP and conditions of the bound creature.\n\n// workflow.item is a copy of the item (dnd5e creates one per use): compare the uuid, not the object\nif (typeof workflow === 'undefined' || workflow?.item?.uuid !== document.uuid) return;\nif (workflow.activity?.identifier !== 'percepire-il-legame') return;\n\nconst BOND = 'Legame Cremisi';\nconst whisper = game.users.filter(u => u.isGM || actor.testUserPermission(u, 'OWNER')).map(u => u.id);\nconst say = content => ChatMessage.create({speaker: ChatMessage.getSpeaker({actor}), whisper, content: `<p><strong>${document.name}</strong></p>${content}`});\n\n// Bound creature: look for the bond effect created by this item, in all scenes and world actors\n// Bond effect created by this item. The origin can be in e.origin or e.system.origin (dnd5e 6),\n// and as the item's or activity's uuid: it just needs to contain this item's id.\nconst originOf = e => [e.origin, e.system?.origin?.item, e.system?.origin?.activity].filter(Boolean).join(' ');\nconst isBond = e => e.name === BOND && (!originOf(e) || originOf(e).includes(document.id));\nlet bondedToken = null, bondedActor = null;\nfor (const scene of game.scenes) {\n    bondedToken = scene.tokens.find(t => t.actor?.effects.some(isBond));\n    if (bondedToken) { bondedActor = bondedToken.actor; break; }\n}\nbondedActor ??= game.actors.find(a => a.effects.some(isBond));\nif (!bondedActor) { await say('<p>Non hai alcun legame attivo.</p>'); return; }\n\nconst hp = bondedActor.system.attributes?.hp ?? {};\nconst conditions = [...bondedActor.statuses]\n    .map(s => CONFIG.statusEffects.find(c => c.id === s)?.name).filter(Boolean)\n    .map(n => game.i18n.localize(n));\nconst lines = [`<p><strong>${bondedActor.name}</strong>: ${hp.value ?? '?'}/${hp.max ?? '?'} PF${hp.temp ? ` (+${hp.temp} temporanei)` : ''}.</p>`,\n    `<p>Condizioni: ${conditions.length ? conditions.join(', ') : 'nessuna'}.</p>`];\n\nconst myToken = token?.document ?? token ?? actorUtils.getTokens(actor)[0];\nif (bondedToken && myToken && bondedToken.parent === myToken.parent) {\n    const feet = tokenUtils.getDistance(myToken, bondedToken);\n    if (feet > 52800) lines.unshift('<p>La creatura è oltre 10 miglia: il legame non ti dice nulla.</p>');\n    else {\n        const a = myToken.getCenterPoint(), b = bondedToken.getCenterPoint();\n        const angle = (Math.atan2(b.x - a.x, a.y - b.y) * 180 / Math.PI + 360) % 360;\n        const dirs = ['nord', 'nord-est', 'est', 'sud-est', 'sud', 'sud-ovest', 'ovest', 'nord-ovest'];\n        const dir = dirs[Math.round(angle / 45) % 8];\n        lines.unshift(`<p>Distanza: circa ${Math.round(feet)} piedi, direzione ${dir}.</p>`);\n    }\n} else {\n    lines.unshift('<p>La creatura non è in questa scena: distanza e direzione si stabiliscono al tavolo (entro 10 miglia).</p>');\n}\nawait say(lines.join(''));\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Legame - Connessione (prima)",
+          "event": "roll",
+          "pass": "itemPreambleComplete",
+          "macros": [
+            {
+              "macro": "// Legame Cremisi (Crimson Bond) — SENSES CONNECTION (before the saving throw)\n// Event: roll | Pass: itemPreambleComplete   (use of this same item: CAT uses the \"item\" passes, not \"actor\")\n// Checks the target is the bound creature, then starts \"Tributo di Sangue\" (2d6 necrotic to the cleric).\n\n// workflow.item is a copy of the item (dnd5e creates one per use): compare the uuid, not the object\nif (typeof workflow === 'undefined' || workflow?.item?.uuid !== document.uuid) return;\nif (workflow.activity?.identifier !== 'connessione-dei-sensi') return;\n\nconst BOND = 'Legame Cremisi';\n// Bond effect created by this item. The origin can be in e.origin or e.system.origin (dnd5e 6),\n// and as the item's or activity's uuid: it just needs to contain this item's id.\nconst originOf = e => [e.origin, e.system?.origin?.item, e.system?.origin?.activity].filter(Boolean).join(' ');\nconst isBond = e => e.name === BOND && (!originOf(e) || originOf(e).includes(document.id));\nconst target = [...(workflow.targets ?? [])].map(t => t.document ?? t)[0];\nif (!target?.actor?.effects.some(isBond)) {\n    genericUtils.notify(`${document.name}: il bersaglio non è la creatura legata. Bersaglia la creatura con l'effetto \"${BOND}\".`, {type: 'warn', localize: false});\n    workflowUtils.setWorkflowProperty(workflow, 'crimsonBondInvalid', true);\n    return;\n}\n\nconst tribute = document.system.activities.find(a => a.identifier === 'tributo-di-sangue');\nconst myToken = token?.document ?? token ?? actorUtils.getTokens(actor)[0];\nif (tribute && myToken) await workflowUtils.syntheticActivityRoll(tribute, [myToken], {consumeUsage: false, consumeResources: false});\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Legame - Connessione (dopo)",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// Legame Cremisi (Crimson Bond) — SENSES CONNECTION (after the saving throw)\n// Event: roll | Pass: itemRollFinished   (use of this same item: CAT uses the \"item\" passes, not \"actor\")\n// Save passed: the bond ends. Save failed: the cleric chooses sight or hearing, the effect is applied (blinded/deafened)\n// linked to the bond's concentration. In both cases the creature feels a wave of unease.\n\n// workflow.item is a copy of the item (dnd5e creates one per use): compare the uuid, not the object\nif (typeof workflow === 'undefined' || workflow?.item?.uuid !== document.uuid) return;\nif (workflow.activity?.identifier !== 'connessione-dei-sensi') return;\nif (workflowUtils.getWorkflowProperty(workflow, 'crimsonBondInvalid')) return;\n\nconst target = [...(workflow.targets ?? [])].map(t => t.document ?? t)[0];\nif (!target?.actor) return;\n\n// Unease: to whoever controls the creature and to the GM\nconst targetWhisper = game.users.filter(u => u.isGM || target.actor.testUserPermission(u, 'OWNER')).map(u => u.id);\nawait ChatMessage.create({\n    speaker: ChatMessage.getSpeaker({actor: target.actor}), whisper: targetWhisper,\n    content: `<p><strong>${target.actor.name}</strong> avverte un'improvvisa ondata di inquietudine.</p>`\n});\n\nconst myWhisper = game.users.filter(u => u.isGM || actor.testUserPermission(u, 'OWNER')).map(u => u.id);\nconst failed = [...(workflow.failedSaves ?? [])].some(t => (t.document ?? t) === target);\nif (!failed) {\n    await effectUtils.endConcentration(actor, document);\n    await ChatMessage.create({speaker: ChatMessage.getSpeaker({actor}), whisper: myWhisper,\n        content: `<p><strong>${document.name}:</strong> ${target.actor.name} respinge la connessione. Il legame si spezza.</p>`});\n    return;\n}\n\nconst choice = await dialogUtils.buttonDialog(document.name,\n    `${target.actor.name} non resiste. Attraverso quale senso vuoi percepire?`,\n    [['Vista (sei accecato)', 'vista-condivisa'], ['Udito (sei assordato)', 'udito-condiviso']],\n    {userId: queryUtils.firstOwner(actor, true)});\nconst sense = document.system.activities.find(a => a.identifier === (choice || 'vista-condivisa'));\nconst myToken = token?.document ?? token ?? actorUtils.getTokens(actor)[0];\nif (!sense || !myToken) return;\nawait workflowUtils.syntheticActivityRoll(sense, [myToken], {consumeUsage: false, consumeResources: false});\n\n// Links the senses effect to concentration: if concentration breaks, the connection ends too\nconst concentration = effectUtils.getConcentrationEffect(actor, document);\nconst senseEffect = actor.effects.find(e => ['Vista Condivisa', 'Udito Condiviso'].includes(e.name));\nif (concentration && senseEffect) {\n    const dependents = concentration.getFlag('dnd5e', 'dependents') ?? [];\n    if (!dependents.some(d => d.uuid === senseEffect.uuid))\n        await concentration.setFlag('dnd5e', 'dependents', [...dependents, {uuid: senseEffect.uuid}]);\n}\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Legame - Animazione legame",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// --- Animations and sounds (JB2A + PSFX via Sequencer) ---\n// They run only if Sequencer and JB2A are active and CAT animations are not disabled.\n// The sound is looked up in the Sequencer database (free \"psfx\" or Patreon version): skipped if missing.\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();\nif (!fxOn) return;\nconst sfxSpaces = fxOn ? [...new Set(['psfx', 'psfx-patreon',\n    ...game.modules.filter(m => m.active && /psfx/i.test(m.id)).map(m => m.id),\n    ...Object.keys(Sequencer.Database.entries ?? {}).filter(k => /psfx/i.test(k))])] : [];\nconst sfx = path => sfxSpaces.map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\nconst addSound = (seq, path, volume, delay = 0) => { const file = sfx(path); if (file) seq.sound().file(file).volume(volume).delay(delay); return seq; };\nconst grey = {saturate: -1, brightness: 0.9};\nconst blood = {hue: 120, saturate: 0.4, brightness: 0.8};\nconst red = {hue: 80, saturate: 0.3};\nif (workflow.activity?.id !== 'cbLegameCremisi1') return;\nconst me = workflow.token?.document ?? actorUtils.getFirstToken(workflow.actor);\nfor (const t of workflow.targets) {\n    const seq = new Sequence();\n    if (me) seq.effect().file('jb2a.energy_strands.range.standard.purple.01').atLocation(me).stretchTo(t).filter('ColorMatrix', red);\n    seq.effect().file('jb2a.markers.chain.standard.complete.02.red').atLocation(t).scaleToObject(1.3).delay(600);\n    addSound(seq, 'psfx.cantrips.toll-the-dead.rasping-whispers.001', 0.6);\n    seq.play();\n}\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Legame - Animazione percepire",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// --- Animations and sounds (JB2A + PSFX via Sequencer) ---\n// They run only if Sequencer and JB2A are active and CAT animations are not disabled.\n// The sound is looked up in the Sequencer database (free \"psfx\" or Patreon version): skipped if missing.\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();\nif (!fxOn) return;\nconst sfxSpaces = fxOn ? [...new Set(['psfx', 'psfx-patreon',\n    ...game.modules.filter(m => m.active && /psfx/i.test(m.id)).map(m => m.id),\n    ...Object.keys(Sequencer.Database.entries ?? {}).filter(k => /psfx/i.test(k))])] : [];\nconst sfx = path => sfxSpaces.map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\nconst addSound = (seq, path, volume, delay = 0) => { const file = sfx(path); if (file) seq.sound().file(file).volume(volume).delay(delay); return seq; };\nconst grey = {saturate: -1, brightness: 0.9};\nconst blood = {hue: 120, saturate: 0.4, brightness: 0.8};\nconst red = {hue: 80, saturate: 0.3};\nif (workflow.activity?.id !== 'cbPercepire00001') return;\nconst me = workflow.token?.document ?? actorUtils.getFirstToken(workflow.actor);\nif (!me) return;\nconst seq = new Sequence().effect().file('jb2a.markers.chain.standard.complete.02.red').atLocation(me).scaleToObject(1.2).opacity(0.7);\naddSound(seq, 'psfx.cantrips.thaumaturgy.v1.ominous-whispers.deep.001', 0.5);\nseq.play();\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Legame - Animazione connessione",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// --- Animations and sounds (JB2A + PSFX via Sequencer) ---\n// They run only if Sequencer and JB2A are active and CAT animations are not disabled.\n// The sound is looked up in the Sequencer database (free \"psfx\" or Patreon version): skipped if missing.\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();\nif (!fxOn) return;\nconst sfxSpaces = fxOn ? [...new Set(['psfx', 'psfx-patreon',\n    ...game.modules.filter(m => m.active && /psfx/i.test(m.id)).map(m => m.id),\n    ...Object.keys(Sequencer.Database.entries ?? {}).filter(k => /psfx/i.test(k))])] : [];\nconst sfx = path => sfxSpaces.map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\nconst addSound = (seq, path, volume, delay = 0) => { const file = sfx(path); if (file) seq.sound().file(file).volume(volume).delay(delay); return seq; };\nconst grey = {saturate: -1, brightness: 0.9};\nconst blood = {hue: 120, saturate: 0.4, brightness: 0.8};\nconst red = {hue: 80, saturate: 0.3};\nif (workflow.activity?.id !== 'cbConnessione001') return;\nconst me = workflow.token?.document ?? actorUtils.getFirstToken(workflow.actor);\nif (!me) return;\nconst seq = new Sequence().effect().file('jb2a.markers.drop.red.01').atLocation(me).scaleToObject(1.1).duration(2000).fadeOut(500);\nfor (const t of workflow.targets) seq.effect().file('jb2a.energy_strands.range.standard.purple.01').atLocation(me).stretchTo(t).filter('ColorMatrix', red).delay(400);\nseq.effect().file('jb2a.eyes.01.dark_green.single').atLocation(me).scaleToObject(1.2).filter('ColorMatrix', {hue: -110}).delay(900);\naddSound(seq, 'psfx.impacts.magicaleffects.necrotic', 0.5);\naddSound(seq, 'psfx.incantations.masculine.001.demonic.help.002', 0.4, 500);\nseq.play();\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "bVzwqihxB7ysgahJ",
+  "folder": "xUbnl0QlvQ95YicY",
+  "sort": 0,
+  "_key": "!items!bVzwqihxB7ysgahJ"
+}

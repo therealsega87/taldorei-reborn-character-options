@@ -1,0 +1,370 @@
+{
+  "name": "Libertà delle Onde",
+  "type": "spell",
+  "img": "icons/magic/water/wave-water-blue.webp",
+  "system": {
+    "activities": {
+      "ondeTsForza00001": {
+        "type": "save",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Un'improvvisa colonna d'acqua si abbatte dall'alto."
+        },
+        "duration": {
+          "units": "inst",
+          "value": "",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "ondeProno0000001",
+            "onSave": false,
+            "level": {},
+            "uuid": null
+          }
+        ],
+        "range": {
+          "units": "ft",
+          "value": "120",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "cylinder",
+            "size": "15",
+            "height": "10",
+            "width": "",
+            "count": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "type": "creature",
+            "count": "",
+            "special": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "damage": {
+          "onSave": "none",
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "number": 2,
+              "denomination": 8,
+              "bonus": "",
+              "types": [
+                "bludgeoning"
+              ],
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              },
+              "modifiers": []
+            }
+          ]
+        },
+        "save": {
+          "ability": [
+            "str"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          },
+          "visible": true
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "liberta-delle-onde",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "targetMustBeSeen": false,
+          "skipConcentrationCheck": false,
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "name": "Libertà delle Onde",
+        "_id": "ondeTsForza00001",
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p><em>Invocazione di 3° livello</em></p><p><strong>Tempo di lancio:</strong> 1 azione · <strong>Gittata:</strong> 36 metri (120 piedi) · <strong>Componenti:</strong> V, S, M (una ciocca di capelli bagnati) · <strong>Durata:</strong> istantanea</p><p>Un'improvvisa ondata d'acqua si abbatte da un punto che puoi vedere entro gittata. Ogni creatura in un cilindro di 4,5 metri (15 piedi) di raggio e 3 metri (10 piedi) di altezza centrato su quel punto deve effettuare un tiro salvezza su Forza. Se lo fallisce, subisce 2d8 danni contundenti e cade prona. Se lo supera, non subisce danni e non cade prona.</p><p>Quando lanci l'incantesimo, puoi scegliere un numero di creature pari al tuo modificatore di caratteristica da incantatore (minimo una), che superano automaticamente il tiro salvezza. Se ti trovi nell'area dell'incantesimo, puoi anche teletrasportarti in uno spazio libero che puoi vedere all'interno dell'area.</p><hr><p><strong>Automazione.</strong> Piazzi il cilindro. Poi scegli fino a (modificatore di Carisma, minimo 1) creature nell'area che superano automaticamente: sono già spuntati, fino al massimo, tu (se sei dentro) e i tuoi alleati; vengono tolte dai bersagli. Gli altri tirano su Forza contro la CD dei tuoi incantesimi: 2d8 contundenti e proni se falliscono, niente se superano. Se sei dentro l'area ti chiede se teletrasportarti: il mirino arriva fino a 4,5 m dal centro.</p>",
+      "chat": ""
+    },
+    "identifier": "freedom-of-the-waves",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "activation": {
+      "type": "action",
+      "condition": "",
+      "value": 1
+    },
+    "duration": {
+      "units": "inst",
+      "value": "",
+      "expiry": null
+    },
+    "level": 3,
+    "materials": {
+      "value": "una ciocca di capelli bagnati",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "method": "spell",
+    "prepared": 0,
+    "properties": [
+      "vocal",
+      "somatic",
+      "material"
+    ],
+    "range": {
+      "units": "ft",
+      "value": "120",
+      "special": ""
+    },
+    "school": "con",
+    "target": {
+      "template": {
+        "contiguous": false,
+        "units": "ft",
+        "type": "cylinder",
+        "size": "15",
+        "height": "10",
+        "width": "",
+        "count": "",
+        "stationary": false
+      },
+      "affects": {
+        "choice": false,
+        "type": "creature",
+        "count": "",
+        "special": ""
+      }
+    }
+  },
+  "effects": [
+    {
+      "_id": "ondeProno0000001",
+      "name": "Prono (Libertà delle Onde)",
+      "img": "icons/magic/control/silhouette-fall-slip-prone.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "origin": null,
+      "system": {
+        "changes": [],
+        "rider": {
+          "statuses": []
+        },
+        "conditions": "{}",
+        "magical": false
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Gettato a terra da Libertà delle Onde.</p>",
+      "tint": "#ffffff",
+      "statuses": [
+        "prone"
+      ],
+      "start": null,
+      "showIcon": 1,
+      "flags": {
+        "dnd5e": {
+          "riders": {}
+        },
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "showIcon": false
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_key": "!items.effects!TZdAZJK7R8n9AVTq.ondeProno0000001"
+    }
+  ],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Onde - Chi riesce da solo",
+          "event": "roll",
+          "pass": "itemTargeting",
+          "macros": [
+            {
+              "macro": "// Libertà delle Onde (Freedom of the Waves) — WHO ESCAPES ON THEIR OWN\n// Event: roll | Pass: itemTargeting\n// Choose up to (Charisma modifier, minimum 1) creatures in the area that automatically succeed on the save:\n// are removed from the targets (no damage, no prone). Preselected: you and your allies, up to the maximum.\nif (workflow.activity?.identifier !== 'liberta-delle-onde') return;\nconst targets = [...workflow.targets].map(t => t.document ?? t);\nif (!targets.length) return;\nconst ability = workflow.item.system.ability || actor.system.attributes.spellcasting || 'cha';\nconst max = Math.max(1, actor.system.abilities[ability]?.mod ?? 1);\nconst me = workflow.token?.document;\nconst mine = targets.filter(t => t === me || (me && t.disposition === me.disposition && t.disposition !== 0)).sort((x, y) => (y === me) - (x === me)).slice(0, max);\nconst preselected = Object.fromEntries(targets.map(t => [t.id, mine.includes(t)]));\nconst res = await dialogUtils.selectTargetDialog(workflow.item.name, `<p>Scegli fino a <strong>${max}</strong> creature che superano il tiro salvezza automaticamente.</p>`, targets,\n    {type: 'multiple', maxAmount: max, skipDeadAndUnconscious: false, preselected, coverToken: me, displayDistance: true});\nconst chosen = res?.result ?? [];\nif (!chosen.length) return;\n// Midi's workflow.targets returns a copy: it must be reassigned. CAT does it with removeTargets (workflow Token objects).\nconst drop = [...workflow.targets].filter(t => chosen.some(c => c === (t.document ?? t)));\nawait workflowUtils.removeTargets(workflow, drop);\nChatMessage.create({speaker: ChatMessage.getSpeaker({actor}), content: `<p><strong>${workflow.item.name}</strong>: superano automaticamente ${chosen.map(t => dialogUtils.getTokenName(t)).join(', ')}.</p>`});\n",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Onde - Diluvio e teletrasporto",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// Libertà delle Onde (Freedom of the Waves) — FLOOD AND TELEPORT\n// Event: roll | Pass: itemRollFinished\n// Animation on the area. If you are inside the area you can teleport to an unoccupied space within it.\n// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Mare Aperto | animazione non riprodotta', error); }\n};\nif (workflow.activity?.identifier !== 'liberta-delle-onde') return;\nconst me = workflow.token?.document ?? actorUtils.getFirstToken(actor);\nconst region = (workflow.templateUuids ?? []).map(u => fromUuidSync(u, {strict: false})).find(r => r?.documentName === 'Region' || r?.shapes);\nif (!region) return;\nconst shape = region.shapes?.[0];\nconst center = shape && 'x' in shape ? {x: shape.x, y: shape.y} : regionUtils.getArea?.(region);\nif (center) await tdrFx(seq => seq.effect().file('jb2a.template_circle.whirl.loop.blue').atLocation(center).size(7, {gridUnits: true}).belowTokens().duration(3500).fadeIn(300).fadeOut(800), 'psfx.casting.water.001');\nif (!me || !me.testInsideRegion(region)) return;\nconst yes = await dialogUtils.confirm(workflow.item.name, '<p>Sei dentro l\\'area: vuoi teletrasportarti in un altro spazio libero dentro l\\'area?</p>');\nif (!yes) return;\nconst radiusFt = 15;\nconst from = {x: me.x, y: me.y};\nawait tdrFx(seq => seq.effect().file('jb2a.misty_step.02.blue').atLocation(me).scaleToObject(1.5), 'psfx.2nd-level-spells.misty-step.v1.intro.generic');\nawait tokenUtils.teleportToken(me, {centerpoint: center, range: radiusFt, requireSight: false});\nif (me.x !== from.x || me.y !== from.y) tdrFx(seq => seq.effect().file('jb2a.misty_step.02.blue').atLocation(me).scaleToObject(1.5), null);\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "TZdAZJK7R8n9AVTq",
+  "folder": "nfoRA3Cu4wWQGsyJ",
+  "sort": 0,
+  "_key": "!items!TZdAZJK7R8n9AVTq"
+}

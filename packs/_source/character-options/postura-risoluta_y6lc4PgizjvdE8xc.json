@@ -1,0 +1,374 @@
+{
+  "name": "Postura Risoluta",
+  "type": "feat",
+  "img": "icons/magic/defensive/shield-barrier-deflect-gold.webp",
+  "system": {
+    "activities": {
+      "P57VAhNTbiDOTkfn": {
+        "type": "utility",
+        "name": "Assumi Posizione",
+        "_id": "P57VAhNTbiDOTkfn",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "override": false,
+          "condition": "Inizio del tuo turno"
+        },
+        "behaviors": [],
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "expiry": null,
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "5Rst7xx86LDqgwyk",
+            "uuid": null,
+            "level": {}
+          }
+        ],
+        "flags": {
+          "dnd5e": {
+            "riders": {
+              "activity": false
+            }
+          }
+        },
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "stationary": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "resolute-stance",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "targetMustBeSeen": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Cammino del Juggernaut, 6° livello</em></p><p>Sempre al 6° livello puoi riorientare per un momento le tue capacità di combattimento e fare di te un baluardo difensivo. All'inizio del tuo turno (nessuna azione richiesta) puoi assumere una postura difensiva che dura fino all'inizio del tuo turno successivo. Mentre mantieni questa postura non puoi essere afferrato, i tiri per colpire contro di te hanno svantaggio e i tuoi attacchi con arma hanno svantaggio.</p><hr><p><strong>Automazione.</strong> In combattimento, all'inizio di ogni tuo turno ti viene chiesto se assumere la postura (non se sei incapacitato, privo di sensi o morto). Se accetti, <em>Assumi Posizione</em> applica l'effetto: immunità ad Afferrato (in scheda), svantaggio agli attacchi contro di te e ai tuoi attacchi con arma. L'effetto termina da solo all'inizio del tuo turno successivo. Fuori dal combattimento puoi usare l'activity a mano: l'effetto termina al primo avanzamento del tempo.</p>",
+      "chat": ""
+    },
+    "identifier": "resolute-stance",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 6
+    },
+    "properties": [],
+    "requirements": "Barbarian",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Postura Risoluta",
+      "img": "icons/magic/defensive/shield-barrier-deflect-gold.webp",
+      "system": {
+        "magical": false,
+        "origin": {
+          "item": null,
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "message": null
+        },
+        "changes": [
+          {
+            "key": "system.traits.ci.value",
+            "type": "add",
+            "value": "grappled",
+            "phase": "initial",
+            "_id": "nPaHqpyH3ytvr6rh",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "flags.midi-qol.grants.disadvantage.attack.all",
+            "type": "override",
+            "value": 1,
+            "phase": "initial",
+            "_id": "wmhKLjSRH7NaImlH",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "flags.midi-qol.disadvantage.attack.mwak",
+            "type": "override",
+            "value": 1,
+            "phase": "initial",
+            "_id": "LePA2fB0GBRCoklN",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "flags.midi-qol.disadvantage.attack.rwak",
+            "type": "override",
+            "value": 1,
+            "phase": "initial",
+            "_id": "l342SzoJtMeAJF9W",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          }
+        ],
+        "conditions": "{}",
+        "rider": {
+          "statuses": []
+        }
+      },
+      "type": "base",
+      "_id": "5Rst7xx86LDqgwyk",
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": "targetStart",
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "showIcon": 2,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "disableCondition": "",
+          "stackable": "noneName",
+          "expiryMode": "default",
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "disableIncapacitated": false,
+          "specialDuration": [],
+          "enableCondition": "",
+          "applicationMode": "default",
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "embeddedMacros": [
+            {
+              "name": "Postura - Animazione inizio",
+              "event": "effect",
+              "pass": "created",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\n// --- Animations and sounds (JB2A + PSFX via Sequencer) ---\n// They run only if Sequencer and JB2A are active and CAT animations are not disabled.\n// The sound is looked up in the Sequencer database (free \"psfx\" or Patreon version): skipped if missing.\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();\nconst sfxSpaces = fxOn ? [...new Set(['psfx', 'psfx-patreon',\n    ...game.modules.filter(m => m.active && /psfx/i.test(m.id)).map(m => m.id),\n    ...Object.keys(Sequencer.Database.entries ?? {}).filter(k => /psfx/i.test(k))])] : [];\nconst sfx = path => sfxSpaces.map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\nconst addSound = (seq, path, volume, delay = 0) => { const file = sfx(path); if (file) seq.sound().file(file).volume(volume).delay(delay); return seq; };\nconst grey = {saturate: -1, brightness: 0.9};\n\n// Postura Risoluta (Resolute Stance) — bastion around the token for the whole stance\n// Event: effect | Pass: created (macro on the effect itself)\nconst at = (typeof token !== 'undefined' ? token : undefined) ?? actorUtils.getFirstToken(actor);\nif (!fxOn || !at) return;\nconst name = `postura-risoluta-${effect.id}`;\nif (Sequencer.EffectManager.getEffects({name}).length) return;\nconst seq = new Sequence()\n    .effect().file('jb2a.markers.shield_rampart.complete.01.orange').attachTo(at).scaleToObject(1.6).opacity(0.8).persist().name(name);\naddSound(seq, 'psfx.1st-level-spells.shield-spell.intro.v1.003', 0.6);\nseq.play();\n",
+                  "priority": 50
+                }
+              ]
+            },
+            {
+              "name": "Postura - Animazione fine",
+              "event": "effect",
+              "pass": "deleted",
+              "macros": [
+                {
+                  "macro": "// The effect only matters on a creature: on the item (template) it neither animates nor plays sound\nif (!((typeof effect !== 'undefined' ? effect : document)?.parent instanceof Actor)) return;\n// --- Animations and sounds (JB2A + PSFX via Sequencer) ---\n// They run only if Sequencer and JB2A are active and CAT animations are not disabled.\n// The sound is looked up in the Sequencer database (free \"psfx\" or Patreon version): skipped if missing.\nconst fxOn = animationUtils.sequencerCheck() && !!animationUtils.jb2aCheck();\nconst sfxSpaces = fxOn ? [...new Set(['psfx', 'psfx-patreon',\n    ...game.modules.filter(m => m.active && /psfx/i.test(m.id)).map(m => m.id),\n    ...Object.keys(Sequencer.Database.entries ?? {}).filter(k => /psfx/i.test(k))])] : [];\nconst sfx = path => sfxSpaces.map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\nconst addSound = (seq, path, volume, delay = 0) => { const file = sfx(path); if (file) seq.sound().file(file).volume(volume).delay(delay); return seq; };\nconst grey = {saturate: -1, brightness: 0.9};\n\n// Postura Risoluta (Resolute Stance) — end of the stance: remove the bastion\n// Event: effect | Pass: deleted (macro on the effect itself)\nif (!animationUtils.sequencerCheck()) return;\nconst name = `postura-risoluta-${effect.id}`;\nif (!Sequencer.EffectManager.getEffects({name}).length) return;\nawait Sequencer.EffectManager.endEffects({name});\nif (fxOn) addSound(new Sequence(), 'psfx.1st-level-spells.shield-spell.outro.v1.003', 0.6).play();\n",
+                  "priority": 50
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!y6lc4PgizjvdE8xc.5Rst7xx86LDqgwyk"
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Resolute Stance - Prompt",
+          "event": "combat",
+          "pass": "actorTurnStart",
+          "macros": [
+            {
+              "macro": "// Posizione Risoluta (Resolute Stance) — reminder at start of turn\n// Event: combat | Pass: actorTurnStart\n// \"document\" = this item; \"token\" = the Juggernaut's token.\n\nif (['incapacitated', 'unconscious', 'dead'].some(s => actor.statuses.has(s))) return;\n\nconst activity = itemUtils.getActivityByIdentifier(document, 'resolute-stance')\n    ?? document.system.activities.find(a => a.type === 'utility');\nif (!activity) return;\n\nconst accept = await dialogUtils.confirm(\n    document.name,\n    'Vuoi assumere Postura Risoluta?',\n    {userId: queryUtils.firstOwner(actor, true)}\n);\nif (!accept) return;\n\nawait workflowUtils.syntheticActivityRoll(activity, [token]);",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "y6lc4PgizjvdE8xc",
+  "folder": "fvaX0IWNozwqEOTP",
+  "sort": 0,
+  "_key": "!items!y6lc4PgizjvdE8xc"
+}

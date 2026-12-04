@@ -1,0 +1,326 @@
+{
+  "name": "Via dell'Animo di Cobalto",
+  "type": "subclass",
+  "img": "modules/taldorei-reborn-character-options/assets/subclasses/monaco-cobalto.webp",
+  "system": {
+    "advancement": {
+      "TGDfFc4PdZMSzoFM": {
+        "type": "ItemGrant",
+        "_id": "TGDfFc4PdZMSzoFM",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.a7P0BIGSjGK8RupL",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 3,
+        "hint": "",
+        "name": "Subclass Features",
+        "flags": {}
+      },
+      "ABx09s1NL9J9LiXW": {
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.t7syfycDU9on8WXY",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 6,
+        "hint": "",
+        "_id": "ABx09s1NL9J9LiXW",
+        "name": "Subclass Features",
+        "flags": {}
+      },
+      "qXzfoV9som5h1fm8": {
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.df48CaGOg1UtZSk6",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 11,
+        "hint": "",
+        "_id": "qXzfoV9som5h1fm8",
+        "name": "Subclass Features",
+        "flags": {}
+      },
+      "mBMmgYRRY7Dgqj5U": {
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.taldorei-reborn-character-options.character-options.Item.qlzIHtgSVJCmu1ra",
+              "optional": false,
+              "sort": 0
+            }
+          ],
+          "optional": false,
+          "spell": null,
+          "sorting": "m"
+        },
+        "value": {},
+        "level": 17,
+        "hint": "",
+        "_id": "mBMmgYRRY7Dgqj5U",
+        "name": "Subclass Features",
+        "flags": {}
+      },
+      "m6V5sb08JrspQ5eY": {
+        "type": "Trait",
+        "_id": "m6V5sb08JrspQ5eY",
+        "configuration": {
+          "allowReplacements": false,
+          "choices": [
+            {
+              "count": 1,
+              "pool": [
+                "skills:arc",
+                "skills:his",
+                "skills:inv",
+                "skills:nat",
+                "skills:rel"
+              ]
+            }
+          ],
+          "grants": [],
+          "mode": "upgrade"
+        },
+        "level": 6,
+        "hint": "",
+        "value": {},
+        "name": "Erudizione Mistica: abilità (6°)",
+        "flags": {},
+        "title": "Erudizione Mistica: abilità (6°)"
+      },
+      "y0fUTpRYKQ8X10Vo": {
+        "type": "Trait",
+        "configuration": {
+          "allowReplacements": false,
+          "choices": [
+            {
+              "count": 1,
+              "pool": [
+                "skills:arc",
+                "skills:his",
+                "skills:inv",
+                "skills:nat",
+                "skills:rel"
+              ]
+            }
+          ],
+          "grants": [],
+          "mode": "upgrade"
+        },
+        "level": 11,
+        "hint": "",
+        "_id": "y0fUTpRYKQ8X10Vo",
+        "value": {},
+        "name": "Erudizione Mistica: abilità (11°)",
+        "flags": {},
+        "title": "Erudizione Mistica: abilità (11°)"
+      },
+      "NiFRSGnQutIRinwx": {
+        "type": "Trait",
+        "configuration": {
+          "allowReplacements": false,
+          "choices": [
+            {
+              "count": 1,
+              "pool": [
+                "skills:arc",
+                "skills:his",
+                "skills:inv",
+                "skills:nat",
+                "skills:rel"
+              ]
+            }
+          ],
+          "grants": [],
+          "mode": "upgrade"
+        },
+        "level": 17,
+        "hint": "",
+        "_id": "NiFRSGnQutIRinwx",
+        "value": {},
+        "name": "Erudizione Mistica: abilità (17°)",
+        "flags": {},
+        "title": "Erudizione Mistica: abilità (17°)"
+      },
+      "l7nuKMtUGFdkKkId": {
+        "type": "Trait",
+        "_id": "l7nuKMtUGFdkKkId",
+        "configuration": {
+          "allowReplacements": false,
+          "choices": [
+            {
+              "count": 1,
+              "pool": [
+                "languages:standard:common",
+                "languages:standard:sign",
+                "languages:standard:draconic",
+                "languages:standard:dwarvish",
+                "languages:standard:elvish",
+                "languages:standard:giant",
+                "languages:standard:gnomish",
+                "languages:standard:goblin",
+                "languages:standard:halfling",
+                "languages:standard:orc",
+                "languages:exotic:celestial",
+                "languages:exotic:infernal",
+                "languages:exotic:undercommon"
+              ]
+            }
+          ],
+          "grants": [],
+          "mode": "default"
+        },
+        "level": 6,
+        "hint": "",
+        "value": {},
+        "name": "Erudizione Mistica: lingua (6°)",
+        "flags": {},
+        "title": "Erudizione Mistica: lingua (6°)"
+      },
+      "FAf9FRIaBDzJ5awN": {
+        "type": "Trait",
+        "configuration": {
+          "allowReplacements": false,
+          "choices": [
+            {
+              "count": 1,
+              "pool": [
+                "languages:standard:common",
+                "languages:standard:sign",
+                "languages:standard:draconic",
+                "languages:standard:dwarvish",
+                "languages:standard:elvish",
+                "languages:standard:giant",
+                "languages:standard:gnomish",
+                "languages:standard:goblin",
+                "languages:standard:halfling",
+                "languages:standard:orc",
+                "languages:exotic:celestial",
+                "languages:exotic:infernal",
+                "languages:exotic:undercommon"
+              ]
+            }
+          ],
+          "grants": [],
+          "mode": "default"
+        },
+        "level": 11,
+        "hint": "",
+        "_id": "FAf9FRIaBDzJ5awN",
+        "value": {},
+        "name": "Erudizione Mistica: lingua (11°)",
+        "flags": {},
+        "title": "Erudizione Mistica: lingua (11°)"
+      },
+      "ZZxGYBR8iiTET0Bh": {
+        "type": "Trait",
+        "configuration": {
+          "allowReplacements": false,
+          "choices": [
+            {
+              "count": 1,
+              "pool": [
+                "languages:standard:common",
+                "languages:standard:sign",
+                "languages:standard:draconic",
+                "languages:standard:dwarvish",
+                "languages:standard:elvish",
+                "languages:standard:giant",
+                "languages:standard:gnomish",
+                "languages:standard:goblin",
+                "languages:standard:halfling",
+                "languages:standard:orc",
+                "languages:exotic:celestial",
+                "languages:exotic:infernal",
+                "languages:exotic:undercommon"
+              ]
+            }
+          ],
+          "grants": [],
+          "mode": "default"
+        },
+        "level": 17,
+        "hint": "",
+        "_id": "ZZxGYBR8iiTET0Bh",
+        "value": {},
+        "name": "Erudizione Mistica: lingua (17°)",
+        "flags": {},
+        "title": "Erudizione Mistica: lingua (17°)"
+      }
+    },
+    "description": {
+      "value": "<p>Spinti dalla ricerca della conoscenza e dal culto della Guida Sapiente, gli studiosi della Biblioteca dell'Animo di Cobalto custodiscono uno dei depositi di tomi, storia e informazioni più rispettati e sorvegliati di Exandria. I monaci dell'Animo di Cobalto incarnano la massima \"Conosci il tuo nemico\": con la ricerca instancabile si preparano contro il male, con l'addestramento rigoroso imparano a spezzare le difese mentali e fisiche dei nemici e, a battaglia finita, registrano ciò che hanno scoperto per le generazioni future.</p><h3>Privilegi della Via</h3><ul><li><strong>3° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.a7P0BIGSjGK8RupL]{Estrapolare Informazioni}</li><li><strong>6° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.t7syfycDU9on8WXY]{Estorcere la Verità}, Erudizione Mistica</li><li><strong>11° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.df48CaGOg1UtZSk6]{Mente Mercuriale}, Erudizione Mistica (11°)</li><li><strong>17° livello:</strong> @UUID[Compendium.taldorei-reborn-character-options.character-options.Item.qlzIHtgSVJCmu1ra]{Raffica Debilitante}, Erudizione Mistica (17°)</li></ul><h3>Erudizione Mistica (6°, 11° e 17° livello)</h3><p>Hai studiato a fondo la storia e il sapere custoditi negli archivi dell'Animo di Cobalto. Impari una lingua a tua scelta e ottieni competenza in una delle seguenti abilità: Arcano, Storia, Indagare, Natura o Religione. Se sei già competente in una di queste abilità, puoi invece raddoppiare il bonus di competenza per le prove che la usano. All'11° e al 17° livello ottieni un'altra lingua e un'altra abilità (o il raddoppio) dallo stesso elenco.</p><hr><p><strong>Automazione.</strong> Le scelte compaiono negli avanzamenti della sottoclasse al 6°, 11° e 17° livello. L'abilità usa la modalità \"potenziamento\" di dnd5e: competenza se non ce l'hai, maestria se ce l'hai già.</p>",
+      "chat": ""
+    },
+    "identifier": "cobalt-soul",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "classIdentifier": "monk",
+    "spellcasting": {
+      "progression": "none",
+      "preparation": {
+        "formula": ""
+      },
+      "ability": ""
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "cat": {
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "Y04wkH7wPbKZcXRS",
+  "folder": "rc7cXZvlTVuFmNrA",
+  "sort": 0,
+  "_key": "!items!Y04wkH7wPbKZcXRS"
+}

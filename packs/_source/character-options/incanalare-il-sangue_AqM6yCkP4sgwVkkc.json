@@ -1,0 +1,70 @@
+{
+  "name": "Incanalare il Sangue",
+  "type": "feat",
+  "img": "icons/skills/wounds/blood-cells-vessel-red-orange.webp",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Magia del Sangue, 3° livello</em></p><p>Sei in grado di usare la tua stessa essenza vitale indebolita per incanalare le tue capacità magiche. Finché i tuoi punti ferita attuali sono inferiori al tuo massimo dei punti ferita, puoi usare il tuo stesso corpo come focus arcano.</p><p>Inoltre, quando lanci un incantesimo da mago che richiede una componente materiale con un costo, puoi rinunciare alla componente subendo 1d10 danni necrotici ogni 50 mo del costo della componente (minimo 1d10). Questi danni non possono essere ridotti in alcun modo. Se questi danni ti riducono a 0 punti ferita, l'incantesimo fallisce ma lo slot incantesimo non viene speso.</p><hr><p><strong>Automazione.</strong> Il focus non è controllato dal sistema: vale come descrizione. Quando lanci un incantesimo da mago con una componente che ha un costo, ti chiede se rinunciare alla componente: tiri i d10 (1 ogni 50 mo, minimo 1) e li subisci come danni necrotici che ignorano resistenze e riduzioni (i PF temporanei li assorbono). La domanda arriva prima che lo slot venga speso: se scendi a 0 PF l'incantesimo si annulla e lo slot non viene speso. Rispondendo No l'incantesimo procede normalmente.</p>",
+      "chat": ""
+    },
+    "identifier": "blood-channeling",
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "level": 3,
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "Mago (Magia del Sangue)",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Incanalare - Componente costosa",
+          "event": "roll",
+          "pass": "actorPreTargeting",
+          "macros": [
+            {
+              "macro": "// Animation + sound (chosen in preview). Only if Sequencer is active; JB2A and PSFX, patreon or free.\nconst tdrFx = async (build, sound, volume = 0.6) => {\n    try {\n        if (!animationUtils.sequencerCheck()) return;\n        const seq = new Sequence();\n        let any = false;\n        if (animationUtils.jb2aCheck()) { build(seq); any = true; }\n        const file = sound && ['psfx', 'psfx-patreon'].map(ns => sound.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p));\n        if (file) { seq.sound().file(file).volume(volume); any = true; }\n        if (any) await seq.play();\n    } catch (error) { console.warn('Magia del Sangue | animazione non riprodotta', error); }\n};\nconst tokDoc = t => t?.document ?? t;\n// Incanalare il Sangue (Blood Channeling) — COSTLY COMPONENT PAID WITH BLOOD\n// Event: roll | Pass: actorPreTargeting   (document = «Incanalare il Sangue»; BEFORE the slot is spent)\n// Wizard spell with a component that has a cost: «Forgo the component?» → Nd10 necrotic (1 per 50 gp, min 1)\n// that ignore resistances and reductions (temporary HP absorb). If you drop to 0 HP the use is cancelled here (return true),\n// before consumption: the spell fails and the slot is not spent.\nconst a = document.actor;\nconst it = activity?.item;\nif (!a || it?.actor !== a || it?.type !== 'spell') return;\nconst cost = Number(it.system.materials?.cost) || 0;\nif (cost <= 0) return;\nconst sc = it.system.sourceClass;\nconst casters = Object.values(a.classes ?? {}).filter(c => c.system.spellcasting?.progression && c.system.spellcasting.progression !== 'none');\nif (sc ? sc !== 'wizard' : !(casters.length === 1 && a.classes?.wizard)) return;\nconst n = Math.max(1, Math.floor(cost / 50));\nconst what = it.system.materials?.value ? ` (${it.system.materials.value})` : '';\nconst yes = await dialogUtils.confirm(document.name, `<p><strong>${it.name}</strong> richiede una componente da <strong>${cost} mo</strong>${what}.</p><p>Rinunci alla componente e subisci <strong>${n}d10</strong> danni necrotici che non possono essere ridotti? Se scendi a 0 PF l'incantesimo fallisce e lo slot non viene speso.</p>`, {userId: queryUtils.firstOwner(a, true)});\nif (!yes) return;\nconst roll = await new Roll(`${n}d10`).evaluate();\nawait roll.toMessage({speaker: ChatMessage.getSpeaker({actor: a}), flavor: `${document.name}: il sangue sostituisce la componente da ${cost} mo`});\nawait a.applyDamage([{value: roll.total, type: 'necrotic'}], {ignore: true});\nconst tok = tokDoc(token) ?? actorUtils.getFirstToken(a);\nif (tok) tdrFx(seq => seq.effect().file('jb2a.markers.drop.red.01').attachTo(tok).scaleToObject(1.2), 'psfx.weapon-swooshes.necrotic.v1.group01');\nif ((a.system.attributes.hp.value ?? 0) <= 0) {\n    genericUtils.notify(`${document.name}: sei sceso a 0 PF, ${it.name} fallisce e lo slot non viene speso.`, {type: 'warn', localize: false});\n    return true;\n}\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "AqM6yCkP4sgwVkkc",
+  "folder": "LgqBzCadkfkBtrPq",
+  "sort": 0,
+  "_key": "!items!AqM6yCkP4sgwVkkc"
+}

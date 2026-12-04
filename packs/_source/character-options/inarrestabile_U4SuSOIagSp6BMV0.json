@@ -1,0 +1,186 @@
+{
+  "name": "Inarrestabile",
+  "type": "feat",
+  "img": "icons/magic/movement/trail-streak-impact-blue.webp",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Cammino del Juggernaut, 14° livello</em></p><p>Al 14° livello la tua furia in battaglia ti rende inarrestabile. Mentre sei in ira la tua velocità non può essere ridotta e sei immune alle condizioni spaventato, paralizzato, prono e stordito.</p><p>Se sei spaventato, paralizzato o stordito, puoi comunque usare un'azione bonus per entrare in ira, anche se non potresti compiere altre azioni. Mentre sei in ira non subisci gli effetti di queste condizioni.</p><hr><p><strong>Automazione.</strong> Mentre sei in Ira le immunità a Spaventato, Paralizzato e Stordito compaiono in scheda e quelle condizioni smettono di avere effetto; l'immunità a Prono è data da Spirito della Montagna. Puoi entrare in Ira anche mentre subisci una di queste condizioni.</p><p><strong>Al tavolo.</strong> La velocità non può essere ridotta, nemmeno a 0 da condizioni come Afferrato o Trattenuto. Foundry mostra comunque la velocità ridotta: durante l'Ira si usa quella normale.</p>",
+      "chat": ""
+    },
+    "identifier": "unstoppable",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 14
+    },
+    "properties": [],
+    "requirements": "Barbarian",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Inarrestabile",
+      "img": "icons/magic/movement/trail-streak-impact-blue.webp",
+      "system": {
+        "magical": false,
+        "origin": {
+          "item": null,
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "message": null
+        },
+        "changes": [
+          {
+            "key": "system.traits.ci.value",
+            "type": "add",
+            "value": "frightened",
+            "phase": "initial",
+            "_id": "KOaSCS6pF3bMk9gf",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null
+          },
+          {
+            "key": "system.traits.ci.value",
+            "type": "add",
+            "value": "paralyzed",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null,
+            "_id": "F6elmXmlyfungb8o"
+          },
+          {
+            "key": "system.traits.ci.value",
+            "type": "add",
+            "value": "stunned",
+            "phase": "initial",
+            "conditions": "{}",
+            "replacement": "",
+            "priority": null,
+            "_id": "9aO2ExZmXXrtwIJM"
+          }
+        ],
+        "conditions": "{}",
+        "rider": {
+          "statuses": []
+        }
+      },
+      "type": "base",
+      "_id": "2tGy21aFYiza7Faa",
+      "disabled": true,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "disableCondition": "",
+          "stackable": "noneName",
+          "expiryMode": "default",
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "disableIncapacitated": false,
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!U4SuSOIagSp6BMV0.2tGy21aFYiza7Faa"
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "dnd5e": {},
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Unstoppable - Sync Updated",
+          "event": "effect",
+          "pass": "actorUpdated",
+          "macros": [
+            {
+              "macro": "// Inarrestabile (Unstoppable) — turns the native effect on/off based on Rage\n// Event: effect | Pass: actorUpdated / actorCreated / actorDeleted (same code)\n// \"document\" = this item. Run by CAT on the GM client only.\n\nconst raging = actorUtils.getEffects(actor).some(e => e.active\n    && (documentUtils.getIdentifier(e) === 'rage' || e.parent?.system?.identifier === 'rage'));\n\nconst unstoppable = document.effects.find(e => ['unstoppable', 'inarrestabile'].includes(documentUtils.getIdentifier(e)))\n    ?? document.effects.contents[0];\nif (!unstoppable) return;\n\n// Already in the right state: do nothing (avoids repeats)\nif (unstoppable.disabled === !raging) return;\n\nawait unstoppable.update({disabled: !raging});",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Unstoppable - Sync Created",
+          "event": "effect",
+          "pass": "actorCreated",
+          "macros": [
+            {
+              "macro": "// Inarrestabile (Unstoppable) — turns the native effect on/off based on Rage\n// Event: effect | Pass: actorUpdated / actorCreated / actorDeleted (same code)\n// \"document\" = this item. Run by CAT on the GM client only.\n\nconst raging = actorUtils.getEffects(actor).some(e => e.active\n    && (documentUtils.getIdentifier(e) === 'rage' || e.parent?.system?.identifier === 'rage'));\n\nconst unstoppable = document.effects.find(e => ['unstoppable', 'inarrestabile'].includes(documentUtils.getIdentifier(e)))\n    ?? document.effects.contents[0];\nif (!unstoppable) return;\n\n// Already in the right state: do nothing (avoids repeats)\nif (unstoppable.disabled === !raging) return;\n\nawait unstoppable.update({disabled: !raging});",
+              "priority": 50
+            }
+          ]
+        },
+        {
+          "name": "Unstoppable - Sync Deleted",
+          "event": "effect",
+          "pass": "actorDeleted",
+          "macros": [
+            {
+              "macro": "// Inarrestabile (Unstoppable) — turns the native effect on/off based on Rage\n// Event: effect | Pass: actorUpdated / actorCreated / actorDeleted (same code)\n// \"document\" = this item. Run by CAT on the GM client only.\n\nconst raging = actorUtils.getEffects(actor).some(e => e.active\n    && (documentUtils.getIdentifier(e) === 'rage' || e.parent?.system?.identifier === 'rage'));\n\nconst unstoppable = document.effects.find(e => ['unstoppable', 'inarrestabile'].includes(documentUtils.getIdentifier(e)))\n    ?? document.effects.contents[0];\nif (!unstoppable) return;\n\n// Already in the right state: do nothing (avoids repeats)\nif (unstoppable.disabled === !raging) return;\n\nawait unstoppable.update({disabled: !raging});",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_id": "U4SuSOIagSp6BMV0",
+  "folder": "fvaX0IWNozwqEOTP",
+  "sort": 0,
+  "_key": "!items!U4SuSOIagSp6BMV0"
+}

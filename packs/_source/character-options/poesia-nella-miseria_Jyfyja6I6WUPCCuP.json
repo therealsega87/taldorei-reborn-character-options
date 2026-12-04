@@ -1,0 +1,268 @@
+{
+  "name": "Poesia nella Miseria",
+  "type": "feat",
+  "img": "icons/skills/trades/music-notes-sound-blue.webp",
+  "system": {
+    "activities": {
+      "pmSoliloquio0001": {
+        "type": "utility",
+        "_id": "pmSoliloquio0001",
+        "name": "Soliloquio",
+        "img": "",
+        "sort": 0,
+        "activation": {
+          "type": "reaction",
+          "value": 1,
+          "override": false,
+          "condition": "Tu o un alleato entro 9 m ottenete un 1 naturale su un tiro per colpire, una prova o un tiro salvezza"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "bardic-inspiration",
+              "value": "-1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "value": "",
+          "chatFlavor": "Nella disfatta trova la propria musa: recupera un utilizzo di Bardic Inspiration."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "useConditionText": "false",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": "none",
+        "midiProperties": {
+          "identifier": "soliloquio",
+          "automationOnly": false,
+          "confirmTargets": "default"
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "<p><em>Collegio della Tragedia, 3° livello</em></p><p>Quando entri a far parte del Collegio della Tragedia, impari a cogliere la bellezza nel fallimento, trovando ispirazione persino nei più crudeli scherzi del destino. Ogni volta che tu o un alleato entro 9 metri (30 piedi) da te ottenete un 1 sul d20 in un tiro per colpire, una prova di caratteristica o un tiro salvezza, puoi usare la tua reazione per lanciarti in un soliloquio e recuperare un utilizzo speso del tuo privilegio Bardic Inspiration.</p><hr><p><strong>Automazione.</strong> Quando avviene un 1 naturale entro 9 m, al giocatore del bardo viene chiesto se usare la reazione; se accetta, si attiva l'attività <em>Soliloquio</em>, che recupera l'utilizzo e consuma la reazione. I tiri salvezza contro la morte non sono intercettati: gestirli al tavolo.</p>",
+      "chat": ""
+    },
+    "identifier": "poetry-in-misery",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Tal'Dorei Reborn",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 3
+    },
+    "properties": [],
+    "requirements": "Collegio della Tragedia 3",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "embeddedMacros": [
+        {
+          "name": "Poesia - TS",
+          "event": "save",
+          "pass": "nearbyPost",
+          "macros": [
+            {
+              "macro": "// Poesia nella Miseria (Poetry in Misery) — College of Tragedy (lvl 3) — TRIGGER\n// Event: save/check/skill/tool → Pass: nearbyPost | Event: roll → Pass: nearbyAttackRollComplete\n// CAT macro filters: Distance 30, Dispositions Ally, Skip If Target Is Incapacitated/Unconscious/Dead.\n// \"document\" = this item (the bard's); \"token\"/\"actor\" = whoever rolled.\n// NB: CAT passes the macro only the event's variables: \"roll\" exists only in ability rolls,\n//     \"workflow\" only exists for attacks. Hence the typeof checks.\n// The macro detects the trigger and starts the \"Soliloquio\" activity: consumption, reaction and chat belong to the activity.\n\nconst d20Roll = (typeof roll !== 'undefined' && roll)\n    || (typeof workflow !== 'undefined' && workflow?.attackRoll);\nif (!d20Roll || d20Roll._poetryInMisery) return;   // same roll already checked\nd20Roll._poetryInMisery = true;\nif (d20Roll.d20?.total !== 1) return;              // requires a natural 1 (kept die)\n\nconst bard = document.actor;\nif (!bard) return;\n\n// Only you or an ally (same disposition as the bard). Explicit check: CAT's \"Ally\" filter\n// saved by the editor is the string \"ally\", and \"ally\".includes(\"all\") is true, so it lets everyone through.\nconst bardToken = actorUtils.getTokens(bard).find(t => t.parent === token?.parent);\nif (!token || !bardToken || token.disposition !== bardToken.disposition) return;\n\nif (actorUtils.hasUsedReaction(bard)) return;\n\nconst inspiration = actorUtils.getItemByIdentifier(bard, 'bardic-inspiration');\nif (!inspiration?.system.uses?.spent) return;      // no use to recover\n\nconst activity = document.system.activities.find(a => a.identifier === 'soliloquio')\n    ?? document.system.activities.find(a => a.type === 'utility');\nif (!activity) return;\n\nconst who = token ? dialogUtils.getTokenName(token) : actor.name;\nconst itemUuid = document.uuid;\nconst activityId = activity.id;\n\n// Doesn't block the roll: the prompt to the bard runs in parallel\n(async () => {\n    try {\n        const accept = await dialogUtils.confirm(\n            document.name,\n            `${who} ha ottenuto un 1 naturale. Usare la reazione per recuperare un uso di Bardic Inspiration?`,\n            {userId: queryUtils.firstOwner(bard, true)}\n        );\n        if (!accept) return;\n\n        const item = await fromUuid(itemUuid);\n        const current = item?.system.activities.get(activityId);\n        if (!current || !actorUtils.getItemByIdentifier(bard, 'bardic-inspiration')?.system.uses?.spent) return;\n        await workflowUtils.completeActivityUse(current);\n    } catch (error) {\n        console.error('Poesia nella Miseria |', error);\n    }\n})();\n",
+              "priority": 50,
+              "distance": 30,
+              "dispositions": [
+                "ally"
+              ],
+              "disabled": [
+                "incapacitated",
+                "unconscious",
+                "dead"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Poesia - Prova",
+          "event": "check",
+          "pass": "nearbyPost",
+          "macros": [
+            {
+              "macro": "// Poesia nella Miseria (Poetry in Misery) — College of Tragedy (lvl 3) — TRIGGER\n// Event: save/check/skill/tool → Pass: nearbyPost | Event: roll → Pass: nearbyAttackRollComplete\n// CAT macro filters: Distance 30, Dispositions Ally, Skip If Target Is Incapacitated/Unconscious/Dead.\n// \"document\" = this item (the bard's); \"token\"/\"actor\" = whoever rolled.\n// NB: CAT passes the macro only the event's variables: \"roll\" exists only in ability rolls,\n//     \"workflow\" only exists for attacks. Hence the typeof checks.\n// The macro detects the trigger and starts the \"Soliloquio\" activity: consumption, reaction and chat belong to the activity.\n\nconst d20Roll = (typeof roll !== 'undefined' && roll)\n    || (typeof workflow !== 'undefined' && workflow?.attackRoll);\nif (!d20Roll || d20Roll._poetryInMisery) return;   // same roll already checked\nd20Roll._poetryInMisery = true;\nif (d20Roll.d20?.total !== 1) return;              // requires a natural 1 (kept die)\n\nconst bard = document.actor;\nif (!bard) return;\n\n// Only you or an ally (same disposition as the bard). Explicit check: CAT's \"Ally\" filter\n// saved by the editor is the string \"ally\", and \"ally\".includes(\"all\") is true, so it lets everyone through.\nconst bardToken = actorUtils.getTokens(bard).find(t => t.parent === token?.parent);\nif (!token || !bardToken || token.disposition !== bardToken.disposition) return;\n\nif (actorUtils.hasUsedReaction(bard)) return;\n\nconst inspiration = actorUtils.getItemByIdentifier(bard, 'bardic-inspiration');\nif (!inspiration?.system.uses?.spent) return;      // no use to recover\n\nconst activity = document.system.activities.find(a => a.identifier === 'soliloquio')\n    ?? document.system.activities.find(a => a.type === 'utility');\nif (!activity) return;\n\nconst who = token ? dialogUtils.getTokenName(token) : actor.name;\nconst itemUuid = document.uuid;\nconst activityId = activity.id;\n\n// Doesn't block the roll: the prompt to the bard runs in parallel\n(async () => {\n    try {\n        const accept = await dialogUtils.confirm(\n            document.name,\n            `${who} ha ottenuto un 1 naturale. Usare la reazione per recuperare un uso di Bardic Inspiration?`,\n            {userId: queryUtils.firstOwner(bard, true)}\n        );\n        if (!accept) return;\n\n        const item = await fromUuid(itemUuid);\n        const current = item?.system.activities.get(activityId);\n        if (!current || !actorUtils.getItemByIdentifier(bard, 'bardic-inspiration')?.system.uses?.spent) return;\n        await workflowUtils.completeActivityUse(current);\n    } catch (error) {\n        console.error('Poesia nella Miseria |', error);\n    }\n})();\n",
+              "priority": 50,
+              "distance": 30,
+              "dispositions": [
+                "ally"
+              ],
+              "disabled": [
+                "incapacitated",
+                "unconscious",
+                "dead"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Poesia - Abilità",
+          "event": "skill",
+          "pass": "nearbyPost",
+          "macros": [
+            {
+              "macro": "// Poesia nella Miseria (Poetry in Misery) — College of Tragedy (lvl 3) — TRIGGER\n// Event: save/check/skill/tool → Pass: nearbyPost | Event: roll → Pass: nearbyAttackRollComplete\n// CAT macro filters: Distance 30, Dispositions Ally, Skip If Target Is Incapacitated/Unconscious/Dead.\n// \"document\" = this item (the bard's); \"token\"/\"actor\" = whoever rolled.\n// NB: CAT passes the macro only the event's variables: \"roll\" exists only in ability rolls,\n//     \"workflow\" only exists for attacks. Hence the typeof checks.\n// The macro detects the trigger and starts the \"Soliloquio\" activity: consumption, reaction and chat belong to the activity.\n\nconst d20Roll = (typeof roll !== 'undefined' && roll)\n    || (typeof workflow !== 'undefined' && workflow?.attackRoll);\nif (!d20Roll || d20Roll._poetryInMisery) return;   // same roll already checked\nd20Roll._poetryInMisery = true;\nif (d20Roll.d20?.total !== 1) return;              // requires a natural 1 (kept die)\n\nconst bard = document.actor;\nif (!bard) return;\n\n// Only you or an ally (same disposition as the bard). Explicit check: CAT's \"Ally\" filter\n// saved by the editor is the string \"ally\", and \"ally\".includes(\"all\") is true, so it lets everyone through.\nconst bardToken = actorUtils.getTokens(bard).find(t => t.parent === token?.parent);\nif (!token || !bardToken || token.disposition !== bardToken.disposition) return;\n\nif (actorUtils.hasUsedReaction(bard)) return;\n\nconst inspiration = actorUtils.getItemByIdentifier(bard, 'bardic-inspiration');\nif (!inspiration?.system.uses?.spent) return;      // no use to recover\n\nconst activity = document.system.activities.find(a => a.identifier === 'soliloquio')\n    ?? document.system.activities.find(a => a.type === 'utility');\nif (!activity) return;\n\nconst who = token ? dialogUtils.getTokenName(token) : actor.name;\nconst itemUuid = document.uuid;\nconst activityId = activity.id;\n\n// Doesn't block the roll: the prompt to the bard runs in parallel\n(async () => {\n    try {\n        const accept = await dialogUtils.confirm(\n            document.name,\n            `${who} ha ottenuto un 1 naturale. Usare la reazione per recuperare un uso di Bardic Inspiration?`,\n            {userId: queryUtils.firstOwner(bard, true)}\n        );\n        if (!accept) return;\n\n        const item = await fromUuid(itemUuid);\n        const current = item?.system.activities.get(activityId);\n        if (!current || !actorUtils.getItemByIdentifier(bard, 'bardic-inspiration')?.system.uses?.spent) return;\n        await workflowUtils.completeActivityUse(current);\n    } catch (error) {\n        console.error('Poesia nella Miseria |', error);\n    }\n})();\n",
+              "priority": 50,
+              "distance": 30,
+              "dispositions": [
+                "ally"
+              ],
+              "disabled": [
+                "incapacitated",
+                "unconscious",
+                "dead"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Poesia - Strumento",
+          "event": "tool",
+          "pass": "nearbyPost",
+          "macros": [
+            {
+              "macro": "// Poesia nella Miseria (Poetry in Misery) — College of Tragedy (lvl 3) — TRIGGER\n// Event: save/check/skill/tool → Pass: nearbyPost | Event: roll → Pass: nearbyAttackRollComplete\n// CAT macro filters: Distance 30, Dispositions Ally, Skip If Target Is Incapacitated/Unconscious/Dead.\n// \"document\" = this item (the bard's); \"token\"/\"actor\" = whoever rolled.\n// NB: CAT passes the macro only the event's variables: \"roll\" exists only in ability rolls,\n//     \"workflow\" only exists for attacks. Hence the typeof checks.\n// The macro detects the trigger and starts the \"Soliloquio\" activity: consumption, reaction and chat belong to the activity.\n\nconst d20Roll = (typeof roll !== 'undefined' && roll)\n    || (typeof workflow !== 'undefined' && workflow?.attackRoll);\nif (!d20Roll || d20Roll._poetryInMisery) return;   // same roll already checked\nd20Roll._poetryInMisery = true;\nif (d20Roll.d20?.total !== 1) return;              // requires a natural 1 (kept die)\n\nconst bard = document.actor;\nif (!bard) return;\n\n// Only you or an ally (same disposition as the bard). Explicit check: CAT's \"Ally\" filter\n// saved by the editor is the string \"ally\", and \"ally\".includes(\"all\") is true, so it lets everyone through.\nconst bardToken = actorUtils.getTokens(bard).find(t => t.parent === token?.parent);\nif (!token || !bardToken || token.disposition !== bardToken.disposition) return;\n\nif (actorUtils.hasUsedReaction(bard)) return;\n\nconst inspiration = actorUtils.getItemByIdentifier(bard, 'bardic-inspiration');\nif (!inspiration?.system.uses?.spent) return;      // no use to recover\n\nconst activity = document.system.activities.find(a => a.identifier === 'soliloquio')\n    ?? document.system.activities.find(a => a.type === 'utility');\nif (!activity) return;\n\nconst who = token ? dialogUtils.getTokenName(token) : actor.name;\nconst itemUuid = document.uuid;\nconst activityId = activity.id;\n\n// Doesn't block the roll: the prompt to the bard runs in parallel\n(async () => {\n    try {\n        const accept = await dialogUtils.confirm(\n            document.name,\n            `${who} ha ottenuto un 1 naturale. Usare la reazione per recuperare un uso di Bardic Inspiration?`,\n            {userId: queryUtils.firstOwner(bard, true)}\n        );\n        if (!accept) return;\n\n        const item = await fromUuid(itemUuid);\n        const current = item?.system.activities.get(activityId);\n        if (!current || !actorUtils.getItemByIdentifier(bard, 'bardic-inspiration')?.system.uses?.spent) return;\n        await workflowUtils.completeActivityUse(current);\n    } catch (error) {\n        console.error('Poesia nella Miseria |', error);\n    }\n})();\n",
+              "priority": 50,
+              "distance": 30,
+              "dispositions": [
+                "ally"
+              ],
+              "disabled": [
+                "incapacitated",
+                "unconscious",
+                "dead"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Poesia - Attacco",
+          "event": "roll",
+          "pass": "nearbyAttackRollComplete",
+          "macros": [
+            {
+              "macro": "// Poesia nella Miseria (Poetry in Misery) — College of Tragedy (lvl 3) — TRIGGER\n// Event: save/check/skill/tool → Pass: nearbyPost | Event: roll → Pass: nearbyAttackRollComplete\n// CAT macro filters: Distance 30, Dispositions Ally, Skip If Target Is Incapacitated/Unconscious/Dead.\n// \"document\" = this item (the bard's); \"token\"/\"actor\" = whoever rolled.\n// NB: CAT passes the macro only the event's variables: \"roll\" exists only in ability rolls,\n//     \"workflow\" only exists for attacks. Hence the typeof checks.\n// The macro detects the trigger and starts the \"Soliloquio\" activity: consumption, reaction and chat belong to the activity.\n\nconst d20Roll = (typeof roll !== 'undefined' && roll)\n    || (typeof workflow !== 'undefined' && workflow?.attackRoll);\nif (!d20Roll || d20Roll._poetryInMisery) return;   // same roll already checked\nd20Roll._poetryInMisery = true;\nif (d20Roll.d20?.total !== 1) return;              // requires a natural 1 (kept die)\n\nconst bard = document.actor;\nif (!bard) return;\n\n// Only you or an ally (same disposition as the bard). Explicit check: CAT's \"Ally\" filter\n// saved by the editor is the string \"ally\", and \"ally\".includes(\"all\") is true, so it lets everyone through.\nconst bardToken = actorUtils.getTokens(bard).find(t => t.parent === token?.parent);\nif (!token || !bardToken || token.disposition !== bardToken.disposition) return;\n\nif (actorUtils.hasUsedReaction(bard)) return;\n\nconst inspiration = actorUtils.getItemByIdentifier(bard, 'bardic-inspiration');\nif (!inspiration?.system.uses?.spent) return;      // no use to recover\n\nconst activity = document.system.activities.find(a => a.identifier === 'soliloquio')\n    ?? document.system.activities.find(a => a.type === 'utility');\nif (!activity) return;\n\nconst who = token ? dialogUtils.getTokenName(token) : actor.name;\nconst itemUuid = document.uuid;\nconst activityId = activity.id;\n\n// Doesn't block the roll: the prompt to the bard runs in parallel\n(async () => {\n    try {\n        const accept = await dialogUtils.confirm(\n            document.name,\n            `${who} ha ottenuto un 1 naturale. Usare la reazione per recuperare un uso di Bardic Inspiration?`,\n            {userId: queryUtils.firstOwner(bard, true)}\n        );\n        if (!accept) return;\n\n        const item = await fromUuid(itemUuid);\n        const current = item?.system.activities.get(activityId);\n        if (!current || !actorUtils.getItemByIdentifier(bard, 'bardic-inspiration')?.system.uses?.spent) return;\n        await workflowUtils.completeActivityUse(current);\n    } catch (error) {\n        console.error('Poesia nella Miseria |', error);\n    }\n})();\n",
+              "priority": 50,
+              "distance": 30,
+              "dispositions": [
+                "ally"
+              ],
+              "disabled": [
+                "incapacitated",
+                "unconscious",
+                "dead"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Poesia - Animazione",
+          "event": "roll",
+          "pass": "itemRollFinished",
+          "macros": [
+            {
+              "macro": "// --- Animations (JB2A via Sequencer): only if Sequencer and JB2A are active and CAT animations are not disabled ---\n// Sound (chosen in preview): only if Sequencer is active and CAT animations are not disabled.\nconst tdrSfx = (path, volume = 0.6) => { try { if (!globalThis.Sequencer || (typeof animationUtils !== 'undefined' && !animationUtils.sequencerCheck())) return; const file = ['psfx', 'psfx-patreon'].map(ns => path.replace(/^psfx/, ns)).find(p => Sequencer.Database.entryExists(p)); if (file) new Sequence().sound().file(file).volume(volume).play(); } catch (error) { console.warn(\"Tal'Dorei | suono non riprodotto\", path, error); } };\nif (!animationUtils.sequencerCheck() || !animationUtils.jb2aCheck()) return;\nif (workflow.activity?.id !== 'pmSoliloquio0001') return;\nconst at = workflow.token;\nif (!at) return;\ntdrSfx('psfx.class-features.bardic-inspiration.v1.keyOfC.001');\nnew Sequence()\n    .effect().file('jb2a.bardic_inspiration.greenorange').atLocation(at).scaleToObject(1.6).filter('ColorMatrix', {hue: 200, saturate: -0.3})\n    .effect().file('jb2a.markers.music_note.blue.01').atLocation(at).scaleToObject(1.2).delay(300)\n    .play();\n",
+              "priority": 50
+            }
+          ]
+        }
+      ],
+      "automation": {
+        "source": "taldorei-reborn-character-options",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "Jyfyja6I6WUPCCuP",
+  "folder": "ijctHUSbDo5ours6",
+  "sort": 0,
+  "_key": "!items!Jyfyja6I6WUPCCuP"
+}
