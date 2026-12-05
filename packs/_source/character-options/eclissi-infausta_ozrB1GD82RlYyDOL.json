@@ -405,7 +405,7 @@
       "system": {
         "changes": [
           {
-            "key": "ATL.light.color",
+            "key": "token.light.color",
             "value": "#ea0b0b",
             "priority": 20,
             "type": "override",
@@ -415,7 +415,7 @@
             "replacement": ""
           },
           {
-            "key": "ATL.light.dim",
+            "key": "token.light.dim",
             "value": 60,
             "priority": 20,
             "type": "upgrade",
@@ -823,7 +823,7 @@
       ],
       "automation": {
         "source": "taldorei-reborn-character-options",
-        "version": "1.0.0"
+        "version": "1.1.0"
       }
     }
   },

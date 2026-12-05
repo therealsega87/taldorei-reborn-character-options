@@ -278,8 +278,7 @@
       "flags": {
         "dae": {
           "stackable": "noneName",
-          "specialDuration": [],
-          "showIcon": true
+          "specialDuration": []
         },
         "core": {
           "overlay": false
@@ -327,7 +326,7 @@
         "systemId": "dnd5e",
         "systemVersion": "6.0.6"
       },
-      "showIcon": 1,
+      "showIcon": 2,
       "start": null,
       "folder": null,
       "origin": null,
@@ -388,7 +387,7 @@
       ],
       "automation": {
         "source": "taldorei-reborn-character-options",
-        "version": "1.0.0"
+        "version": "1.1.0"
       }
     }
   },

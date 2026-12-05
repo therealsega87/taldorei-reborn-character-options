@@ -747,14 +747,13 @@
       },
       "description": "<p>Un legame di sangue unisce questa creatura a un chierico del Dominio del Sangue.</p>",
       "tint": "#ffffff",
-      "showIcon": 1,
+      "showIcon": 2,
       "sort": 0,
       "flags": {
         "dae": {
           "stackable": "noneName",
           "specialDuration": [],
-          "durationExpression": "",
-          "showIcon": true
+          "durationExpression": ""
         },
         "core": {
           "overlay": false
@@ -790,14 +789,13 @@
       },
       "description": "<p>Vedi attraverso gli occhi della creatura legata: rispetto ai tuoi sensi sei accecato. Quando finisce, il legame si perde.</p>",
       "tint": "#ffffff",
-      "showIcon": 1,
+      "showIcon": 2,
       "sort": 0,
       "flags": {
         "dae": {
           "stackable": "noneName",
           "specialDuration": [],
-          "durationExpression": "max(1, @abilities.wis.mod) * 60",
-          "showIcon": true
+          "durationExpression": "max(1, @abilities.wis.mod) * 60"
         },
         "core": {
           "overlay": false
@@ -848,14 +846,13 @@
       },
       "description": "<p>Senti attraverso le orecchie della creatura legata: rispetto ai tuoi sensi sei assordato. Quando finisce, il legame si perde.</p>",
       "tint": "#ffffff",
-      "showIcon": 1,
+      "showIcon": 2,
       "sort": 0,
       "flags": {
         "dae": {
           "stackable": "noneName",
           "specialDuration": [],
-          "durationExpression": "max(1, @abilities.wis.mod) * 60",
-          "showIcon": true
+          "durationExpression": "max(1, @abilities.wis.mod) * 60"
         },
         "core": {
           "overlay": false
@@ -957,7 +954,7 @@
       ],
       "automation": {
         "source": "taldorei-reborn-character-options",
-        "version": "1.0.0"
+        "version": "1.1.0"
       }
     }
   },

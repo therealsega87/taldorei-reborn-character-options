@@ -2,7 +2,7 @@
   "id": "taldorei-reborn-character-options",
   "title": "Tal'Dorei Reborn Campaign Settings - Character Options",
   "description": "Automated subclasses from Tal'Dorei Campaign Setting Reborn for dnd5e 2024 rules (Italian content): Path of the Juggernaut, College of Tragedy, Blood Domain, Moon Domain, Circle of Blight, Way of the Cobalt Soul, Oath of the Open Sea, Runechild, Blood Magic. Automation by Midi-QOL, DAE and Coven's Automation Toolkit.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "authors": [
     {
       "name": "therealsega87",
@@ -10,8 +10,8 @@
     }
   ],
   "compatibility": {
-    "minimum": "14",
-    "verified": "14.369"
+    "minimum": "14.367",
+    "verified": "14.371"
   },
   "relationships": {
     "systems": [
@@ -19,8 +19,8 @@
         "id": "dnd5e",
         "type": "system",
         "compatibility": {
-          "minimum": "6.0.0",
-          "verified": "6.0.6"
+          "minimum": "6.1.0",
+          "verified": "6.1.2"
         }
       }
     ],
@@ -33,21 +33,21 @@
         "id": "midi-qol",
         "type": "module",
         "compatibility": {
-          "minimum": "14.6.15"
+          "minimum": "14.7.2"
         }
       },
       {
         "id": "dae",
         "type": "module",
         "compatibility": {
-          "minimum": "14.6.10"
+          "minimum": "14.6.11"
         }
       },
       {
         "id": "cat",
         "type": "module",
         "compatibility": {
-          "minimum": "0.1.8"
+          "minimum": "0.1.12"
         }
       }
     ],
@@ -128,7 +128,7 @@
   },
   "url": "https://github.com/therealsega87/taldorei-reborn-character-options",
   "manifest": "https://github.com/therealsega87/taldorei-reborn-character-options/releases/latest/download/module.json",
-  "download": "https://github.com/therealsega87/taldorei-reborn-character-options/releases/download/v1.0.0/module.zip",
+  "download": "https://github.com/therealsega87/taldorei-reborn-character-options/releases/download/v1.1.0/module.zip",
   "esmodules": [
     "scripts/module.mjs"
   ]

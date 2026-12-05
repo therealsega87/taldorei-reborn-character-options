@@ -329,7 +329,7 @@
       "system": {
         "changes": [
           {
-            "key": "ATL.light.bright",
+            "key": "token.light.bright",
             "value": 5,
             "priority": 20,
             "type": "upgrade",
@@ -339,7 +339,7 @@
             "replacement": ""
           },
           {
-            "key": "ATL.light.dim",
+            "key": "token.light.dim",
             "value": 30,
             "priority": 20,
             "type": "upgrade",
@@ -349,7 +349,7 @@
             "replacement": ""
           },
           {
-            "key": "ATL.light.color",
+            "key": "token.light.color",
             "value": "#3a1d69",
             "priority": 20,
             "type": "override",
@@ -359,7 +359,7 @@
             "replacement": ""
           },
           {
-            "key": "ATL.light.animation.type",
+            "key": "token.light.animation.type",
             "value": "energy",
             "priority": 20,
             "type": "override",
@@ -369,7 +369,7 @@
             "replacement": ""
           },
           {
-            "key": "ATL.light.shadows",
+            "key": "token.light.shadows",
             "value": 0.2,
             "priority": 20,
             "type": "override",
@@ -598,7 +598,7 @@
       ],
       "automation": {
         "source": "taldorei-reborn-character-options",
-        "version": "1.0.0"
+        "version": "1.1.0"
       }
     }
   },

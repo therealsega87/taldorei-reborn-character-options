@@ -388,7 +388,6 @@
           "enableCondition": "",
           "disableCondition": "",
           "stackable": "noneName",
-          "showIcon": true,
           "disableIncapacitated": false,
           "selfTarget": false,
           "selfTargetAlways": false,
@@ -444,7 +443,7 @@
         "systemVersion": "6.0.6"
       },
       "start": null,
-      "showIcon": 1,
+      "showIcon": 2,
       "folder": null,
       "origin": null,
       "_key": "!items.effects!LAG1VL4HMyZUbfWS.npNemboEffect001"
@@ -471,7 +470,7 @@
       ],
       "automation": {
         "source": "taldorei-reborn-character-options",
-        "version": "1.0.0"
+        "version": "1.1.0"
       }
     }
   },

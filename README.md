@@ -15,7 +15,8 @@ dnd5e 2024 rules. Content is in Italian.
 | Stregone | Discendente delle Rune |
 
 ## Requirements
-Foundry VTT 14, dnd5e 6.0+, Player's Handbook (2024), Midi-QOL, DAE, Coven's Automation Toolkit (CAT).
+Foundry VTT 14.367+ (tested on 14.371), dnd5e 6.1.x (tested on 6.1.2), Player's Handbook (2024), Midi-QOL 14.7.2+,
+DAE 14.6.11+, Coven's Automation Toolkit (CAT) 0.1.12+.
 Recommended: Sequencer, JB2A (free or Patreon), PSFX.
 
 ## Install
@@ -35,8 +36,10 @@ apply the automation from *Tal'Dorei Reborn Campaign Settings - Character Option
 ## Repository layout
 - `packs/_source/` — compendium contents as JSON, one file per document (the source of truth).
 - `assets/` — images.
-- `scripts/module.mjs` — registers the compendium with CAT.
-- `tools/bump.mjs` — `npm run bump 1.0.1` stamps the new version on the items changed since the last tag.
+- `scripts/module.mjs` — registers the compendium with CAT, and lets the Channel Divinity features find the
+  character's Channel Divinity whatever its identifier (`channel-divinity`, `channel-divinity-cleric`,
+  `channel-divinity-paladin`).
+- `tools/bump.mjs` — `npm run bump 1.1.0` stamps the new version on the items changed since the last tag.
 - `tools/pack.mjs` — compiles the JSON into LevelDB packs (`npm install && npm run pack`).
 - `.github/workflows/release.yml` — on every published release, compiles the packs and attaches
   `module.json` and `module.zip` to the release. To ship an update: run `npm run bump <version>`,

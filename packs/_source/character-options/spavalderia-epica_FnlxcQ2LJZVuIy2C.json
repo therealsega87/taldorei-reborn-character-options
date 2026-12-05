@@ -714,7 +714,7 @@
       "duration": {
         "value": 6,
         "units": "seconds",
-        "expiry": null,
+        "expiry": "targetEnd",
         "expired": false
       },
       "description": "<p>Scatto: velocità raddoppiata fino alla fine del turno.</p>",
@@ -728,9 +728,7 @@
         },
         "dae": {
           "stackable": "noneName",
-          "specialDuration": [
-            "turnEnd"
-          ],
+          "specialDuration": [],
           "selfTarget": false,
           "selfTargetAlways": false,
           "dontApply": false,
@@ -761,7 +759,7 @@
       "duration": {
         "value": 6,
         "units": "seconds",
-        "expiry": null,
+        "expiry": "targetEnd",
         "expired": false
       },
       "description": "<p>Disimpegno: il tuo movimento non provoca attacchi di opportunità fino alla fine del turno.</p>",
@@ -775,9 +773,7 @@
         },
         "dae": {
           "stackable": "noneName",
-          "specialDuration": [
-            "turnEnd"
-          ],
+          "specialDuration": [],
           "selfTarget": false,
           "selfTargetAlways": false,
           "dontApply": false,
@@ -808,7 +804,7 @@
       ],
       "automation": {
         "source": "taldorei-reborn-character-options",
-        "version": "1.0.0"
+        "version": "1.1.0"
       }
     }
   },
