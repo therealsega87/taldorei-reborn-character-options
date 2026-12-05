@@ -36,6 +36,7 @@ apply the automation from *Tal'Dorei Reborn Campaign Settings - Character Option
 ## Repository layout
 - `packs/_source/` — compendium contents as JSON, one file per document (the source of truth).
 - `assets/` — images.
+- `CHANGELOG.md` — changes in each release.
 - `scripts/module.mjs` — registers the compendium with CAT, and lets the Channel Divinity features find the
   character's Channel Divinity whatever its identifier (`channel-divinity`, `channel-divinity-cleric`,
   `channel-divinity-paladin`).
