@@ -314,7 +314,7 @@
               "pass": "sceneTargetSituational",
               "macros": [
                 {
-                  "macro": "// Campione Arcano (Arcane Exemplar) — DISADVANTAGE ON SAVES AGAINST YOUR SORCERER SPELLS\n// Event: save | Pass: sceneTargetSituational   (someone else is rolling; document = the effect on the sorcerer)\n// Applies to sorcerer spells, including Runic Magic ones (source class: sorcerer).\nconst caster = document.parent;\nconst src = workflowUtils.getSaveSource(config ?? {});\nif (!src || src.actor !== caster || actor === caster) return;\nif (src.item?.type !== 'spell') return;\n// Source class: if the spell doesn't set one, it counts when sorcerer is the only spellcasting class\nconst sc = src.item.system.sourceClass;\nconst casterClasses = Object.values(caster.classes ?? {}).filter(c => c.system.spellcasting?.progression && c.system.spellcasting.progression !== 'none');\nif (sc ? sc !== 'sorcerer' : !(casterClasses.length === 1 && caster.classes?.sorcerer)) return;\noptions.disadvantage = true;\n",
+                  "macro": "// Campione Arcano (Arcane Exemplar) — DISADVANTAGE ON SAVES AGAINST YOUR SORCERER SPELLS\n// Event: save | Pass: sceneTargetSituational   (someone else is rolling; document = the effect on the sorcerer)\n// Applies to sorcerer spells, including Runic Magic ones (source class: sorcerer).\nconst caster = document.parent;\nconst src = workflowUtils.getSaveSource(config ?? {});\nif (!src || src.actor !== caster || actor === caster) return;\nif (src.item?.type !== 'spell') return;\n// Source class: if the spell doesn't set one, it counts when sorcerer is the only spellcasting class\n// Class that granted the spell (dnd5e 5.3+ stores it as sourceItem; classIdentifier resolves subclasses too)\nconst sc = src.item.system.classIdentifier || src.item.system.sourceClass || '';\nconst casterClasses = Object.values(caster.classes ?? {}).filter(c => c.system.spellcasting?.progression && c.system.spellcasting.progression !== 'none');\nif (sc ? sc !== 'sorcerer' : !(casterClasses.length === 1 && caster.classes?.sorcerer)) return;\noptions.disadvantage = true;\n",
                   "priority": 50
                 }
               ]
@@ -354,7 +354,7 @@
       ],
       "automation": {
         "source": "taldorei-reborn-character-options",
-        "version": "1.0.0"
+        "version": "1.1.1"
       }
     }
   },
